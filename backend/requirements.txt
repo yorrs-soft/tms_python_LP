@@ -1,0 +1,15 @@
+curl_cffi
+fastapi
+uvicorn
+sqlalchemy
+asyncpg
+pydantic
+mysql-connector-python
+dotenv
+requests
+urllib3
+bs4
+pillow
+python-multipart
+pypdf
+beautifulsoup4
