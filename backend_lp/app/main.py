@@ -3,7 +3,6 @@ from fastapi import  FastAPI, Request
 from fastapi.responses import JSONResponse
 from mysql.connector import Error
 
-from app.api.operaciones.excepciones import OperacionesError
 from app.api.operaciones.router import router as router_operaciones
 
 app = FastAPI(title="Gestión TMS")
@@ -31,19 +30,3 @@ async def manejar_error_bd(request: Request, exc: Error):
 
 
 
-
-
-
-
-
-
-
-
-
-
-# @app.exception_handler(OperacionesError)
-# async def operacion_exception_handler(request: Request, exc: OperacionesError):
-#     return JSONResponse(
-#         status_code=400,
-#         content={"detail": str(exc)}
-#     )
