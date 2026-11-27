@@ -1,0 +1,38 @@
+
+from app.api.clientes.excepciones import RucNoExiste
+from app.api.operaciones.excepciones import ConductorNoExiste, IdNoExiste, PlacaNoExiste, ViajeConEstado, ViajeFacturado
+from app.api.operaciones.schemas import NuevaProgramacion
+from fastapi import APIRouter, Depends, HTTPException
+
+from app.api.operaciones.programacion_service import ProgramacionService
+
+router = APIRouter(prefix="/api/operaciones", tags=["operaciones"])
+
+
+@router.get("/programacion")
+def get_lista_programaciones(servicio: ProgramacionService = Depends()):
+    return servicio.lista_flota_programada()
+
+
+@router.post("/programacion")
+def post_nueva_programacion(
+    datos: NuevaProgramacion,
+    servicio: ProgramacionService = Depends()
+):
+    try:
+        return servicio.registrar_nueva_programacion(datos)
+    except (PlacaNoExiste, ConductorNoExiste, RucNoExiste) as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.put("/programacion/{id_viaje}")
+async def eliminar_viaje_programacion(id_viaje:int, servicio: ProgramacionService=Depends()):
+    try:
+        return servicio.eliminar_viaje(id_viaje)
+    except IdNoExiste as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+    except (ViajeConEstado, ViajeFacturado) as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+
+

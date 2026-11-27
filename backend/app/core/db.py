@@ -21,43 +21,40 @@ def obtener_conexion_bd():
 
 class BaseRepository:
     def __init__(self, db_connection):
+        # Recibe la conexión ya abierta desde obtener_conexion_bd()
         self.db = db_connection
 
     def execute_query(self, query: str, params: tuple = None, fetch_one: bool = False, as_dict: bool = True): #type:ignore
         cursor = None
-
         try:
             cursor = self.db.cursor(dictionary=as_dict)
             cursor.execute(query, params)
-            
             resultado = cursor.fetchone() if fetch_one else cursor.fetchall()
             return resultado
-
         finally:
             if cursor is not None:
                 cursor.close()
-            
-    
-    def execute_transaction(self, query: str, params: tuple = None, hacer_commit:bool= True, row_count=True): #type:ignore
-        cursor = None
 
+
+    def execute_transaction(self, query: str, params: tuple = None, hacer_commit:bool= True, row_count:bool=True): #type:ignore
+        cursor = None
         try:
             cursor = self.db.cursor()
             cursor.execute(query, params)
-           
-            resultado = (cursor.rowcount if row_count else cursor.lastrowid )
+            
+            resultado = ( cursor.rowcount if row_count else cursor.lastrowid )
 
             if hacer_commit:
                 self.db.commit()
-            
+
             return resultado
-            
+
         except Exception:
             self.db.rollback()
             raise
-
         finally:
             if cursor is not None:
+                cursor.close()
 
 
     def execute_many_transaction(self, query: str, params: list, hacer_commit:bool=True):
@@ -65,23 +62,24 @@ class BaseRepository:
         try:
             cursor = self.db.cursor()
             cursor.executemany(query, params)
-            
             if hacer_commit:
                 self.db.commit()
-
-            row_count = cursor.rowcount
-            return row_count
-            
+            return cursor.rowcount
         except Exception:
             self.db.rollback()
             raise
-
         finally:
             if cursor is not None:
+                cursor.close()
 
 
     def confirmar_transaccion(self):
         self.db.commit()
+
+
+
+
+
 
 
 

@@ -4,11 +4,15 @@ from fastapi.responses import JSONResponse
 from mysql.connector import Error
 
 from app.api.operaciones.router import router as router_operaciones
+from app.api.clientes.router import router as router_clientes
+from app.api.unidades.router import router as router_unidades
 
 app = FastAPI(title="Gestión TMS")
 
 # -- Incluimos las rutas ---
 app.include_router(router_operaciones)
+app.include_router(router_clientes)
+app.include_router(router_unidades)
 
 
 @app.get("/")

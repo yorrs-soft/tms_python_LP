@@ -9,3 +9,12 @@ class PlacaNoExiste(OperacionesError):
 
 class ConductorNoExiste(OperacionesError):
 	pass
+
+class IdNoExiste(OperacionesError):
+	pass
+
+class ViajeConEstado(OperacionesError):
+	pass
+
+class ViajeFacturado(OperacionesError):
+	pass
