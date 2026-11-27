@@ -1,0 +1,5 @@
+// pyrightconfig.json.
+
+{
+  "reportAttributeAccessIssue": "none"
+}

@@ -1,0 +1,66 @@
+
+
+from dataclasses import dataclass
+from datetime import date, datetime
+
+
+@dataclass
+class ProgramacionFletesDTO:
+    id_viaje: str
+    fecha_programacion: date
+    razon_social:str
+    tracto:str
+    acoplado:str
+    conductor: str
+    dni_conductor:str
+    origen: str
+    destino: str
+    flete: float
+    estado_flete: str
+    ruc: str
+    facturado: str
+        
+    @classmethod
+    def desde_sql(cls, data:dict):
+        return cls(
+            id_viaje=data['id_programacion'],
+            fecha_programacion=data['fecha_programacion'],
+            razon_social = data['razonsocial'],
+            tracto = data['tracto'],
+            acoplado = data['acoplado'],
+            conductor= data['nombre_conductor'],
+            dni_conductor= data['dni_conductor'],
+            origen= data['origen'],
+            destino= data['destino'],
+            flete= float(data['flete']),
+            estado_flete= data['estado'],
+            facturado= data['id_factura'],
+            ruc= data['ruc'],
+     )
+
+
+    @property
+    def importe_visual(self):
+        return format(self.flete, '0,.2f')
+
+    @property
+    def get_facturado(self):
+        if self.estado_flete == 'CANCELADO':
+           return 'CN'
+           
+        # 2. Si la guía no ha sido recibida (viene nulo o vacío de la BD)
+        if not self.facturado:
+           return 'NO'
+           
+        # 3. Si tiene un valor válido (ej. 'SI'), lo devolvemos
+        return 'OK'
+        
+
+    @property
+    def get_numero_factura(self):
+        return self.facturado if self.facturado else '--'
+
+
+
+
+

@@ -1,0 +1,45 @@
+import requests
+
+from Modulos.consumo_apis_servidor.config import PATH_API_TMS
+
+
+class ApiProgramacion:
+
+    BASE_URL = f"{PATH_API_TMS}/api/operaciones" 
+
+    @staticmethod
+    def _ejecutar_peticion(metodo, endpoint="", json_data=None):
+        url = f"{ApiProgramacion.BASE_URL}{endpoint}"
+        
+        try:
+            response = requests.request(method=metodo, url=url, json=json_data)
+            response.raise_for_status() 
+
+            # Manejo especial para DELETE exitoso (204 No Content)
+            if response.status_code == 204:
+                return True 
+
+            return response.json()
+
+        except requests.exceptions.HTTPError:
+            mensaje_backend = response.json()['detail'] if response.text else f"Error HTTP: {response.status_code}" #type:ignore
+            raise Exception(mensaje_backend) 
+
+        except requests.exceptions.ConnectionError:
+            raise Exception("Error de conexión: ¿ Está encendido el servidor Fast Api ?")
+
+
+    @staticmethod
+    def listar_flota_programaciones():
+         return ApiProgramacion._ejecutar_peticion("GET", endpoint='/programacion')
+
+
+    @staticmethod
+    def crear_nueva_programacion(datos_json):
+        return ApiProgramacion._ejecutar_peticion("POST", endpoint='/programacion', json_data=datos_json)
+
+
+    @staticmethod
+    def eliminar_viaje_programado(id_viaje):
+        return ApiProgramacion._ejecutar_peticion("PUT", endpoint=f'/programacion/{id_viaje}')
+

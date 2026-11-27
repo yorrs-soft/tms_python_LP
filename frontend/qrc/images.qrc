@@ -1,0 +1,276 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="icons">
+
+
+    <file alias="cargaini">imagenes/principal.png</file>
+    <file alias="sisgep">imagenes/sisgep.png</file>
+
+    <file alias="filtro">imagenes/filtro.png</file>
+    <file alias="filtro_master">imagenes/filter_master.png</file>
+    <file alias="deleteFiltro">imagenes/deleteFiltro.png</file>
+    <file alias="papelera">imagenes/papelera.png</file>
+    <file alias="mostrartodo">imagenes/search.png</file>
+
+    <file alias="agregaFile">imagenes/agregaFile.png</file>
+    <!-- <file alias="agregaFile">imagenes/folder_claro.png</file> -->
+    <file alias="agrega">imagenes/agrega.png</file>
+    <file alias="addfile">imagenes/addfile.png</file>
+    <file alias="edita">imagenes/edita.png</file>
+    <file alias="borra">imagenes/elimina.png</file>
+    <file alias="elimina">imagenes/delete.png</file>
+    <file alias="eliminar">imagenes/eliminar.png</file>
+    <file alias="limpiar">imagenes/limpiar.png</file>
+    <file alias="delete">imagenes/delete.png</file>
+    <file alias="filtroav">imagenes/filtroav.png</file>
+    <file alias="editaguias">imagenes/editaplaca.png</file>
+    <file alias="eliminaplaca">imagenes/eliminaPlaca.png</file>
+    <file alias="deleteimage">imagenes/deleteimage.png</file>
+    <file alias="contacto">imagenes/contacto.png</file>
+    <file alias="editcliente">imagenes/editcliente.png</file>
+    <file alias="deletecontacto">imagenes/deletecontacto.png</file>
+    <file alias="descargas">imagenes/descargas.png</file>
+    <file alias="close">imagenes/close.png</file>
+    <file alias="open_view">imagenes/open_view.png</file>
+    <file alias="excel20">imagenes/excel20.png</file>
+    <file alias="menu2">imagenes/menu2.png</file>
+    <file alias="binoculares">imagenes/binoculares.png</file>
+    <file alias="vista_static">imagenes/vista_static.png</file>
+    <file alias="vista_flotante">imagenes/vista_flotante.png</file>
+    <file alias="zoom_menos">imagenes/zoom_menos.png</file>
+    <file alias="zoom_mas">imagenes/zoom_mas.png</file>
+    <file alias="iconopdf">imagenes/iconopdf.png</file>
+    <file alias="mostrar_ocultar">imagenes/mostrar_ocultar.png</file>
+    <file alias="lupa">imagenes/lupa.png</file>
+    <file alias="texto">imagenes/texto.png</file>
+    <file alias="descargar_web">imagenes/descargar_web.png</file>
+    <file alias="descarga_dcto">imagenes/descarga_dcto.png</file>
+    <file alias="send">imagenes/send.png</file>
+    <file alias="asignar">imagenes/asignar.png</file>
+    
+    <file alias="agrupar">imagenes/agrupar.png</file>
+    <file alias="transferir">imagenes/transferir.png</file>
+    <file alias="desagrupar">imagenes/desagrupar.png</file>
+
+    <file alias="addguias">imagenes/add.png</file>  
+    <file alias="editaguia">imagenes/editaguia.png</file>  
+    <file alias="ordenes">imagenes/opciones.png</file>
+    <file alias="opciones_2">imagenes/opciones_2.png</file>
+    <file alias="addfecha">imagenes/addfecha.png</file>  
+    <file alias="calendar">imagenes/calendar.png</file>  
+
+    <file alias="quitafecha">imagenes/quitafecha.png</file>
+    <file alias="llanta">imagenes/llanta.png</file>
+    
+    <file alias="factura">imagenes/factura.png</file>
+    <file alias="verordenes">imagenes/ordenes.png</file>
+    
+    <file alias="anula">imagenes/elimina.png</file>
+    <file alias="veros">imagenes/asociar.png</file>
+    <file alias="opciones">imagenes/herramientas.png</file>
+
+    <file alias="quitarsel">imagenes/quitar.png</file>
+    <file alias="quitarsel_menor">imagenes/quitar_menor.png</file>
+    <file alias="menus">imagenes/menus.png</file>
+
+    <file alias="principal">imagenes/principal.svg</file>
+    <file alias="usulogin">imagenes/usulogin.png</file>
+    <file alias="logoInicio">imagenes/logoInicio.ico</file>
+
+    <file alias="seleccion">imagenes/seleccion.png</file>
+    <file alias="check">imagenes/check.png</file>
+    <file alias="check2">imagenes/select.png</file>
+    <file alias="check3">imagenes/select33.png</file>
+    <file alias="check4">imagenes/deacuerdo.png</file>
+    <file alias="check5">imagenes/checksuave.png</file>
+    <file alias="roundsalida">imagenes/roundsalida.ico</file>
+    <file alias="roundnegro">imagenes/roundnegro.ico</file>
+    <file alias="roundservicio">imagenes/roundservicio.ico</file>
+    <file alias="roun dsalida1">imagenes/roundSalida1.png</file>
+    <file alias="retornar">imagenes/return.png</file>
+    <file alias="retorno_1">imagenes/retorno.png</file>
+    <file alias="retorno_2">imagenes/retorno_2.png</file>
+    
+    <file alias="report1">imagenes/report1.png</file>
+    <file alias="report2">imagenes/report2.png</file>
+    <file alias="report3">imagenes/report3.png</file>
+    
+    <file alias="edit_fila">imagenes/edit_fila.png</file>
+    <file alias="externo">imagenes/externo.png</file>
+    <file alias="notas">imagenes/notas.png</file>
+    
+
+    <file alias="consumo">imagenes/consumo.png</file>
+    <file alias="garage">imagenes/garage.png</file>
+    <file alias="peaje">imagenes/peaje.png</file>
+    <file alias="otros_gastos">imagenes/otros_gastos.png</file>
+    <file alias="combustible">imagenes/combustible.png</file>
+    
+    <file alias="reajuste">imagenes/reajuste.png</file>
+  
+    <file alias="critico">imagenes/estados/mant_critico.svg</file>
+    <file alias="inmediato">imagenes/estados/mant_inmediato.svg</file>
+    <file alias="operativo">imagenes/estados/mant_operativo.svg</file>
+  
+   <!--  <file alias="vencida_svg">imagenes/estados/vencida.svg</file>
+    <file alias="porvencer_svg">imagenes/estados/porvencer.svg</file> -->
+
+    <!-- # estados ............. -->
+    <file alias="anulada">imagenes/estados/anulada.png</file>
+    <file alias="porvencer">imagenes/estados/porvencer.png</file>
+    <file alias="finalizado">imagenes/estados/finalizado.png</file>
+    <file alias="finalizado_2">imagenes/estados/finalizado_2.png</file>
+    <file alias="pendiente">imagenes/estados/pendiente.png</file>
+    <file alias="pendiente_real">imagenes/estados/pendiente_real.png</file>
+    <file alias="vencida">imagenes/estados/vencida.png</file>
+    <file alias="parcial">imagenes/estados/parcial.png</file>
+    <file alias="anulada">imagenes/estados/anulada.png</file>
+    <file alias="normal">imagenes/estados/normal.png</file>
+    <file alias="prestamo">imagenes/estados/prestamo.png</file>
+    <file alias="salida">imagenes/estados/salida.png</file>
+    <file alias="guion">imagenes/estados/guion.png</file>
+    <file alias="prc">imagenes/estados/prc.png</file>
+
+    <file alias="check_moderno">imagenes/estados/check_moderno.svg</file>
+    <file alias="check_nodetra">imagenes/estados/check_nodetra.svg</file>
+    <file alias="check_pdf">imagenes/estados/check_pdf.svg</file>
+    <file alias="check_svg">imagenes/estados/check_svg.svg</file>
+    <file alias="check_not">imagenes/estados/check_not.svg</file>
+    <file alias="check_moderno_not">imagenes/estados/check_moderno_not.svg</file>
+    <file alias="pendiente_svg">imagenes/estados/pendiente_svg.svg</file>
+    <file alias="asociada_svg">imagenes/estados/asociada_svg.svg</file>
+    <file alias="equis">imagenes/estados/equis.svg</file>
+    <file alias="check_pendiente">imagenes/estados/check_pendiente.svg</file>
+    <file alias="check_negro">imagenes/estados/check_negro.svg</file>
+    <file alias="check_negro_suave">imagenes/estados/check_negro_suave.svg</file>
+    <file alias="check_blanco">imagenes/estados/check_blanco.svg</file>
+    <file alias="check_parcial">imagenes/estados/check_parcial.svg</file>
+    <file alias="check_pdf_suave">imagenes/estados/check_pdf_suave.svg</file>
+    <!-- <file alias="aceptada_svg">imagenes/estados/aceptada_svg.svg</file> -->
+  
+    <!-- ......................... -->
+    <file alias="round1">imagenes/round1.png</file>
+    <file alias="round2">imagenes/round2.png</file>
+    <file alias="round4">imagenes/round4.ico</file>
+    <file alias="round5">imagenes/round5.ico</file>
+    <file alias="round6">imagenes/round6.ico</file>
+    
+    <file alias="flujog">imagenes/flujog.png</file>
+    <file alias="fleten">imagenes/fleten.png</file>
+    <file alias="return">imagenes/return.png</file>
+
+
+    <file alias="recibida">imagenes/dosc.png</file>
+    <file alias="recibida_menor">imagenes/dosc_menor.png</file>
+    <file alias="check_menor">imagenes/check_menor.png</file>
+
+    <!-- placas -->
+    <file alias="agregachofer">imagenes/agregachofer.png</file>
+    <file alias="camion">imagenes/camion.png</file>
+    <file alias="addplaca">imagenes/addplaca.png</file>
+    <file alias="camion_check">imagenes/camion_check.png</file>
+ 
+
+    <file alias="guardar">imagenes/procesar.png</file>
+    <file alias="guardaredit">imagenes/guardaredit.png</file>
+
+    <file alias="alerta">imagenes/error.png</file>
+    <file alias="aviso">imagenes/aviso.png</file>
+
+    <!-- documentos -->
+    <file alias="excel">imagenes/excel.png</file>
+    <file alias="excelsvg">imagenes/excel.svg</file>
+    <file alias="verpdf">imagenes/pdf.png</file>
+    <file alias="verguia">imagenes/verguia.png</file>
+    <file alias="addimage">imagenes/addimage.png</file>
+    <file alias="print">imagenes/print.png</file>
+    <file alias="lista">imagenes/listaguias.png</file>
+    <file alias="lista_menu">imagenes/lista.png</file>
+    <file alias="filedelete">imagenes/file_delete.png</file>
+    <file alias="fileimporta">imagenes/file_importa.png</file>
+    <file alias="importar_excel">imagenes/importar_excel.png</file>
+    <file alias="filecarga">imagenes/openfile.png</file>
+    <file alias="vista">imagenes/vista.png</file>
+    <file alias="flecha">imagenes/flecha_d.png</file>
+    <file alias="izquierda">imagenes/izquierda.png</file>
+    <file alias="derecha">imagenes/derecha.png</file>
+
+    <!-- update -->
+    <file alias="update">imagenes/actu.ico</file>
+    <file alias="update_2">imagenes/actualizar.png</file>   
+    <file alias="editaimage">imagenes/editapng.png</file>
+    <file alias="update_negro">imagenes/update.png</file>
+    <file alias="update_new">imagenes/update_new.png</file>
+
+    <!--  reportes -->
+    <file alias="estadistica">imagenes/reportesf.ico</file>
+    <file alias="proveedor">imagenes/proveedor.png</file>
+
+    <!--  fletes especiales -->
+    <file alias="ingredion">imagenes/separaos.png</file>
+    
+    <!-- opciones -->
+    <file alias="validadetra">imagenes/detra.png</file>
+    <file alias="ftfaltante">imagenes/ftfaltante.png</file>
+    
+    <file alias="inicio">imagenes/inicio.png</file>
+
+    <!-- usuario -->
+    <file alias="password">imagenes/password.png</file>
+    <file alias=" usu">imagenes/addusu.png</file>
+    <file alias="editclave">imagenes/editclave.png</file>
+    <file alias="validausuario">imagenes/users.png</file>
+    <file alias="users2">imagenes/users2.png</file>
+
+    <!-- Documentos varios -->
+    <file alias="ordenAlmacen">imagenes/dctos/orden_almacen.png</file>
+    <file alias="salidaAlmacen">imagenes/dctos/salida_almacen.png</file>
+    <file alias="productos">imagenes/dctos/productos.png</file>
+    <file alias="ingresonormal">imagenes/dctos/ingresonormal.png</file>
+    <file alias="personal">imagenes/dctos/persona.png</file>    
+    <file alias="oficina">imagenes/dctos/oficina.png</file>
+
+    <file alias="mantenimiento">imagenes/configuracion.png</file>
+    <file alias="mantenimiento">imagenes/configuracion.png</file>
+    <file alias="config_2">imagenes/config_2.png</file>
+    <file alias="security">imagenes/security.png</file>
+  
+    <file alias="herramientas">imagenes/dctos/mantenimiento.png</file>
+    <file alias="casilla">imagenes/dctos/casilla.png</file>
+
+    <file alias="flecha_down">imagenes/down.png</file>
+    <file alias="flecha_left">imagenes/flecha_left.svg</file>
+    <file alias="detalle">imagenes/detalle.png</file>
+    <file alias="mas_detalle">imagenes/mas_detalle.png</file>
+    <file alias="historial">imagenes/historial.png</file>
+
+    <file alias="ingreso">imagenes/ingreso.png</file>
+    <file alias="ingreso_2">imagenes/ingreso_2.png</file>
+    <file alias="mas">imagenes/mas.png</file>
+    <file alias="menos">imagenes/menos.png</file>
+
+    <!-- finanzas ................... -->
+    <file alias="transferencia">imagenes/finanzas/transferencia.png</file>
+    <file alias="pagos">imagenes/finanzas/pagos.png</file>
+    <file alias="efectivo">imagenes/finanzas/efectivo.png</file>
+    <file alias="reembolso">imagenes/finanzas/reembolso.png</file>
+
+    <file alias="file">imagenes/file.png</file>
+    <file alias="comparativo">imagenes/comparativo.png</file>
+    
+    <file alias="exportapdf">imagenes/exportapdf.png</file>
+    <file alias="exportar">imagenes/exportar.png</file>
+    <file alias="exportarxls">imagenes/exportarxls.png</file>
+    <file alias="mensaje">imagenes/mensaje.png</file>
+    <file alias="anulado">imagenes/anulado.png</file>
+    <file alias="winrar">imagenes/winrar.png</file>
+    <file alias="porcentaje">imagenes/porcentaje.png</file>
+    <file alias="detraccion">imagenes/detraccion.png</file>
+    <file alias="atras">imagenes/atras.png</file>
+    <file alias="dislike">imagenes/dislike.png</file>
+    <file alias="like">imagenes/like.png</file>
+    <file alias="exportatable">imagenes/exportatable.png</file>
+
+
+    </qresource>
+</RCC>

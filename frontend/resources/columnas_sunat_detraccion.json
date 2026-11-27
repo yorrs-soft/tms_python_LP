@@ -1,0 +1,31 @@
+{
+    "dict_tipo_doc": {
+        "1": " - DOC. NACIONAL DE IDENTIDAD dict_tipo_bienes",
+        "6": " - REG. UNICO DE CONTRIBUYENTES"
+    },
+    "dict_tipo_ope": {
+        "1": " - Venta de bienes o prestaci\u00f3n de servicio",
+        "2": " - Retiro de bienes",
+        "3": " - Traslados que no son venta"
+    },
+    "dict_tipo_bienes": {
+        "8": " - Madera",
+        "9": " - Arena y P\u00efedra",
+        "10": " - Residuos, desperdicios y derivadas",
+        "12": " - Intermediaci\u00f3n y tercerizaci\u00f3n",
+        "19": " - Arrendamiento de bienes",
+        "20": " - Reparaci\u00f3n de bienes muebles",
+        "21": " - Movimiento de carga",
+        "22": " - Otros servicios empresariales",
+        "25": " - Fabricaci\u00f3n de bienes por encargo",
+        "26": " - Servicio de transporte de personas",
+        "27": " - Transporte de carga",
+        "30": " - Contratos de Construcci\u00f3n",
+        "37": " - Dem\u00e1s Servicios gravados con el IGV"
+    },
+    "dict_tipo_comp": {
+        "1": " - FACTURA",
+        "3": " - BOLETA DE VENTA",
+        "9": " - GUIA DE REMISION - REMITENTE"
+    }
+}

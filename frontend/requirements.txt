@@ -1,0 +1,5 @@
+dotenv
+requests
+PyQt5
+unidecode
+PyMuPDF
