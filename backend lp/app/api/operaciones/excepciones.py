@@ -29,3 +29,4 @@ class RevisionTecnicaVencida(OperacionesError):
 
 class ConflictoEstadoProgramacion(Exception):
     pass
+

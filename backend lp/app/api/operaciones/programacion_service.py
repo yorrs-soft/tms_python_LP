@@ -103,28 +103,26 @@ class ProgramacionService:
     # -- ESTADOS ----------------------
     # ---------------------------------
 
-    def guardar_cambio_estado(self, datos:CambioEstado):
+    def guardar_cambio_estado(self, datos: CambioEstado):
         transiciones = {
-            2: {1},     
-            1: {3, 4}, 
+            1: {2, 3, 4},  
+            2: {3},        
         }
 
-        permitidos = transiciones.get(datos.estado_anterior, set())
-
-        if datos.estado not in permitidos:
-            raise ConflictoEstadoProgramacion( "El cambio de estado solicitado no está permitido." )
+        if datos.estado not in transiciones.get(datos.estado_anterior, ()):
+            raise ViajeConEstado("El cambio de estado solicitado no está permitido.")
 
         filas = self.programacion_repo.guardar_cambio_estado(datos)
 
         if filas == 0:
-            fila = self.programacion_repo.obtener_estado_programacion( datos.codigo_viaje   )
+            viaje = self.programacion_repo.viaje_esta_programado(datos.codigo_viaje)
 
-            if fila is None:
+            if viaje is None:
                 raise IdNoExiste("El viaje no existe.")
 
-            if fila["estado_programacion"] != datos.estado:
-                raise ConflictoEstadoProgramacion(
-                    "El estado del viaje cambió. Actualiza la lista e inténtalo de nuevo."
+            if viaje["estado"] != datos.estado:
+                raise ViajeConEstado(
+                    "Otro usuario cambió el estado del viaje. Actualiza la lista."
                 )
 
         return {"message": "Estado de programación guardado"}
