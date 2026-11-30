@@ -9,17 +9,17 @@ class OperacionesRepository(BaseRepository):
 
     def listar_flota_programada(self):
         query = """
-            SELECT p.id_programacion, p.ruc_cliente as ruc, c.razonsocial, 
-            p.fecha as fecha_programacion,
-            tracto, acoplado, origen, destino, detalle, flete, ce.nombre as estado,
+            SELECT p.codigo_viaje, p.ruc as ruc, c.razon_social, 
+            p.fecha_programacion ,
+            tracto, acoplado, origen, destino, detalle, monto_flete as felte, 
+            ce.nombre as estado,
             concat(cnd.nombres, ' ', cnd.apellidos) as nombre_conductor,
-            nlicencia_corta as dni_conductor, 
-            pf.id_factura
-            from programacion_flota p
-            inner join clientes c on c.ruc = p.ruc_cliente
-            INNER JOIN conductores cnd on cnd.nlicencia_corta = p.licencia
-            LEFT JOIN programacion_flota_facturas pf on pf.id_programacion = p.id_programacion
-            INNER JOIN catalogo_estados_programacion ce on ce.id_estados = p.id_programacion
+            dni_conductor, fp.id_factura
+            from programacion_unidades p
+            inner join clientes c on c.ruc = p.ruc
+            INNER JOIN conductores cnd on cnd.dni_conductor = p.id_conductor
+            LEFT JOIN facturas_programacion fp on fp.codigo_viaje = p.codigo_viaje
+            INNER JOIN catalogo_estados_programacion ce on ce.id_estados = p.estado_programacion
             limit 25 
             """
         return self.execute_query(query)
@@ -28,16 +28,16 @@ class OperacionesRepository(BaseRepository):
     def existe_placa(self, param):
         query = """
             SELECT placa
-            from catalogo_unidades cu 
+            from unidades cu 
             where placa=%s
         """
         return self.execute_query(query, (param, ), fetch_one=True)
 
     def existe_conductor(self, licencia):
         query = """
-            SELECT nlicencia
+            SELECT dni_conductor
             from conductores c 
-            where nlicencia_corta=%s
+            where dni_conductor=%s
         """
         return self.execute_query(query, (licencia, ), fetch_one=True)
 
@@ -53,12 +53,13 @@ class OperacionesRepository(BaseRepository):
             datos.destino,
             datos.detalle,
             datos.montoFlete,
+            datos.usuario
         )
 
         query = """
-            INSERT INTO programacion_flota
-            (ruc_cliente, fecha, tracto, acoplado, licencia, origen, destino, detalle, flete)
-            VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)
+            INSERT INTO programacion_unidades
+            (ruc, fecha_programacion, tracto, acoplado, id_conductor, origen, destino, detalle, monto_flete, id_usuario)
+            VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
         """
         return self.execute_transaction(query, params, row_count=False)
 

@@ -1,13 +1,21 @@
 
+
+# -*- coding: utf-8 -*-77
+# ----------------------------------------------------------------------------
+# Nombre:       Transcargo Paucbars
+# Autor:        Yorrs Rivera Hernandez
+# Creado:       20 de Junio 2021
+# Modificado:   ---------------------
+# ----------------------------------------------------------------------------
+#
 __version__ = "2.0" 
 
-
+# import ctypes
 import json
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
-
 from PyQt5 import uic
 from PyQt5.QtGui import QCloseEvent, QIcon, QMovie, QPixmapCache
 from PyQt5.QtCore import (QSize, Qt,  QThread,  pyqtSignal, pyqtSlot, QTimer)
@@ -21,17 +29,84 @@ from Modulos.menu_herramientas.clientes_proveedores.main_clientes import MainCli
 from Modulos.consumo_apis_servidor.api_task_general import ApiManager
 from Modulos.operaciones.programacion_fletes.main_programacion_flete import MainProgramacionFlete
 
+
+# from Modulos.Almacen.inventario.views.historial_consolidado.main_consolidado_view import MainConsolidadoView
+# from Modulos.Almacen.inventario.views.mantenimiento.gastos_mantenimiento_view import GastosMantenimientoView
+# from Modulos.Almacen.inventario.views.mantenimiento.gestion_flota.main_gestion_flota import MainGestionDeFlota
+# from Modulos.Almacen.inventario.views.productos_almacen.productos_almacen_view import ProductosAlmacenView
+# from Modulos.Almacen.inventario.views.salidas.salidas_main_view import SalidasMainView
+# from Modulos.Almacen.inventario.views.stock.main_stock_view import MainStockView
+# from Modulos.Almacen.inventario.views.transferencias.main_transferencias import MainTransferenciasView
+# from Modulos.Finanzas.movimientos_varios.views.main_movimientos_varios import UiMovimientosVarios
+# from Modulos.Herramientas.exportar_tablas.report_thread import  GenerateReportsThreadGlobal
+# from Modulos.combustible.views.main_combustible import MainCombustible
 import qrc.images
 
 import gc
 
+# from Entidades.referencias_globales import *
 import generales.funcionesFormato as fmt
 from generales.funcionesGenerales import limpiar_directorio, combinacion_teclas
 from Modulos.Herramientas.progress_manager import progressManager
 from Modulos.Herramientas.ruta_relativa import resolver_ruta as rtv
 
-from Modulos.Herramientas.barra_estado import SingletonMainWindow
+# -- Inventarios ......................................
+
+
+# from Modulos.Herramientas.conductores.conductores import *
+from Modulos.Herramientas.barra_estado import valoresBarraManager, SingletonMainWindow
+# # from Modulos.Herramientas.totales_ventas.totalesVentas import *
+# from Modulos.Herramientas.usuarios.user_permits import gestionUserPermits
+from Modulos.Herramientas.descargas.ventana_descarga_manager import ventanasDescargasManager, VentanasDescargaPrincipal
+# from Modulos.Herramientas.descargas.main_descargas_ind import uiMainDescargasIndi
+# from Modulos.Herramientas.descargas.main_descargas import uiMainDescargas
+
+# from Modulos.Herramientas.historiales_varios.historial_registros import MainHistoriales
+# from Modulos.Herramientas.hide_show_columns.main_hide_show import MainHideShowColumns
+
+from Modulos.Herramientas.visor_registros.visor_manager import VentanasVisorPrincipal
+from Modulos.Herramientas.visor_registros import vista_documentos as vd,  contenedor_flotante as cf
+from Modulos.Herramientas.visor_registros.contenedor_flotante import UiMasterVistaFlotante 
+from Modulos.Herramientas.visor_registros import procesa_vista_pdf
+
+# from Modulos.Herramientas.exportar_tablas.tablas_detallado.exportar_tabla import exportarTablaDetallado
+
+# from Modulos.Logistica.masterfletes.main_master import uiMainMaster
+# from Modulos.Logistica.master_guias.master_guias import *
+# from Modulos.Logistica.liquidacion_viajes.main_liquidaciones import UiMainLiquidacionViajes
+# from Modulos.Logistica.liquidacion_viajes.registros.sueldos_conductor import UiSueldosConductor
+
+# # from Modulos.solpedservice.main_solped import UiMainSolpedService
+
+# from Modulos.Logistica.guiaselectronicas.main_guias_transportistas import UiMainGuiasElectronicasTransp
+# # from Modulos.Logistica.guiaselectronicas.modelo.modelo_ge import ModeloGuiasElectronicas
+
+# from Modulos.menu_herramientas.clientes_proveedores.main_clientes_proveedores import uiClienteProveedores
+# from Modulos.menu_herramientas.unidades.main_unidades import uiCatalogoUnidades
+# from Modulos.menu_herramientas.conductores.main_conductores import ui_conductores
+# from Modulos.menu_herramientas.usuarios.usuarios_web import UiUsuariosWeb
+# # from Modulos.Herramientas.placas.placas import ui_placas
+
+# from Modulos.Finanzas.cuentasporcobrar.main_cuentas_por_cobrar import UiMainCuentasPorCobrar
+# from Modulos.Finanzas.cuentasporpagar.main_ctas_x_pagar import UiMainCuentasPorPagar
+# from Modulos.Finanzas.movimiento_de_bancos.main_bancos import UiMainBancos
+# from Modulos.Finanzas.movimiento_de_bancos.registros_x_flujodoc.main_mov_flujo import UiCobrosPagos
+# from Modulos.Finanzas.guiasporcobrar.main_guias_x_cobrar import UiMainGuiasPorCobrar
+
+
+# from Modulos.solped_services.main_solped import UiMainSolpedServices
+# from Modulos.solped_services.procesos_liquidacion.main_liquidacion_detalle import UiMainProcesosSolped
+
+# menu y toolbar
 from generales.barra_and_menu.menu_toolbar import MenuToolbar
+
+# -- iniciamos conexion global en el servidor socket node js ----
+# from Modulos.consumo_apis_servidor.api_socket.api_socket import SocketServer
+# from Modulos.consumo_apis_servidor.api_socket.service_locator import ServiceLocator
+
+# -- Iniciamos conexion a fasta api ...
+# from Modulos.consumo_apis_servidor.api_fastApi_iis.DesktopApiClient import WarmupWorker, DesktopApiClient
+# from Modulos.Herramientas.exportar_tablas.report_thread import GenerateReporstThread
 
 qtCreatorFile = rtv("UI/principal.ui")
 ui_form, QtBaseClass = uic.loadUiType(qtCreatorFile)
@@ -60,13 +135,17 @@ class Principal(QMainWindow, ui_form):
         self.setStyleSheet(self.estiloFrame)
         self.dialogos_abiertos = []
 
+        # progressManager().set_progress_bar(self.progress)
+        # valoresBarraManager().set_barra_estado(self.frame_3)
         SingletonMainWindow().create_instance(self)
+        # ModeloGuiasElectronicas().carga_inicial_array_ubigeos()
         self.llenar_txt_conexion()
 
         self.initUI()
         self.ref_modulo.setVisible(False)
         self.previousSelectedItems = []
         self.allSelectedItems = []
+        # self.filtro_has_contecoalesce(fd.id_factura , '-') as nro_documentont = []
         self.tipo_descarga = '01'
 
         # -- Tiempo simulado con qtimer para consultas bd ---
@@ -78,11 +157,22 @@ class Principal(QMainWindow, ui_form):
 
         # -- Limpiar memoria ram ...
         timer = QTimer()
-        timer.timeout.connect(lambda: (gc.collect(), QPixmapCache.clear())) #type:ignore
+        timer.timeout.connect(lambda: (gc.collect(), QPixmapCache.clear()))
         timer.start(600000) 
 
 
         combinacion_teclas(self, 'ctrl+F', self.filtro_modulos)
+
+        # Crear una sola instancia del socket
+        # socket_server = SocketServer()
+        # socket_server.connect()
+        # ServiceLocator.register("socket_server", socket_server)
+        # # self.estado_socket(socket_server)
+
+        # -- LLAMAMOS A CONEXION FASTAPI PARA GUARDAR SESSION ....
+        # self.api_client = DesktopApiClient()
+        # self.start_warmup()
+
 
         # Api servidor - en segundo plano ...
         self.api_manager = ApiManager()
@@ -92,7 +182,31 @@ class Principal(QMainWindow, ui_form):
         self.cargar_spinner()
         self.frame_api.setVisible(False)
 
+        # -- ASIGNAR VARIABLE PARA TIPO DE USUARIO ---
+
+    # def start_warmup(self):
+    #     self.warmup_thread = WarmupWorker(self.api_client)
+    #     # Conectar la señal finished a una función que actualice el estado
+    #     self.warmup_thread.finished.connect(self.on_warmup_finished)
+    #     self.warmup_thread.start()  # Inicia el hilo
+
+    def on_warmup_finished(self):
+        print("esta listo -- las llamadas seran rapidas ....")
+        # self.status_label.setText("ESTADO: Listo. ¡Las llamadas serán rápidas!")
+
+    def estado_socket(self, socket):
+        if socket.connected:
+            self.label_socket.setStyleSheet(
+                "background-color: #2EA355; border-radius: 5px")
+        else:
+            self.label_socket.setStyleSheet(
+                "background-color: #E65017; border-radius: 5px")
+
     def iconos(self):
+        # self.bt_exportar_tabla.setIcon(QIcon(":/icons/excel"))
+        # self.bt_mov_detallado.setIcon(QIcon(":/icons/importar_excel"))
+        # self.bt_mov_detallado.setIcon(QIcon(":/icons/excel"))
+
         dict_iconos = {
             'Facturacion': 'factura',
             'Operaciones': 'fleten',
@@ -104,12 +218,17 @@ class Principal(QMainWindow, ui_form):
         }
 
         # items_no_deshabilitar = gestionUserPermits().lista_permisos() or []
-        items_no_deshabilitar = [('administrador', 'Total'), ('administrador', 'md_boleta_keyfacil'), ('administrador', 'HISTORIAL')]
-
+        items_no_deshabilitar =  [('administrador', 'TOTAL')] or []
 
         self.lista_permisos = []
+        # acceso_gestion_mtto = False
+
         for x in items_no_deshabilitar:
             self.lista_permisos.append(x[1])
+
+            if x[1] == "mantenimiento":
+                acceso_gestion_mtto = True
+
                 
         self.treemenu.setHeaderLabels(["Modulos  :"])
 
@@ -125,7 +244,13 @@ class Principal(QMainWindow, ui_form):
 
             for j in range(parent_item.childCount()):
                 item = parent_item.child(j)
+                # if item.text(0) in ['Gestion de Fletes', 'Solicitud Terceros', 'Guias Electronicas', 'Flujo Documentario']:
+                #     item.setIcon(0, QIcon(":/icons/check2"))
+                #     identificador = item.text(0)
+                #     pass
+                # else:
                 item.setIcon(0, QIcon(":/icons/flecha"))
+                # item.setStyleSheet("padding:5px")
                 identificador = item.text(0)
 
                 if items_no_deshabilitar[0][0] == 'administrador':
@@ -134,6 +259,8 @@ class Principal(QMainWindow, ui_form):
                         item_nieto.setIcon(0, QIcon(":/icons/flecha"))
                 else:
                     if identificador not in self.lista_permisos:
+                        # if item.text(0) == 'Flujo Documentario':
+                        # item.setFlags(Qt.ItemIsEnabledsetCurrentIndex)
                         if item.text(0) not in ['Flujo Documentario', 'Solicitud Terceros',
                                                 'Guias Electronicas', 'Gestion de Fletes', 'Liquidacion Viajes', 
                                                 'Combustible', 'Gestion de Inventario', 'Mantenimiento']:
@@ -141,6 +268,8 @@ class Principal(QMainWindow, ui_form):
                     for x in range(item.childCount()):
                         item_nieto = item.child(x)
                         item_nieto.setIcon(0, QIcon(":/icons/flecha"))
+                        # item_nieto.setFlags(Qt.ItemIsSelectable | Qt.ItemIsUserCheckable)
+                        # if item_nieto.text(0) == 'Cuentas por Pagar':
                         if item_nieto.text(0) not in self.lista_permisos:
                             item_nieto.setFlags(Qt.NoItemFlags)
                             pass
@@ -152,18 +281,46 @@ class Principal(QMainWindow, ui_form):
 
     def initUI(self):
         self.report_thread = None
+        # self.mdi = QMdiArea
+
+        # self.setCentralWidges(self.mdi)
+
         self.resize(1366, 768)
 
         self.barra_t = MenuToolbar(self)
         self.barra_t.carga_botones_barra()
 
+        self.regconductores = QAction(
+            QIcon(":/icons/menus"), "Lista Conductores", self)
+        self.regconductores.triggered.connect(self.ventanaconductores)
 
         # ADMINISTRACION.........................................................................
         self.mdashboard = QAction(QIcon(":/icons/menus"), "DashBoard", self)
         self.mdashboard.setEnabled(False)
-       
-     
+        self.newusers = QAction(QIcon(":/icons/addusu"), "Nuevo Usuario", self)
+        self.newusers.setEnabled(False)
+        self.edit_password = QAction(
+            QIcon(":/icons/editclave"), "Cambiar Clave", self)
+        self.edit_password.triggered.connect(self.ventana_password)
+
+        menu = self.menuBar()
+        menuprog = menu.addMenu("&Herramientas")
+        menuprog.addAction(self.regconductores)
+
+        menuprog = menu.addMenu("&Administración")
+        menuprog.addAction(self.mdashboard)
+        confUsuario = menuprog.addMenu("&Mant. Usuarios")
+        confUsuario.addAction(self.newusers)
+        confUsuario.addAction(self.edit_password)
+        self.menu_confUsuario = confUsuario
+
         # # BARRA DE ESTADO .....................................
+        # self.progress = QProgressBar()
+        # self.progress.setFixedSize(150, 16)
+        # self.progress.setAlignment(Qt.AlignVCenter | Qt.AlignLeft)
+
+            # margin-right:7px;
+            # margin-left: 3px;
         ff = """
         QProgressBar {
             border: solid #f0f0f0;
@@ -179,8 +336,11 @@ class Principal(QMainWindow, ui_form):
             color: #fff;
         }      
         """
+        # self.progress.setStyleSheet(ff)
+        # self.progress.setFixedHeight(14)
         self.lusuario.setText(self.tusuario)
-    
+        # self.statusBar.addPermanentWidget(self.lvacio, 1)
+
   # ============================================================= BARRA DE ESTADO (STATUSBAR) =========================================================================
         acercaDe = QAction(self.style().standardIcon(QStyle.SP_MessageBoxInformation),
                            " Acerca de", self)
@@ -192,7 +352,38 @@ class Principal(QMainWindow, ui_form):
         self.valor_tabla_por_filtro = ''
         self.eventos()
 
+        # variable de ventanas ..............
+        # self.ventana_dw = uiMainDescargas('file_reports/list_downloads/', self)
+        # self.ventana_ind = uiMainDescargasIndi(
+        #     'file_reports/list_downloads/', self)
+        self.ventana_vista_documentos_pdf = vd.UiVistaMasterPdf(self)
+
+        # self.ventana_sin_detalle = vsd.UiVistaSinDetalle(self)
+
         self.limpiar_file_descargas()
+
+        # ..............................................................
+        self.ventana_descarga_gral = VentanasDescargaPrincipal()
+        # self.ventana_descarga_gral.set_ventana_descarga_gral(self.ventana_dw)
+
+        # self.ventana_descarga_ind = ventanasDescargasManager()
+        # self.ventana_descarga_ind.set_ventana_descarga(self.ventana_ind)
+
+        # -- Contenedor General - lateral : Detalles - imagenes
+        self.ventana_flotante = cf.UiMasterVistaFlotante(self)
+        # -- asignamos variable singleton del con- general ...
+        self.ventana_vista_general = VentanasVisorPrincipal()
+        self.ventana_vista_general.set_ventana_vista(self.ventana_flotante)
+
+        # --  Procesa todas imagenes laterales (PDF - JPG) ...
+        self.ventana_vista_pdf = procesa_vista_pdf.ProcesaVistaPdf(self)
+        
+        # ..............................................................
+
+        self.valor_ancho = 0.53
+        self.valor_para_detalle = 0.41
+        self.valor_para_pdf = 0.53
+        # self.ventana_param_vista()
 
         self.mdi.subWindowActivated.connect(self.actualizar_barra_al_cambiar_ventana)
 
@@ -240,11 +431,63 @@ class Principal(QMainWindow, ui_form):
             self.ventana_dw.close()
         QMainWindow.keyPressEvent(self, event)
 
+    def resizeEvent(self, event):  # type: ignore
+        pass
+        # if self.ventana_dw.isVisible():
+        #     ventana = self.ventana_descarga_gral.get_ventana_descarga_gral()
+
+        #     ventana.mov_relativo()
+        #     ventana.establece_altura()
+        #     # super().resizeEvent(event)
  
+        # if self.ventana_ind.isVisible():
+        #     ventana = ventanasDescargasManager().get_ventana_descarga()
+        #     ventana.mov_relativo()
+        #     # super().resizeEvent(event)
+
+        # if self.ventana_flotante.isVisible():
+        #     ventanamd = self.ventana_vista_general.get_ventana_vista()
+        #     ventanamd.mov_relativo()
+        #     ventanamd.establece_altura()
+        # self.ventana_flotante.resetea_anchos()
+
+    def moveEvent(self, event):  # type: ignore
+        pass
+        # if self.ventana_dw.isVisible():
+        #     self.ventana_descarga_gral.get_ventana_descarga_gral().mov_relativo()
+        #     # super().moveEvent(event)
+
+        # if self.ventana_ind.isVisible():
+        #     # self.ventana_ind.close()
+        #     ventana = ventanasDescargasManager().get_ventana_descarga()
+        #     ventana.mov_relativo()
+        #     # ventana.resetea_anchos()
+        #     # super().moveEvent(event)
+
+        # if self.ventana_flotante.isVisible():
+        #     ventanavm = self.ventana_vista_general.get_ventana_vista()
+        #     ventanavm.mov_relativo()
+        #     ventanavm.establece_altura()
+
     def eventos(self):
         # self.treemenu.itemPressed.connect(self.handleItemPress)
         self.treemenu.itemClicked.connect(self.acceso_treewidget)
 
+    def mostrar_ocultar_menu(self, event):
+        ventanamd = self.ventana_vista_general.get_ventana_vista()
+        if event:
+            self.frame_6.setVisible(False)
+            # if self.barra_t.vista_detalle.isChecked() :
+            #   # self.valor_ancho = self.valor_para_detalle
+            #   return
+        else:
+            self.frame_6.setVisible(True)
+            # if self.barra_t.vista_detalle.isChecked() :
+            #   # self.valor_ancho = self.valor_para_detalle
+            #   return
+
+        self.ventana_flotante.resetea_anchos()
+        # self.valor_ancho = self.valor_para_pdf
 
     def limpiar_file_descargas(self):
         ruta = "file_reports\\list_downloads\\"
@@ -353,11 +596,55 @@ class Principal(QMainWindow, ui_form):
         # Operaciones ......................................
         # ..................................................
         items_values = {
-            'Programacion Flota': [MainProgramacionFlete, 'MainProgramacionFlete']
+            'Programacion Flota': [MainProgramacionFlete, 'MainProgramacionFlete'],
+            # 'Monitoreo': [MainmonitoreoView, 'MainmonitoreoView'],
+
+            # 'Facturas - Ventas': [ui_facturasVentas, 'ui_facturasVentas'],
+            # 'Facturas - Compras': [uiFacturasCompras, 'uiFacturasCompras'], 
+            # 'Sub - Contratados': [ui_facturasVentas, 'ui_facturasVentas'],
+            # 'Detracciones': [uiMainDetracciones, 'uiMainDetracciones'],
+            # 'Gestion Ordenes': [uiMainOrdenesView, 'uiMainOrdenesView'],
+            # 'Master Fletes': [uiMainMaster, 'uiMainMaster'],
+            # 'Master Guias': [uiMasterGuias, 'uiMasterGuias'],
+            # 'Guia Transportista': [UiMainGuiasElectronicasTransp, 'UiMainGuiasElectronicasTransp'],
+            # 'Lista Solped': [UiMainSolpedServices, 'UiMainSolpedServices'],
+            # 'Proceso Liquidacion': [UiMainProcesosSolped, 'UiMainProcesosSolped'],
+
+            # 'Lista General': [UiMainLiquidacionViajes, 'UiMainLiquidacionViajes'],
+            # 'Info. Principal': [MainCombustible, 'MainCombustible'],
+
+            # 'Cuentas por Cobrar': [UiMainCuentasPorCobrar, 'UiMainCuentasPorCobrar'],
+            # 'Cuentas por Pagar': [UiMainCuentasPorPagar, 'UiMainCuentasPorPagar'],
+            # 'Guias Sin Factura': [UiMainGuiasPorCobrar, 'UiMainGuiasPorCobrar'],
+            # 'Bancos': [UiMainBancos, 'UiMainBancos'],
+            # 'Movimientos Varios': [UiMovimientosVarios, 'UiMovimientosVarios'],
+            # # 'Con Documentos' : [UiCobrosPagos, 'UiCobrosPagos'],s
+
+            # 'Cotizaciones': [UiMainCotizacion, 'UiMainCotizacion'],
+            # # 'Clientes - Proveedores' : [uiClienteProveedores, 'uiClienteProveedores'],
+            # # 'Catalogo Unidades' : [uiCatalogoUnidades, 'uiCatalogoUnidades'],
+
+            # # 'Histoial Consolidado': [MainConsolidadoView, 'MainConsolidadoView'],
+            # 'Ingresos': [IngresoView, 'IngresoView'],
+            # 'Salidas': [SalidasMainView, 'SalidasMainView'],
+            # 'Acumulado Placas': [GastosMantenimientoView, 'GastosMantenimientoView'],
+            # 'Stock': [MainStockView, 'MainStockView'],
+            # 'Transferencias': [MainTransferenciasView, 'MainTransferenciasView'],
+            # 'Gestion de Flota': [MainGestionDeFlota, 'MainGestionDeFlota'],
         }
 
         valor_item = items_values.get(index.text(0))
-        
+        # # Referencia: Iterando sobre el dataframe actual
+        # for row in data.itertuples():
+        #     # Accedes a los campos con punto: row.TIPO_ESTACION, row.GALONES
+        #     if row.TIPO_ESTACION == 'Propia' and row.GALONES > 100: #type:ignore
+        #         nueva_clasificacion.append('ALTO CONSUMO')
+        #     else:
+        #         nueva_clasificacion.append('CONSUMO REGULAR')
+
+        # # NUEVO: Asignar la lista como una nueva columna al final de la iteración
+        # data['CLASIFICACION'] = nueva_clasificacion
+
         if valor_item:
             if index.flags() != Qt.NoItemFlags:
                 self.ventana_a_ejecutarse(valor_item)
@@ -401,8 +688,52 @@ class Principal(QMainWindow, ui_form):
         self.ventana_p = MainClientes(self)
         self.ventana_p.show()
 
+    def ventana_unidades(self):
+        try:
+            self.ventana_u.close()
+        except:
+            pass
+        self.ventana_u = uiCatalogoUnidades(self)
+        self.ventana_u.show()
+
+    def ventana_movimientos(self):
+        try:
+            self.ventana_movi.close()
+        except:
+            pass
+        self.ventana_movi = UiCobrosPagos(self)
+        self.ventana_movi.show()
+
+    def ventana_usuarios_web(self):
+        try:
+            self.ventana_users.close()
+        except:
+            pass
+        self.ventana_users = UiUsuariosWeb(self)
+        self.ventana_users.show()
+
     def ventana_param_vista(self):
         self.ventana_flotante.tipo_visual = self.tipo_vista()
+
+    def ventana_asignar_sueldos(self):
+        try:
+            self.ventana_sueldo.close()
+        except:
+            pass
+
+        self.ventana_sueldo = UiSueldosConductor(self)
+        self.ventana_sueldo.show()
+
+    def ventana_productos_almacen(self):
+        try:
+            self.ventana_productos.close()
+        except:
+            pass
+
+        self.ventana_productos = ProductosAlmacenView(self)
+        self.ventana_productos.show()
+
+    # *********************************************************
 
     def tipo_vista(self):
         with open(rtv("resources/vista_pdf.json"), 'r') as file:
@@ -453,6 +784,40 @@ class Principal(QMainWindow, ui_form):
         except:
             pass
 
+    # ..........................................
+    # ..........................................
+    def ventana_ordenes(self):
+        if self.validar_sub_ventana('ui_ListaOrdenes') is None:
+            objeto = uiListaOrdenes(self)
+            objeto.inicio_app()
+            self.muestra_ventana(objeto)
+        else:
+            self.seleccion_ventana('ui_ListaOrdenes')
+
+    def ventana_inventario(self):
+        if self.validar_sub_ventana('uiMainInventario') is None:
+            objeto = uiMainInventario(self)
+            objeto.inicio_app()
+            self.muestra_ventana(objeto)
+        else:
+            self.seleccion_ventana('uiMainInventario')
+    # ............................................
+
+    def ventanaconductores(self):
+        ventana = ui_conductores(self)
+        ventana.show()
+
+    def ventana_password(self):
+        ventanapsw = ui_cambiopassword(self)
+        ventanapsw.show()
+
+    def ventana_totales_ventas(self):
+        try:
+            self.ventanatv.close()
+        except:
+            pass
+        self.ventanatv = ui_totales_ventas(self)
+        self.ventanatv.show()
 
     # Butons Visualizacion ....................................
     # .........................................................
@@ -494,6 +859,21 @@ class Principal(QMainWindow, ui_form):
         self.active_subventana('signal_pdf')
 
     def active_subventana(self, signal:str):
+        # activa = self.mdi.activeSubWindow()
+        # if activa == None:
+        #     return
+        # activa = activa.widget()
+
+        # try:
+        #     values_signals = {
+        #         'signal_detalles': activa.signal_detalles,
+        #         'signal_pdf': activa.signal_pdf,
+        #     }
+        #     values_signals.get(signal).emit()
+        # except:
+        #     pass
+
+
         activa = self.mdi.activeSubWindow()
         if activa == None:
             return

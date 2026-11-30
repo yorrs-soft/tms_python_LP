@@ -14,6 +14,7 @@ class NuevaProgramacion(BaseModel):
 	destino:str
 	detalle:str
 	montoFlete:float
+	usuario: str
 
 
 
