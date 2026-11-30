@@ -67,5 +67,5 @@ def cambio_de_estado_programacion(
     except (IdNoExiste) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
-    except ConflictoEstadoProgramacion as exc:
+    except ViajeConEstado as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc

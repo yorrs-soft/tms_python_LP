@@ -102,11 +102,19 @@ class AsignarRutaView(QDialog, ui_form):
     # PROCESAR OPERACION ---------------------------
     def guardar_cambio_ruta(self):
         if valida_campos_vacios(self, self.frame_3): return
+        
+        item = self.modelo.get_objeto_seleccionado()
+        if not item: return
 
+        data_json = {
+            "codigo_viaje": item.id_viaje,
+            "estado_anterior": item.estado_flete,
+            "estado": self.id_estado
+        }
         self.parent_main.ejecutar_api_con_modal(
             funcion_api= self.api.guardar_cambio_estado,
             callback_exito=self.procesar_cambio_estado,
-            # mostrar_alerta_exito=False
+            datos_json = data_json
         )
 
 
