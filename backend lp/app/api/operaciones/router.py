@@ -1,6 +1,6 @@
 
 from app.api.clientes.excepciones import RucNoExiste
-from app.api.operaciones.excepciones import ConductorNoExiste, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, SoatVencido, ViajeConEstado, ViajeFacturado
+from app.api.operaciones.excepciones import ConductorNoExiste, ConflictoEstadoProgramacion, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, SoatVencido, ViajeConEstado, ViajeFacturado
 from app.api.operaciones.schemas import CambioEstado, NuevaProgramacion
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -63,5 +63,9 @@ def cambio_de_estado_programacion(
     servicio: ProgramacionService = Depends()):
     try:
         return servicio.guardar_cambio_estado(datos)
+    
     except (IdNoExiste) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    except ConflictoEstadoProgramacion as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
