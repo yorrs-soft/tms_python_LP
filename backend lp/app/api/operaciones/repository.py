@@ -7,6 +7,16 @@ class OperacionesRepository(BaseRepository):
         super().__init__(db_connection)
 
 
+    def existe_viaje_por_codigo(self, codigo_viaje: str) -> bool:
+        query = """ 
+            SELECT 1
+            FROM programacion_unidades
+            WHERE codigo_viaje = %s
+            LIMIT 1
+        """
+        fila = self.execute_query(query, (codigo_viaje,), fetch_one=True)
+        return fila is not None
+
     def listar_flota_programada(self):
         query = """
             SELECT p.codigo_viaje, p.ruc as ruc, c.razon_social, 
@@ -42,6 +52,13 @@ class OperacionesRepository(BaseRepository):
             LEFT JOIN catalogo_estados_programacion ce on ce.id_estados = p.estado_programacion
             group by p.codigo_viaje
             LIMIT 25
+        """
+        return self.execute_query(query)
+
+    def get_lista_estados_programacion(self):
+        query = """
+            SELECT id_estados, nombre
+            FROM catalogo_estados_programacion
         """
         return self.execute_query(query)
 
@@ -118,3 +135,15 @@ class OperacionesRepository(BaseRepository):
             where codigo_viaje =%s
         """
         return self.execute_query(query, (id_viaje,) )
+
+
+
+    def guardar_cambio_estado(self, datos):
+        params = (datos.estado, datos.codigo_viaje)
+
+        query = """
+            UPDATE programacion_unidades
+                set estado_programacion=%s
+                where codigo_viaje=%s
+        """
+        return self.execute_transaction(query, params)

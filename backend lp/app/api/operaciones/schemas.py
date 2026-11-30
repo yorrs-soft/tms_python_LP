@@ -17,4 +17,6 @@ class NuevaProgramacion(BaseModel):
 	usuario: str
 
 
-
+class CambioEstado(BaseModel):
+	codigo_viaje: str
+	estado:int

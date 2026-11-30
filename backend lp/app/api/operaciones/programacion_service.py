@@ -6,7 +6,7 @@ from app.api.clientes.repository import ClientesRepository
 from app.api.operaciones.excepciones import (ConductorNoExiste, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
     SoatVencido, ViajeConEstado, ViajeFacturado)
 from app.api.operaciones.repository import OperacionesRepository
-from app.api.operaciones.schemas import NuevaProgramacion
+from app.api.operaciones.schemas import CambioEstado, NuevaProgramacion
 from fastapi import Depends
 
 
@@ -23,6 +23,9 @@ class ProgramacionService:
 
     def lista_flota_monitoreo(self):
         return self.programacion_repo.get_lista_monitoreo()
+
+    def lista_estados_programacion(self):
+        return self.programacion_repo.get_lista_estados_programacion()
 
 
     def registrar_nueva_programacion(self, datos_progr:NuevaProgramacion):
@@ -73,7 +76,6 @@ class ProgramacionService:
 
     # -- VALIDACIONES ----------------------------
     # --------------------------------------------
-    
     def valida_vigencia_soat_revision_tecnica(self, placa):
         fila = self.programacion_repo.soat_esta_vencido(placa)
         hoy = date.today()  
@@ -95,3 +97,18 @@ class ProgramacionService:
         data = self.programacion_repo.viaje_esta_facturado(id_viaje)
         if data:
             raise ViajeFacturado("El viaje ya se encuentra Facturado")
+
+
+
+    # -- ESTADOS ----------------------
+    # ---------------------------------
+
+    def guardar_cambio_estado(self, datos:CambioEstado):
+        filas = self.programacion_repo.guardar_cambio_estado(datos)
+
+        if filas == 0 and not self.programacion_repo.existe_viaje_por_codigo( datos.codigo_viaje):
+            raise IdNoExiste("El viaje no existe")
+
+        return {"message": "Estado de programación guardado"}
+
+        
