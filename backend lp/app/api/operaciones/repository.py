@@ -1,5 +1,6 @@
 
 from fastapi import Depends
+from app.api.operaciones.schemas import CambioEstado
 from app.core.db import BaseRepository, obtener_conexion_bd
 
 class OperacionesRepository(BaseRepository):
@@ -138,12 +139,21 @@ class OperacionesRepository(BaseRepository):
 
 
 
-    def guardar_cambio_estado(self, datos):
-        params = (datos.estado, datos.codigo_viaje)
+    def guardar_cambio_estado(self, datos: CambioEstado):
+       query = """
+           UPDATE programacion_unidades
+           SET estado_programacion = %s
+           WHERE codigo_viaje = %s
+             AND estado_programacion = %s
+       """
+       params = (datos.estado, datos.codigo_viaje, datos.estado_anterior)
+       return self.execute_transaction(query, params, row_count=True)
 
+
+    def obtener_estado_programacion(self, codigo_viaje: str):
         query = """
-            UPDATE programacion_unidades
-                set estado_programacion=%s
-                where codigo_viaje=%s
+           SELECT estado_programacion
+           FROM programacion_unidades
+           WHERE codigo_viaje = %s
         """
-        return self.execute_transaction(query, params)
+        return self.execute_query(query, (codigo_viaje,), fetch_one=True)

@@ -3,7 +3,7 @@ from datetime import date, datetime
 
 from app.api.clientes.excepciones import RucNoExiste
 from app.api.clientes.repository import ClientesRepository
-from app.api.operaciones.excepciones import (ConductorNoExiste, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
+from app.api.operaciones.excepciones import (ConductorNoExiste, ConflictoEstadoProgramacion, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
     SoatVencido, ViajeConEstado, ViajeFacturado)
 from app.api.operaciones.repository import OperacionesRepository
 from app.api.operaciones.schemas import CambioEstado, NuevaProgramacion
@@ -104,11 +104,27 @@ class ProgramacionService:
     # ---------------------------------
 
     def guardar_cambio_estado(self, datos:CambioEstado):
+        transiciones = {
+            2: {1},     
+            1: {3, 4}, 
+        }
+
+        permitidos = transiciones.get(datos.estado_anterior, set())
+
+        if datos.estado not in permitidos:
+            raise ConflictoEstadoProgramacion( "El cambio de estado solicitado no está permitido." )
+
         filas = self.programacion_repo.guardar_cambio_estado(datos)
 
-        if filas == 0 and not self.programacion_repo.existe_viaje_por_codigo( datos.codigo_viaje):
-            raise IdNoExiste("El viaje no existe")
+        if filas == 0:
+            fila = self.programacion_repo.obtener_estado_programacion( datos.codigo_viaje   )
+
+            if fila is None:
+                raise IdNoExiste("El viaje no existe.")
+
+            if fila["estado_programacion"] != datos.estado:
+                raise ConflictoEstadoProgramacion(
+                    "El estado del viaje cambió. Actualiza la lista e inténtalo de nuevo."
+                )
 
         return {"message": "Estado de programación guardado"}
-
-        

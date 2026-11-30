@@ -25,3 +25,7 @@ class SoatVencido(OperacionesError):
 
 class RevisionTecnicaVencida(OperacionesError):
 	pass
+
+
+class ConflictoEstadoProgramacion(Exception):
+    pass

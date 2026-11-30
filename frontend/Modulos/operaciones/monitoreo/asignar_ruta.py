@@ -34,8 +34,9 @@ class AsignarRutaView(QDialog, ui_form):
         self.setupUi(self)
         self.setWindowTitle("Registro - edicion")
 
-        self.setWindowFlag(Qt.WindowMinimizeButtonHint, True)
         self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
+        self.setWindowFlag(Qt.MSWindowsFixedSizeDialogHint, True)
+        
         self.setWindowModality(Qt.WindowModal)
 
         self.tipo = tipo
