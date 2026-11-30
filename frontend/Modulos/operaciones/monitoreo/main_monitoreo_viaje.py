@@ -1,6 +1,7 @@
 
 from typing import TYPE_CHECKING
 
+from Modulos.operaciones.monitoreo.asignar_ruta import AsignarRutaView
 from Modulos.operaciones.monitoreo.delegate_monitoreo import DelegateMonitoreo
 from Modulos.operaciones.monitoreo.monitoreo_controller import MonitoreoController
 from Modulos.operaciones.monitoreo.monitoreo_model import MonitoreoModel
@@ -102,12 +103,9 @@ class MainMonitoreoViaje(DialogoBase, ui_form, ControladorBase):
 
         menu = MenuContextualTablas(self)
         menu.createItemMenu(['', 'Opciones :'], '').menu_enabled(False)
-        menu.createItemMenu(['edita', 'Editar'], )
-        menu.createItemMenu(['elimina', 'Eliminar viaje Programado'], self.controller.eliminar_viaje)
-        menu.add_separator()
-        # menu.createItemMenu(['mas_detalle', ''], '')
-        menu.createItemMenu(['mas_detalle', 'Ver detalle lateral'], '')
-
+        menu.createItemMenu(['edita', 'Asignar ruta'], self.ver_asignar_ruta)
+        menu.createItemMenu(['exportapdf', 'Cargar guia conformidad'], )
+      
         menu.view_menu(self.get_tabla(), posicion)
 
 
@@ -141,9 +139,10 @@ class MainMonitoreoViaje(DialogoBase, ui_form, ControladorBase):
         self.get_tabla().setCurrentCell(0, 0)
 
     # -- VENTANAS MODALES -------------
-    def abrir_nuevo_registro(self, tipo):
-        self.vista_nueva = RegistroViajeView(self.modelo, tipo, self)
-        self.vista_nueva.show()
+    def ver_asignar_ruta(self):
+        tipo = "NUEVO"
+        self.vista_asiganr = AsignarRutaView(self.modelo, tipo, self)
+        self.vista_asiganr.show()
 
 
     def proceso_limpiar_filtro(self):

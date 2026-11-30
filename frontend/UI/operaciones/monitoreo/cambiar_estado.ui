@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>297</width>
+    <width>325</width>
     <height>126</height>
    </rect>
   </property>
@@ -131,6 +131,30 @@
             <font>
              <family>Calibri</family>
             </font>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="valor_estado">
+           <property name="minimumSize">
+            <size>
+             <width>20</width>
+             <height>20</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>20</height>
+            </size>
+           </property>
+           <property name="font">
+            <font>
+             <family>Calibri</family>
+            </font>
+           </property>
+           <property name="text">
+            <string>-</string>
            </property>
           </widget>
          </item>
