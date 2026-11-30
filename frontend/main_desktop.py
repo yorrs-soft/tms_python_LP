@@ -14,8 +14,10 @@ __version__ = "2.0"
 import json
 import os
 from dotenv import load_dotenv
-
 load_dotenv()
+
+from Modulos.operaciones.monitoreo.main_monitoreo_viaje import MainMonitoreoViaje
+
 from PyQt5 import uic
 from PyQt5.QtGui import QCloseEvent, QIcon, QMovie, QPixmapCache
 from PyQt5.QtCore import (QSize, Qt,  QThread,  pyqtSignal, pyqtSlot, QTimer)
@@ -27,7 +29,7 @@ from Modulos.menu_herramientas.clientes_proveedores.main_clientes import MainCli
 # Carga variables del archivo .env al entorno
 
 from Modulos.consumo_apis_servidor.api_task_general import ApiManager
-from Modulos.operaciones.programacion_fletes.main_programacion_flete import MainProgramacionFlete
+from Modulos.operaciones.programacion_fletes.views.main_programacion_flete import MainProgramacionFlete
 
 
 # from Modulos.Almacen.inventario.views.historial_consolidado.main_consolidado_view import MainConsolidadoView
@@ -597,7 +599,7 @@ class Principal(QMainWindow, ui_form):
         # ..................................................
         items_values = {
             'Programacion Flota': [MainProgramacionFlete, 'MainProgramacionFlete'],
-            # 'Monitoreo': [MainmonitoreoView, 'MainmonitoreoView'],
+            'Monitoreo': [MainMonitoreoViaje, 'MainMonitoreoViaje'],
 
             # 'Facturas - Ventas': [ui_facturasVentas, 'ui_facturasVentas'],
             # 'Facturas - Compras': [uiFacturasCompras, 'uiFacturasCompras'], 

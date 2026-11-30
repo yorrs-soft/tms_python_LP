@@ -11,7 +11,7 @@ class OperacionesRepository(BaseRepository):
         query = """
             SELECT p.codigo_viaje, p.ruc as ruc, c.razon_social, 
             p.fecha_programacion ,
-            tracto, acoplado, origen, destino, detalle, monto_flete as felte, 
+            tracto, acoplado, origen, destino, detalle, monto_flete as flete, 
             ce.nombre as estado,
             concat(cnd.nombres, ' ', cnd.apellidos) as nombre_conductor,
             dni_conductor, fp.id_factura
@@ -23,6 +23,36 @@ class OperacionesRepository(BaseRepository):
             limit 25 
             """
         return self.execute_query(query)
+
+    def get_lista_monitoreo(self):
+        query = """
+            SELECT p.codigo_viaje, p.ruc as ruc, c.razon_social, 
+            p.fecha_programacion ,
+            tracto, acoplado, origen, destino, detalle, monto_flete as flete, 
+            p.detalle, ce.nombre as estado, g.recibida, 
+            g.id_guia as asignada, 
+            coalesce(group_concat( concat(g.serie, ' ', g.correlativa) separator '\n'), '-') as nro_guias,
+            concat(cnd.nombres, ' ', cnd.apellidos) as nombre_conductor,
+            dni_conductor, fp.id_factura, cantidad_incidencias
+            from programacion_unidades p
+            inner join clientes c on c.ruc = p.ruc
+            INNER JOIN conductores cnd on cnd.dni_conductor = p.id_conductor
+            LEFT JOIN facturas_programacion fp on fp.codigo_viaje = p.codigo_viaje
+            LEFT JOIN guias g on g.codigo_viaje = p.codigo_viaje
+            LEFT JOIN catalogo_estados_programacion ce on ce.id_estados = p.estado_programacion
+            group by p.codigo_viaje
+            LIMIT 25
+        """
+        return self.execute_query(query)
+
+
+    def soat_esta_vencido(self, placa):
+        query = """
+            SELECT fecha_soat, fecha_revision_tecnica
+            from unidades 
+            where placa = %s
+        """
+        return self.execute_query(query, (placa,), fetch_one=True)
 
 
     def existe_placa(self, param):
@@ -66,17 +96,17 @@ class OperacionesRepository(BaseRepository):
 
     def eliminar_viaje(self, id_viaje):
         query = """
-            DELETE FROM programacion_flota
-                where id_programacion=%s
+            DELETE FROM programacion_unidades
+                where codigo_viaje=%s
         """
         return self.execute_transaction(query, (id_viaje,))
 
 
     def viaje_esta_programado(self, id_viaje):
         query = """
-            SELECT estado
-            from programacion_flota 
-            where id_programacion=%s
+            SELECT estado_programacion as estado
+            from programacion_unidades 
+            where codigo_viaje=%s
         """
         return self.execute_query(query, (id_viaje,), fetch_one=True )
 
@@ -84,7 +114,7 @@ class OperacionesRepository(BaseRepository):
     def viaje_esta_facturado(self, id_viaje):
         query = """
             SELECT id_factura
-            from programacion_flota_facturas
-            where id_programacion =%s
+            from facturas_programacion
+            where codigo_viaje =%s
         """
         return self.execute_query(query, (id_viaje,) )

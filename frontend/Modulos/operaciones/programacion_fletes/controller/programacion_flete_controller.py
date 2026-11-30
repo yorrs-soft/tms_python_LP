@@ -9,7 +9,7 @@ from generales.funcionesGenerales import seleccion_proceso
 from generales.toolsutils.placas_autocompletado import PlacasAutoCompletado
 
 if TYPE_CHECKING:
-    from Modulos.operaciones.programacion_fletes.main_programacion_flete import MainProgramacionFlete
+    from Modulos.operaciones.programacion_fletes.views.main_programacion_flete import MainProgramacionFlete
 
 
 class ProgramacionFleteController:

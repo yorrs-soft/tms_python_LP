@@ -35,6 +35,11 @@ class ApiProgramacion:
 
 
     @staticmethod
+    def listar_monitoreo():
+         return ApiProgramacion._ejecutar_peticion("GET", endpoint='/monitoreo')
+
+
+    @staticmethod
     def crear_nueva_programacion(datos_json):
         return ApiProgramacion._ejecutar_peticion("POST", endpoint='/programacion', json_data=datos_json)
 

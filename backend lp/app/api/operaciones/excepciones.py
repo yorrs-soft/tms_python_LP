@@ -21,3 +21,7 @@ class ViajeFacturado(OperacionesError):
 
 class SoatVencido(OperacionesError):
 	pass
+
+
+class RevisionTecnicaVencida(OperacionesError):
+	pass

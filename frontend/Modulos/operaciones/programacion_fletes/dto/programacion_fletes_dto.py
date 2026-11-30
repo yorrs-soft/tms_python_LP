@@ -23,9 +23,9 @@ class ProgramacionFletesDTO:
     @classmethod
     def desde_sql(cls, data:dict):
         return cls(
-            id_viaje=data['id_programacion'],
+            id_viaje=data['codigo_viaje'],
             fecha_programacion=data['fecha_programacion'],
-            razon_social = data['razonsocial'],
+            razon_social = data['razon_social'],
             tracto = data['tracto'],
             acoplado = data['acoplado'],
             conductor= data['nombre_conductor'],
