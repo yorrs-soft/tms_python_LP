@@ -1,6 +1,7 @@
 
 from PyQt5.QtCore import (Qt)
 
+from Modulos.operaciones.monitoreo.monitoreo_dto import MonitoreoDTO
 from Modulos.operaciones.programacion_fletes.dto.programacion_fletes_dto import ProgramacionFletesDTO
 from generales.colores_app import ColoresApp
 from generales.funcionesGenerales import (setitemTabla)
@@ -55,17 +56,19 @@ class ContenidoProgramacionFlete():
 			tabla.setItem(fila, 3, setitemTabla(self, 'colum', placas , 'C'))
 			tabla.setItem(fila, 4, setitemTabla(self, 'colum', ' ' + str(x.conductor) , 'I'))
 			tabla.setItem(fila, 5, setitemTabla(self, 'colum', ' ' + ruta , 'I'))
-			tabla.setItem(fila, 6, setitemTabla(self, 'colum', ' ' + x.estado_viaje, 'I'))
-			tabla.setItem(fila, 7, setitemTabla(self, 'colum', x.get_recibida, 'C'))
-			tabla.setItem(fila, 8, setitemTabla(self, 'colum', x.get_asignada, 'C'))
-			tabla.setItem(fila, 9, setitemTabla(self, 'colum', x.get_numero_guia , 'C'))
-			tabla.setItem(fila,10, setitemTabla(self, 'colum', ' ' + x.incidencia[:60], 'I'))
+			tabla.setItem(fila, 6, setitemTabla(self, 'colum', ' ' + x.detalle , 'I'))
+			tabla.setItem(fila, 7, setitemTabla(self, 'colum', ' ' + x.estado_flete, 'I'))
+			tabla.setItem(fila, 8, setitemTabla(self, 'colum', x.get_recibida, 'C'))
+			tabla.setItem(fila, 9, setitemTabla(self, 'colum', x.get_asignada, 'C'))
+			tabla.setItem(fila, 10, setitemTabla(self, 'colum', x.nro_guias , 'C'))
+			tabla.setItem(fila, 11, setitemTabla(self, 'colum', x.incidencias, 'C'))
 			tabla.item(fila,0).setFlags(Qt.ItemIsEnabled)
+			# tabla.item(fila,6).setFlags(Qt.ItemIsEnabled)
 			tabla.item(fila,7).setFlags(Qt.ItemIsEnabled)
-			tabla.item(fila,6).setFlags(Qt.ItemIsEnabled)
 			tabla.item(fila,8).setFlags(Qt.ItemIsEnabled)
 			tabla.item(fila,9).setFlags(Qt.ItemIsEnabled)
 			tabla.item(fila,10).setFlags(Qt.ItemIsEnabled)
+			tabla.item(fila,11).setFlags(Qt.ItemIsEnabled)
 		
 			fila +=1
 		tabla.resizeRowsToContents()

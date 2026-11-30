@@ -6,7 +6,6 @@ from PyQt5.QtGui import (QIcon, QKeyEvent)
 from PyQt5.QtCore import (Qt, pyqtSignal)
 from PyQt5.QtWidgets import (QApplication, QMessageBox, QTableWidget)
 
-
 from Modulos.consumo_apis_servidor.controlador_base import ControladorBase
 from Modulos.Herramientas.ruta_relativa import resolver_ruta as rtv
 from Modulos.contentablas.contenido_programacion_flete import ContenidoProgramacionFlete
@@ -23,7 +22,6 @@ from generales.toolsutils.spinner_api.dialogo_base import DialogoBase
 
 if TYPE_CHECKING:   
     from main_desktop import Principal
-
 
 qtCreatorFile = rtv("UI/programacion_flota.ui") 
 ui_form, QtBaseClass = uic.loadUiType(qtCreatorFile) 
@@ -109,6 +107,7 @@ class MainProgramacionFlete(DialogoBase, ui_form, ControladorBase):
         menu.createItemMenu(['edita', 'Editar'], )
         menu.createItemMenu(['elimina', 'Eliminar viaje Programado'], self.controller.eliminar_viaje)
         menu.add_separator()
+        # menu.createItemMenu(['mas_detalle', ''], '')
         menu.createItemMenu(['mas_detalle', 'Ver detalle lateral'], '')
 
         menu.view_menu(self.get_tabla(), posicion)
@@ -141,9 +140,6 @@ class MainProgramacionFlete(DialogoBase, ui_form, ControladorBase):
 
         self.tabla.tabla_lista_programacion(self.get_tabla(), data, 0 )
         self.get_tabla().setCurrentCell(0, 0)
-
-
-
 
     # -- VENTANAS MODALES -------------
     def abrir_nuevo_registro(self, tipo):

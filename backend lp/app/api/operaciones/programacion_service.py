@@ -1,7 +1,10 @@
 
+from datetime import date, datetime
+
 from app.api.clientes.excepciones import RucNoExiste
 from app.api.clientes.repository import ClientesRepository
-from app.api.operaciones.excepciones import ConductorNoExiste, IdNoExiste, PlacaNoExiste, SoatVencido, ViajeConEstado, ViajeFacturado
+from app.api.operaciones.excepciones import (ConductorNoExiste, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
+    SoatVencido, ViajeConEstado, ViajeFacturado)
 from app.api.operaciones.repository import OperacionesRepository
 from app.api.operaciones.schemas import NuevaProgramacion
 from fastapi import Depends
@@ -16,7 +19,10 @@ class ProgramacionService:
         self.cliente_repo = repo_clientes
 
     def lista_flota_programada(self):
-        return self.programacion_repo.listar_flota_programada()
+        return self.programacion_repo.listar_flota_programada() 
+
+    def lista_flota_monitoreo(self):
+        return self.programacion_repo.get_lista_monitoreo()
 
 
     def registrar_nueva_programacion(self, datos_progr:NuevaProgramacion):
@@ -30,12 +36,12 @@ class ProgramacionService:
             raise PlacaNoExiste("La placa del acoplado ingresada no existe")
 
         if not self.programacion_repo.existe_conductor(datos_progr.idConductor):
-            raise ConductorNoExiste("La licencia ingresada no existe")
+            raise ConductorNoExiste("El dni ingresado no existe")
 
-        if not self.programacion_repo.soat_esta_vencido(datos_progr.tracto):
-            raise SoatVencido("Soat se encuentra vencido")
+        self.valida_vigencia_soat_revision_tecnica(datos_progr.tracto)
 
         nuevo_id = self.programacion_repo.guardar_flete(datos_progr)
+        nuevo_id = "55"
         return {"mensaje": "Viaje programado con éxito", "id": nuevo_id}
 
 
@@ -63,6 +69,27 @@ class ProgramacionService:
 
         return {'message': 'Programación eliminada'}
     
+
+
+    # -- VALIDACIONES ----------------------------
+    # --------------------------------------------
+    
+    def valida_vigencia_soat_revision_tecnica(self, placa):
+        fila = self.programacion_repo.soat_esta_vencido(placa)
+        hoy = date.today()  
+
+        documentos = {
+            "fecha_soat": ("El SOAT", SoatVencido),
+            "fecha_revision_tecnica": ("La revisión técnica", RevisionTecnicaVencida ),
+        }
+
+        for campo, (nombre, excepcion) in documentos.items():
+            vencimiento = fila[campo]
+
+            if vencimiento <= hoy:
+                estado = "vence hoy" if vencimiento == hoy else "ya venció"
+                raise excepcion(f"{nombre} {estado}. Regularice su renovación.")
+
 
     def valida_viaje_facturado(self, id_viaje):
         data = self.programacion_repo.viaje_esta_facturado(id_viaje)

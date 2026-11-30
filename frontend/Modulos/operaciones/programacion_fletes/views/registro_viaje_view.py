@@ -17,7 +17,7 @@ from generales.toolsutils.fecha_utils import FechaUtils
 from generales.toolsutils.placas_autocompletado import PlacasAutoCompletado
 
 if TYPE_CHECKING:   
-    from Modulos.operaciones.programacion_fletes.main_programacion_flete import MainProgramacionFlete
+    from Modulos.operaciones.programacion_fletes.views.main_programacion_flete import MainProgramacionFlete
     
 
 qtCreatorFile = rtv("UI/operaciones/programacion/registro.ui") 
@@ -119,11 +119,10 @@ class RegistroViajeView(QDialog, ui_form):
             ruc=ruc
         )
 
-            
     def mostrar_resultado(self, data):
         try:
             sinalerta(self.ruc)
-            self.razonsocial.setText(str(data['razonsocial']))
+            self.razonsocial.setText(str(data['razon_social']))
             self.bt_guardar.setEnabled(True)
         except:
             self.razonsocial.setText('-')
@@ -181,6 +180,7 @@ class RegistroViajeView(QDialog, ui_form):
         self.dni.setText(str(data['idConductor']))
         self.origen.setText(str(data['origen']))
         self.destino.setText(str(data['destino']))
+        # self.detalle.setText(str(data['detalle']))
         self.importe.setText(str(data['montoFlete']))
 
         formato_moneda(self.importe)
@@ -206,6 +206,7 @@ class RegistroViajeView(QDialog, ui_form):
             "destino": self.destino.text(),
             "detalle": self.detalle.text(),
             "montoFlete": monto_float,
+            "usuario": "43665349"
         }
 
         return payload
@@ -223,11 +224,8 @@ class RegistroViajeView(QDialog, ui_form):
         )
 
     def procesar_guardado(self, data):
-
-        print(data)
-        # self.parent_main.proceso_limpiar_filtro()
-        # self.close()
-
+        self.parent_main.proceso_limpiar_filtro()
+        self.close()
 
 
     # -- EDICION VIAJE ------
