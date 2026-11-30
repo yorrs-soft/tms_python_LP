@@ -8,9 +8,8 @@ class UnidadesRepository(BaseRepository):
 
     def total_unidades(self):
         query = """
-            SELECT placa, tipo, id_empresa
-            FROM catalogo_unidades cu 
-            where id_empresa <> '0'
+            SELECT placa, tipo
+            FROM unidades cu 
         """
         return self.execute_query(query)
 

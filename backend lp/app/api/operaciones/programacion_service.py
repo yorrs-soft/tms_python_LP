@@ -1,7 +1,7 @@
 
 from app.api.clientes.excepciones import RucNoExiste
 from app.api.clientes.repository import ClientesRepository
-from app.api.operaciones.excepciones import ConductorNoExiste, IdNoExiste, PlacaNoExiste, ViajeConEstado, ViajeFacturado
+from app.api.operaciones.excepciones import ConductorNoExiste, IdNoExiste, PlacaNoExiste, SoatVencido, ViajeConEstado, ViajeFacturado
 from app.api.operaciones.repository import OperacionesRepository
 from app.api.operaciones.schemas import NuevaProgramacion
 from fastapi import Depends
@@ -18,6 +18,7 @@ class ProgramacionService:
     def lista_flota_programada(self):
         return self.programacion_repo.listar_flota_programada()
 
+
     def registrar_nueva_programacion(self, datos_progr:NuevaProgramacion):
         if not self.cliente_repo.existe_ruc(datos_progr.ruc):
             raise RucNoExiste("El Ruc del cliente no existe")
@@ -31,8 +32,12 @@ class ProgramacionService:
         if not self.programacion_repo.existe_conductor(datos_progr.idConductor):
             raise ConductorNoExiste("La licencia ingresada no existe")
 
+        if not self.programacion_repo.soat_esta_vencido(datos_progr.tracto):
+            raise SoatVencido("Soat se encuentra vencido")
+
         nuevo_id = self.programacion_repo.guardar_flete(datos_progr)
         return {"mensaje": "Viaje programado con éxito", "id": nuevo_id}
+
 
 
     def eliminar_viaje(self, id_viaje):

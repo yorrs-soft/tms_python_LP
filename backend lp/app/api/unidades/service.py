@@ -19,7 +19,7 @@ class UnidadesService:
             fila = DataUnidades(
                 placa= x['placa'],
                 tipo = x['tipo'],
-                id_empresa= x['id_empresa'],
+                # id_empresa= x['id_empresa'],
             )
             resultado.append(fila)
 

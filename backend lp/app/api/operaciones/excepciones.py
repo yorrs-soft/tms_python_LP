@@ -18,3 +18,6 @@ class ViajeConEstado(OperacionesError):
 
 class ViajeFacturado(OperacionesError):
 	pass
+
+class SoatVencido(OperacionesError):
+	pass

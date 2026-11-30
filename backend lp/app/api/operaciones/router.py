@@ -9,6 +9,10 @@ from app.api.operaciones.programacion_service import ProgramacionService
 router = APIRouter(prefix="/api/operaciones", tags=["operaciones"])
 
 
+@router.get("/")
+def get_lista_programacioness(servicio: ProgramacionService = Depends()):
+    return {"hola": "gola"}
+
 @router.get("/programacion")
 def get_lista_programaciones(servicio: ProgramacionService = Depends()):
     return servicio.lista_flota_programada()
