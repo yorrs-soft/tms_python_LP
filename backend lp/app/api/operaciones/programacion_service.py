@@ -105,7 +105,7 @@ class ProgramacionService:
 
     def guardar_cambio_estado(self, datos: CambioEstado):
         transiciones = {
-            1: {2, 3, 4},  
+            1: {2,  4},  
             2: {3},        
         }
 
