@@ -1,89 +1,71 @@
+
 from app.api.clientes.excepciones import RucNoExiste
-from app.api.operaciones.excepciones import (
-    ConductorNoExiste,
-    EstadoDesactualizado,
-    EstadoNoExiste,
-    IdNoExiste,
-    PlacaNoExiste,
-    UsuarioNoExiste,
-    ViajeConEstado,
-    ViajeFacturado,
-)
-from app.api.operaciones.programacion_service import ProgramacionService
+from app.api.operaciones.excepciones import ConductorNoExiste, ConflictoEstadoProgramacion, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, SoatVencido, ViajeConEstado, ViajeFacturado
 from app.api.operaciones.schemas import CambioEstado, NuevaProgramacion
 from fastapi import APIRouter, Depends, HTTPException
 
+from app.api.operaciones.programacion_service import ProgramacionService
 
 router = APIRouter(prefix="/api/operaciones", tags=["operaciones"])
 
+
+@router.get("/")
+def get_lista_programacioness(servicio: ProgramacionService = Depends()):
+    return {"hola": "gola"}
 
 @router.get("/programacion")
 def get_lista_programaciones(servicio: ProgramacionService = Depends()):
     return servicio.lista_flota_programada()
 
 
+@router.get("/monitoreo")
+def get_lista_monitoreo(servicio: ProgramacionService = Depends()):
+    return servicio.lista_flota_monitoreo()
+
+
 @router.post("/programacion")
 def post_nueva_programacion(
     datos: NuevaProgramacion,
-    servicio: ProgramacionService = Depends(),
+    servicio: ProgramacionService = Depends()
 ):
     try:
         return servicio.registrar_nueva_programacion(datos)
-    except (PlacaNoExiste, ConductorNoExiste, RucNoExiste, UsuarioNoExiste) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
-
-
-@router.get("/programacion/{id_viaje}")
-def get_programacion(id_viaje: int, servicio: ProgramacionService = Depends()):
-    try:
-        return servicio.obtener_viaje(id_viaje)
-    except IdNoExiste as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
-
-
-@router.put("/programacion/{id_viaje}")
-def actualizar_programacion(
-    id_viaje: int,
-    datos: NuevaProgramacion,
-    servicio: ProgramacionService = Depends(),
-):
-    try:
-        return servicio.actualizar_programacion(id_viaje, datos)
-    except IdNoExiste as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
-    except (PlacaNoExiste, ConductorNoExiste, RucNoExiste, UsuarioNoExiste) as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
-    except (ViajeConEstado, ViajeFacturado) as exc:
-        raise HTTPException(status_code=409, detail=str(exc))
+    
+    except (PlacaNoExiste, ConductorNoExiste, RucNoExiste) as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    
+    except (SoatVencido, RevisionTecnicaVencida) as e:
+        raise HTTPException(status_code=409, detail=str(e))
 
 
 @router.delete("/programacion/{id_viaje}")
-def eliminar_viaje_programacion(id_viaje: int, servicio: ProgramacionService = Depends()):
+async def eliminar_viaje_programacion(id_viaje:int, servicio: ProgramacionService=Depends()):
     try:
         return servicio.eliminar_viaje(id_viaje)
+
     except IdNoExiste as exc:
         raise HTTPException(status_code=404, detail=str(exc))
+
     except (ViajeConEstado, ViajeFacturado) as exc:
         raise HTTPException(status_code=409, detail=str(exc))
 
 
-@router.get("/monitoreo")
-def listar_monitoreo(servicio: ProgramacionService = Depends()):
-    return servicio.listar_monitoreo()
-
 
 @router.get("/estados")
-def listar_estados(servicio: ProgramacionService = Depends()):
-    return servicio.listar_estados()
+def get_lista_estados(servicio: ProgramacionService = Depends()):
+    return servicio.lista_estados_programacion()
+
 
 
 @router.put("/estados")
-def cambiar_estado(datos: CambioEstado, servicio: ProgramacionService = Depends()):
+def cambio_de_estado_programacion(
+    datos:CambioEstado,
+    servicio: ProgramacionService = Depends()):
     try:
-        return servicio.cambiar_estado(datos)
-    except IdNoExiste as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
-    except EstadoNoExiste as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
-    except EstadoDesactualizado as exc:
-        raise HTTPException(status_code=409, detail=str(exc))
+        return servicio.guardar_cambio_estado(datos)
+    
+    except (IdNoExiste) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    except ViajeConEstado as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc

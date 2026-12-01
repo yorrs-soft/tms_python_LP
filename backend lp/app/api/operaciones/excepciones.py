@@ -1,34 +1,32 @@
-class OperacionesError(Exception):
-    pass
+# excepciones.py
 
+class OperacionesError(Exception):
+	pass
 
 class PlacaNoExiste(OperacionesError):
-    pass
+	pass
 
 
 class ConductorNoExiste(OperacionesError):
-    pass
-
-
-class UsuarioNoExiste(OperacionesError):
-    pass
-
+	pass
 
 class IdNoExiste(OperacionesError):
-    pass
-
+	pass
 
 class ViajeConEstado(OperacionesError):
-    pass
-
+	pass
 
 class ViajeFacturado(OperacionesError):
+	pass
+
+class SoatVencido(OperacionesError):
+	pass
+
+
+class RevisionTecnicaVencida(OperacionesError):
+	pass
+
+
+class ConflictoEstadoProgramacion(Exception):
     pass
 
-
-class EstadoNoExiste(OperacionesError):
-    pass
-
-
-class EstadoDesactualizado(OperacionesError):
-    pass
