@@ -19,10 +19,12 @@ from .schemas import (
     FacturaDetalle,
     FacturaListado,
     EstadoCobro,
+    GuiaParaFacturar,
     NuevaFactura,
     NuevoAbono,
     ResumenCobro,
     ViajeFactura,
+    ViajePendienteFactura,
 )
 
 
@@ -169,3 +171,18 @@ class FinanzasService:
     def _validar_usuario(self, id_usuario: int) -> None:
         if not self.repo.existe_usuario(id_usuario):
             raise UsuarioNoExiste("El usuario no existe.")
+
+
+    # -- GUIAS PDTES PARA ASOCIAR A FACTURA ----
+    def listar_viajes_pendientes(self, ruc: str) -> list[ViajePendienteFactura]:
+        filas = self.repo.listar_viajes_pendientes(ruc)
+        viajes: dict[int, ViajePendienteFactura] = {}
+
+        for fila in filas:
+            codigo = int(fila["codigo_viaje"])
+            if codigo not in viajes:
+                viajes[codigo] = ViajePendienteFactura.model_validate({**fila, "guias": []})
+
+            viajes[codigo].guias.append(GuiaParaFacturar.model_validate(fila))
+
+        return list(viajes.values())

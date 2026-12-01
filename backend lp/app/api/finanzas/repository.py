@@ -149,3 +149,53 @@ class FinanzasRepository(BaseRepository):
         """
         params = (id_factura, datos.fecha_abono, datos.monto_cobrado, estado, datos.id_usuario)
         return self.execute_transaction(query, params, hacer_commit=False, row_count=False)
+
+
+
+
+    # -- consultas al momento de asociar Factura -----
+    def listar_viajes_pendientes(self, ruc: str):
+        query = """
+            SELECT p.codigo_viaje, p.fecha_programacion, p.tracto, p.acoplado,
+                   p.origen, p.destino, p.detalle, p.monto_flete,
+                   g.id_guia, g.tipo_guia, g.serie, g.correlativa, g.ruta_imagen
+            FROM programacion_unidades AS p
+            INNER JOIN guias AS g ON g.codigo_viaje = p.codigo_viaje
+            WHERE p.ruc = %s
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM facturas_programacion AS fp
+                  WHERE fp.codigo_viaje = p.codigo_viaje
+              )
+            ORDER BY p.fecha_programacion DESC, p.codigo_viaje DESC, g.id_guia
+        """
+        return self.execute_query(query, (ruc,))
+
+    def obtener_codigos_con_guias(self, codigos: list[int]) -> set[int]:
+        if not codigos:
+            return set()
+
+        marcadores = ", ".join(["%s"] * len(codigos))
+        query = f"""
+            SELECT codigo_viaje
+            FROM guias
+            WHERE codigo_viaje IN ({marcadores})
+            FOR SHARE
+        """
+        filas = self.execute_query(query, tuple(codigos))
+        return {int(fila["codigo_viaje"]) for fila in filas}
+
+    def obtener_codigos_facturados(self, codigos: list[int]) -> set[int]:
+        if not codigos:
+            return set()
+
+        marcadores = ", ".join(["%s"] * len(codigos))
+        query = f"""
+            SELECT codigo_viaje
+            FROM facturas_programacion
+            WHERE codigo_viaje IN ({marcadores})
+            FOR SHARE
+        """
+        filas = self.execute_query(query, tuple(codigos))
+        return {int(fila["codigo_viaje"]) for fila in filas}
+    

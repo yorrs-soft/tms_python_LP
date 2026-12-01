@@ -15,12 +15,14 @@ from .schemas import (
     FacturaListado,
     NuevaFactura,
     NuevoAbono,
+    ViajePendienteFactura,
 )
 from .service import FinanzasService
 
 router = APIRouter(prefix="/api/finanzas", tags=["finanzas"])
 
 
+# ok --
 @router.post("/facturas", response_model=FacturaCreada,
      status_code=status.HTTP_201_CREATED,
 )
@@ -36,9 +38,11 @@ def registrar_factura(
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
+# ok --
 @router.get("/facturas", response_model=list[FacturaListado])
 def listar_facturas( servicio: FinanzasService = Depends()):
     return servicio.listar_facturas()
+
 
 
 @router.get("/facturas/{id_factura}", response_model=FacturaDetalle)
@@ -68,3 +72,12 @@ def registrar_abono(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except AbonoSuperaSaldo as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+
+@router.get("/viajes-pendientes", response_model=list[ViajePendienteFactura])
+def listar_viajes_pendientes(
+    ruc: str = Query(pattern=r"^[0-9]{11}$"),
+    servicio: FinanzasService = Depends(),
+):
+    return servicio.listar_viajes_pendientes(ruc)

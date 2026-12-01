@@ -1,12 +1,19 @@
 
 from app.api.clientes.excepciones import RucNoExiste
-from app.api.operaciones.excepciones import ConductorNoExiste, ConflictoEstadoProgramacion, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, SoatVencido, ViajeConEstado, ViajeFacturado
+from app.api.operaciones.excepciones import (
+        ConductorNoExiste, 
+        IdNoExiste,
+        PlacaNoExiste, 
+        RevisionTecnicaVencida, 
+        SoatVencido, ViajeConEstado, ViajeFacturado)
 from app.api.operaciones.schemas import CambioEstado, NuevaProgramacion
 from fastapi import APIRouter, Depends, HTTPException
+from app.api.operaciones.guias.router import router as router_guias
 
 from app.api.operaciones.programacion_service import ProgramacionService
 
 router = APIRouter(prefix="/api/operaciones", tags=["operaciones"])
+router.include_router(router_guias)
 
 
 @router.get("/")

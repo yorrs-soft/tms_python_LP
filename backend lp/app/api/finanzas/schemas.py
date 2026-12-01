@@ -94,3 +94,25 @@ class FacturaListado(BaseModel):
 class FacturaDetalle(FacturaListado):
     viajes: list[ViajeFactura]
     abonos: list[AbonoRegistrado]
+
+
+
+
+class GuiaParaFacturar(BaseModel):
+    id_guia: int
+    tipo_guia: Literal["09", "31"]
+    serie: str
+    correlativa: str
+    ruta_imagen: str | None
+
+
+class ViajePendienteFactura(BaseModel):
+    codigo_viaje: int
+    fecha_programacion: date | None
+    tracto: str | None
+    acoplado: str | None
+    origen: str | None
+    destino: str | None
+    detalle: str | None
+    monto_flete: Decimal
+    guias: list[GuiaParaFacturar]

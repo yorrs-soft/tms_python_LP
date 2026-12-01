@@ -28,3 +28,11 @@ class AbonoSuperaSaldo(FinanzasError):
 
 class FacturaExiste(FinanzasError):
     pass
+
+
+class ViajesYaFacturados(FinanzasError):
+    pass
+
+
+class ViajesSinGuias(FinanzasError):
+    pass
