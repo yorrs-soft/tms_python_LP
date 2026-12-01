@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 
 class NuevaProgramacion(BaseModel):
-    ruc: str = Field(min_length=1, max_length=11)
+    ruc: str = Field(min_length=1, max_length=15)
     fechaProgramacion: date
     tracto: str = Field(min_length=1, max_length=15)
     acoplado: str = Field(min_length=1, max_length=15)
