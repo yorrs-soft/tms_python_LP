@@ -1,12 +1,9 @@
 
-from datetime import date, datetime
-
 from app.api.clientes.excepciones import RucNoExiste
 from app.api.clientes.repository import ClientesRepository
-from app.api.operaciones.excepciones import (ConductorNoExiste, ConflictoEstadoProgramacion, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
-    SoatVencido, ViajeConEstado, ViajeFacturado)
+from app.api.operaciones.excepciones import ConductorNoExiste, IdNoExiste, PlacaNoExiste, ViajeConEstado, ViajeFacturado
 from app.api.operaciones.repository import OperacionesRepository
-from app.api.operaciones.schemas import CambioEstado, NuevaProgramacion
+from app.api.operaciones.schemas import NuevaProgramacion
 from fastapi import Depends
 
 
@@ -19,14 +16,7 @@ class ProgramacionService:
         self.cliente_repo = repo_clientes
 
     def lista_flota_programada(self):
-        return self.programacion_repo.listar_flota_programada() 
-
-    def lista_flota_monitoreo(self):
-        return self.programacion_repo.get_lista_monitoreo()
-
-    def lista_estados_programacion(self):
-        return self.programacion_repo.get_lista_estados_programacion()
-
+        return self.programacion_repo.listar_flota_programada()
 
     def registrar_nueva_programacion(self, datos_progr:NuevaProgramacion):
         if not self.cliente_repo.existe_ruc(datos_progr.ruc):
@@ -39,14 +29,10 @@ class ProgramacionService:
             raise PlacaNoExiste("La placa del acoplado ingresada no existe")
 
         if not self.programacion_repo.existe_conductor(datos_progr.idConductor):
-            raise ConductorNoExiste("El dni ingresado no existe")
-
-        self.valida_vigencia_soat_revision_tecnica(datos_progr.tracto)
+            raise ConductorNoExiste("La licencia ingresada no existe")
 
         nuevo_id = self.programacion_repo.guardar_flete(datos_progr)
-        nuevo_id = "55"
         return {"mensaje": "Viaje programado con éxito", "id": nuevo_id}
-
 
 
     def eliminar_viaje(self, id_viaje):
@@ -73,56 +59,7 @@ class ProgramacionService:
         return {'message': 'Programación eliminada'}
     
 
-
-    # -- VALIDACIONES ----------------------------
-    # --------------------------------------------
-    def valida_vigencia_soat_revision_tecnica(self, placa):
-        fila = self.programacion_repo.soat_esta_vencido(placa)
-        hoy = date.today()  
-
-        documentos = {
-            "fecha_soat": ("El SOAT", SoatVencido),
-            "fecha_revision_tecnica": ("La revisión técnica", RevisionTecnicaVencida ),
-        }
-
-        for campo, (nombre, excepcion) in documentos.items():
-            vencimiento = fila[campo]
-
-            if vencimiento <= hoy:
-                estado = "vence hoy" if vencimiento == hoy else "ya venció"
-                raise excepcion(f"{nombre} {estado}. Regularice su renovación.")
-
-
     def valida_viaje_facturado(self, id_viaje):
         data = self.programacion_repo.viaje_esta_facturado(id_viaje)
         if data:
             raise ViajeFacturado("El viaje ya se encuentra Facturado")
-
-
-
-    # -- ESTADOS ----------------------
-    # ---------------------------------
-
-    def guardar_cambio_estado(self, datos: CambioEstado):
-        transiciones = {
-            1: {2,  4},  
-            2: {3},        
-        }
-
-        if datos.estado not in transiciones.get(datos.estado_anterior, ()):
-            raise ViajeConEstado("El cambio de estado solicitado no está permitido.")
-
-        filas = self.programacion_repo.guardar_cambio_estado(datos)
-
-        if filas == 0:
-            viaje = self.programacion_repo.viaje_esta_programado(datos.codigo_viaje)
-
-            if viaje is None:
-                raise IdNoExiste("El viaje no existe.")
-
-            if viaje["estado"] != datos.estado:
-                raise ViajeConEstado(
-                    "Otro usuario cambió el estado del viaje. Actualiza la lista."
-                )
-
-        return {"message": "Estado de programación guardado"}

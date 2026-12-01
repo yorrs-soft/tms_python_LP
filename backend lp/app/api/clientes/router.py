@@ -7,9 +7,9 @@ from app.api.operaciones.programacion_service import ProgramacionService
 
 router = APIRouter(prefix="/api/clientes", tags=["clientes"])
 
-# @router.get("/")
-# def get_lista_programaciones(servicio: ProgramacionService = Depends()):
-#     return servicio.lista_flota_programada()
+@router.get("/")
+def get_lista_programaciones(servicio: ProgramacionService = Depends()):
+    return servicio.lista_flota_programada()
 
 
 @router.get("/{ruc}")

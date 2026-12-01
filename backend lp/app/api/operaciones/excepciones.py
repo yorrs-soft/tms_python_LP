@@ -18,15 +18,3 @@ class ViajeConEstado(OperacionesError):
 
 class ViajeFacturado(OperacionesError):
 	pass
-
-class SoatVencido(OperacionesError):
-	pass
-
-
-class RevisionTecnicaVencida(OperacionesError):
-	pass
-
-
-class ConflictoEstadoProgramacion(Exception):
-    pass
-

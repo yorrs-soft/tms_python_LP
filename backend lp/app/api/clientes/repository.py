@@ -19,7 +19,7 @@ class ClientesRepository(BaseRepository):
 
     def buscar_razon_social(self, ruc:str):
         query = """
-            SELECT razon_social
+            SELECT razonsocial
             FROM clientes cu 
             where ruc=%s
         """
