@@ -64,7 +64,7 @@ class OperacionesRepository(BaseRepository):
         return self.execute_query(query)
 
 
-    def soat_esta_vencido(self, placa):
+    def get_documentos_unidad(self, placa):
         query = """
             SELECT fecha_soat, fecha_revision_tecnica
             from unidades 

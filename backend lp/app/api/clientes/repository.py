@@ -6,7 +6,7 @@ from app.core.db import BaseRepository, obtener_conexion_bd
 class ClientesRepository(BaseRepository):
     _COLUMNAS = """
         ruc,
-        razon_social AS razonSocial,
+        razon_social,
         direccion,
         dias_credito AS diasCredito
     """
