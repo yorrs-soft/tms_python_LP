@@ -5,7 +5,7 @@ sqlalchemy
 asyncpg
 pydantic
 mysql-connector-python
-dotenv
+python-dotenv
 requests
 urllib3
 bs4

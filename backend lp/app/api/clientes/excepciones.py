@@ -1,9 +1,14 @@
-
 class ClientesError(Exception):
-	pass
+    pass
+
 
 class RucNoExiste(ClientesError):
-	pass
+    pass
+
+
+class RucDuplicado(ClientesError):
+    pass
+
 
 class RucConProgramacion(ClientesError):
-	pass
+    pass

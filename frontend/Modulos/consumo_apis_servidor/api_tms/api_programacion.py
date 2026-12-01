@@ -45,6 +45,18 @@ class ApiProgramacion:
 
 
     @staticmethod
+    def get_informacion_por_viaje(id_viaje):
+        return ApiProgramacion._ejecutar_peticion("GET", endpoint=f'/programacion/{id_viaje}')
+
+
+    @staticmethod
+    def editar_programacion(datos_json, id_viaje):
+        return ApiProgramacion._ejecutar_peticion(
+            "PUT", endpoint=f'/programacion/{id_viaje}', json_data=datos_json
+        )
+
+
+    @staticmethod
     def eliminar_viaje_programado(id_viaje):
         return ApiProgramacion._ejecutar_peticion("DELETE", endpoint=f'/programacion/{id_viaje}')
 

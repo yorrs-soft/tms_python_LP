@@ -1,7 +1,26 @@
 
+from datetime import date, datetime
+from decimal import Decimal
+
 from .config import MYSQL_DATA_BASE, MYSQL_HOST, MYSQL_PASSWORD, MYSQL_USER
 
 import mysql.connector as conx
+
+
+def _jsonable(valor):
+    if isinstance(valor, Decimal):
+        return float(valor)
+    if isinstance(valor, datetime):
+        return valor.isoformat(sep=" ")
+    if isinstance(valor, date):
+        return valor.isoformat()
+    return valor
+
+
+def _normalizar_fila(fila):
+    if not isinstance(fila, dict):
+        return fila
+    return {clave: _jsonable(valor) for clave, valor in fila.items()}
 
 def obtener_conexion_bd():
     conexion = conx.connect(
@@ -29,8 +48,9 @@ class BaseRepository:
         try:
             cursor = self.db.cursor(dictionary=as_dict)
             cursor.execute(query, params)
-            resultado = cursor.fetchone() if fetch_one else cursor.fetchall()
-            return resultado
+            if fetch_one:
+                return _normalizar_fila(cursor.fetchone())
+            return [_normalizar_fila(fila) for fila in cursor.fetchall()]
         finally:
             if cursor is not None:
                 cursor.close()
