@@ -27,6 +27,11 @@ class NuevaGuia(DatosGuia):
     usuario: Annotated[int, Field(gt=0)]
 
 
+class NuevasGuias(BaseModel):
+    usuario: Annotated[int, Field(gt=0)]
+    guias: list[DatosGuia]
+
+
 class GuiaRegistrada(BaseModel):
     id_guia: int
     codigo_viaje: int

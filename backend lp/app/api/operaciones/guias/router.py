@@ -8,7 +8,7 @@ from .excepciones import (
     UltimaGuiaDeViajeFacturado,
     ViajeNoExiste,
 )
-from .schemas import DatosGuia, GuiaRegistrada, NuevaGuia
+from .schemas import DatosGuia, GuiaRegistrada, NuevaGuia, NuevasGuias
 from .service import GuiasService
 
 
@@ -33,9 +33,17 @@ def obtener_guia(codigo_viaje: IdRuta, id_guia: IdRuta, servicio: ServicioGuias)
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
-@router.post("", status_code=status.HTTP_201_CREATED, response_model=GuiaRegistrada)
-def registrar_guia(codigo_viaje: IdRuta, datos: NuevaGuia, servicio: ServicioGuias):
+@router.post(
+    "",
+    status_code=status.HTTP_201_CREATED,
+    response_model=GuiaRegistrada | list[GuiaRegistrada],
+)
+def registrar_guia(
+    codigo_viaje: IdRuta, datos: NuevasGuias | NuevaGuia, servicio: ServicioGuias,
+):
     try:
+        if isinstance(datos, NuevasGuias):
+            return servicio.registrar_guias(codigo_viaje, datos)
         return servicio.registrar_guia(codigo_viaje, datos)
     except ReferenciaGuiaNoExiste as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc

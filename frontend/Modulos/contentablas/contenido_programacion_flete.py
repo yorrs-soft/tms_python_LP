@@ -74,3 +74,43 @@ class ContenidoProgramacionFlete():
 		tabla.resizeRowsToContents()
 
 	
+
+	def llenar_tabla_asociar_guias(self, tabla, rst, referencia):
+		fila = referencia
+		for x in rst:
+			dict_tipos = {
+				"31":'Transportista',
+				"09":'Remitente',
+			}
+
+			tipo_guia = dict_tipos.get(x['tipo_guia'], 'No encontrada')
+
+			tabla.insertRow(fila)
+			tabla.setItem(fila, 0, setitemTabla(self, 'colum', tipo_guia, 'I', colorB=self.colores.color_floral))
+			tabla.setItem(fila, 1, setitemTabla(self, 'colum', x['serie'] , 'C'))
+			tabla.setItem(fila, 2, setitemTabla(self, 'colum', x['correlativa'] , 'C'))
+			tabla.item(fila,0).setFlags(Qt.ItemIsEnabled)	
+			fila +=1
+
+		tabla.resizeRowsToContents()
+
+
+
+	def agregar_ultima_fila_guia(self, tabla, rst, referencia):
+		fila = referencia
+		for x in rst:
+			dict_tipos = {
+				"31":'Transportista',
+				"09":'Remitente',
+			}
+
+			tipo_guia = dict_tipos.get(x['tipo_guia'], 'No encontrada')
+
+			tabla.insertRow(fila)
+			tabla.setItem(fila, 0, setitemTabla(self, 'colum', tipo_guia, 'I', colorB=self.colores.color_floral))
+			tabla.setItem(fila, 1, setitemTabla(self, 'colum', x['serie'] , 'C'))
+			tabla.setItem(fila, 2, setitemTabla(self, 'colum', x['correlativa'] , 'C'))
+			tabla.item(fila,0).setFlags(Qt.ItemIsEnabled)	
+			fila +=1
+
+		tabla.resizeRowsToContents()

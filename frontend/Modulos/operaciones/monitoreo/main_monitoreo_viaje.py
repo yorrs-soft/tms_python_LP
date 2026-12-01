@@ -79,14 +79,12 @@ class MainMonitoreoViaje(DialogoBase, ui_form, ControladorBase):
         self.get_tabla().setItemDelegate(DelegateMonitoreo())
         self.get_tabla().horizontalHeader().sectionClicked.connect(lambda x: ordenar_columna_tabla(self.get_tabla(), x))
 
-        # self.bt_nuevo.clicked.connect(lambda : self.abrir_nuevo_registro('NUEVO'))
-
         self.iconos()
         self.configurar_spinner(self.label_spinner, self.frame_spinner)
         self.inicia_menu()
 
     def iconos(self):
-        self.bt_previus.setIcon(QIcon(':/icons/izquierda'))
+        self.bt_previus.setIcon(QIcon(':/icons/izquierda')) 
         self.bt_next.setIcon(QIcon(':/icons/derecha'))
 
 
@@ -103,7 +101,9 @@ class MainMonitoreoViaje(DialogoBase, ui_form, ControladorBase):
 
         menu = MenuContextualTablas(self)
         menu.createItemMenu(['', 'Opciones :'], '').menu_enabled(False)
-        menu.createItemMenu(['edita', 'Asignar ruta'], self.ver_asignar_ruta)
+        menu.createItemMenu(['send', 'Cambiar estado del viaje'], self.ver_asignar_ruta)
+        menu.createItemMenu(['ingredion', 'Asociar guias remisión'], self.controller.ver_asociar_guias ).menu_enabled(True)
+        menu.add_separator()
         menu.createItemMenu(['exportapdf', 'Cargar guia conformidad'], )
       
         menu.view_menu(self.get_tabla(), posicion)

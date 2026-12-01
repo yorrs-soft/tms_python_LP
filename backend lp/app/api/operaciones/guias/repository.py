@@ -38,7 +38,9 @@ class GuiasRepository(BaseRepository):
         """
         return self.execute_query(query, (codigo_viaje, id_guia), fetch_one=True)
 
-    def insertar_guia(self, codigo_viaje: int, datos: NuevaGuia) -> int:
+    def insertar_guia(
+        self, codigo_viaje: int, datos: NuevaGuia, *, hacer_commit: bool = True,
+    ) -> int:
         query = """
             INSERT INTO guias (
                 codigo_viaje, tipo_guia, serie, correlativa, ruta_imagen,
@@ -51,7 +53,9 @@ class GuiasRepository(BaseRepository):
             datos.correlativa, datos.ruta_imagen, datos.usuario,
         )
         try:
-            return self.execute_transaction(query, params, row_count=False)
+            return self.execute_transaction(
+                query, params, hacer_commit=hacer_commit, row_count=False
+            )
         except IntegrityError as exc:
             if exc.errno == errorcode.ER_NO_REFERENCED_ROW_2:
                 raise ReferenciaGuiaNoExiste("El viaje o el usuario indicado no existe.") from exc

@@ -70,3 +70,12 @@ class ApiProgramacion:
         return ApiProgramacion._ejecutar_peticion("PUT", endpoint='/estados', json_data=datos_json)
 
 
+    @staticmethod
+    def listar_guias_de_Viaje(codigo_viaje):
+        return ApiProgramacion._ejecutar_peticion("GET", endpoint=f'/programacion/{codigo_viaje}/guias')
+
+
+    @staticmethod
+    def asociar_guias_a_viaje(data_json, codigo_viaje):
+        codigo_viaje = data_json['codigo_viaje']
+        return ApiProgramacion._ejecutar_peticion("GET", endpoint=f'/programacion/{codigo_viaje}/guias', json_data=data_json)

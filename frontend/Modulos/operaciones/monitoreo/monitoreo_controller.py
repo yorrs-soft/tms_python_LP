@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from Modulos.consumo_apis_servidor.api_tms.api_programacion import ApiProgramacion
 from Modulos.operaciones.monitoreo.monitoreo_dto import MonitoreoDTO
 from Modulos.operaciones.monitoreo.monitoreo_model import MonitoreoModel
+from Modulos.operaciones.monitoreo.views.asociar_guias import AsociarGuiasView
 from generales.funcionesGenerales import seleccion_proceso
 
 if TYPE_CHECKING:
@@ -17,6 +18,7 @@ class MonitoreoController:
         self.modelo:MonitoreoModel = modelo
 
         self.api = ApiProgramacion
+        self.lista_guias = []
         
     def iniciar_logica(self):
         self.cargar_eventos()
@@ -59,3 +61,21 @@ class MonitoreoController:
         print(data)
 
 
+
+    # -- PROCESO DE GUIAS ----------
+    def ver_asociar_guias(self):
+        viaje = self.modelo.get_objeto_seleccionado()
+        if viaje is None:
+            return
+
+        self.vista.ejecutar_api_con_modal(
+            funcion_api=self.api.listar_guias_de_Viaje,
+            callback_exito=self._abrir_ventana_guias,
+            mostrar_alerta_exito=False,
+            codigo_viaje=viaje.id_viaje,
+        )
+
+    def _abrir_ventana_guias(self, guias):
+        self.ventana_guias = AsociarGuiasView(self.modelo, self.vista)
+        self.ventana_guias.cargar_guias(guias)
+        self.ventana_guias.show()
