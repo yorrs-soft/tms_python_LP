@@ -1,19 +1,22 @@
-
 from datetime import date
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class NuevaProgramacion(BaseModel):
-	ruc:str
-	fechaProgramacion:date
-	tracto:str
-	acoplado:str
-	idConductor:str
-	origen:str
-	destino:str
-	detalle:str
-	montoFlete:float
+    ruc: str = Field(min_length=1, max_length=11)
+    fechaProgramacion: date
+    tracto: str = Field(min_length=1, max_length=15)
+    acoplado: str = Field(min_length=1, max_length=15)
+    idConductor: str = Field(min_length=1, max_length=10)
+    origen: str = Field(min_length=1, max_length=100)
+    destino: str = Field(min_length=1, max_length=100)
+    detalle: str = Field(min_length=1, max_length=155)
+    montoFlete: float = Field(ge=0)
+    usuario: int
 
 
-
+class CambioEstado(BaseModel):
+    codigo_viaje: int
+    estado_anterior: str = Field(min_length=1, max_length=45)
+    estado: int

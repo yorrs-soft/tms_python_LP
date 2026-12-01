@@ -34,5 +34,26 @@ class ApiUnidades:
     def listar_unidades():
          return ApiUnidades._ejecutar_peticion("GET")
 
+
+    @staticmethod
+    def obtener_unidad(placa):
+        return ApiUnidades._ejecutar_peticion("GET", endpoint=f"/{placa}")
+
+
+    @staticmethod
+    def crear_unidad(datos_json):
+        return ApiUnidades._ejecutar_peticion("POST", json_data=datos_json)
+
+
+    @staticmethod
+    def editar_unidad(datos_json):
+        placa = datos_json["placa"]
+        return ApiUnidades._ejecutar_peticion("PUT", endpoint=f"/{placa}", json_data=datos_json)
+
+
+    @staticmethod
+    def eliminar_unidad(placa):
+        return ApiUnidades._ejecutar_peticion("DELETE", endpoint=f"/{placa}")
+
     
 
