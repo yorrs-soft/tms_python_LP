@@ -1,3 +1,4 @@
+from datetime import datetime, date
 
 def convertir_placa_formato_estandar(placa:str):
 	"""" Placa sin guion Ejemplo: AXP739 """
@@ -33,3 +34,7 @@ def search_empresa_por_index(index:str):
     	}
 	dato = empresas.get(index, '-')
 	return dato
+
+
+def str_to_datetime(fecha:str):
+	return datetime.strptime(fecha, '%Y-%m-%d')

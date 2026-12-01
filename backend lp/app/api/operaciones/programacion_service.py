@@ -1,9 +1,9 @@
 
-from datetime import date, datetime
+from datetime import date
 
 from app.api.clientes.excepciones import RucNoExiste
 from app.api.clientes.repository import ClientesRepository
-from app.api.operaciones.excepciones import (ConductorNoExiste, ConflictoEstadoProgramacion, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
+from app.api.operaciones.excepciones import (ConductorNoExiste, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
     SoatVencido, ViajeConEstado, ViajeFacturado)
 from app.api.operaciones.repository import OperacionesRepository
 from app.api.operaciones.schemas import CambioEstado, NuevaProgramacion
@@ -44,7 +44,6 @@ class ProgramacionService:
         self.valida_vigencia_soat_revision_tecnica(datos_progr.tracto)
 
         nuevo_id = self.programacion_repo.guardar_flete(datos_progr)
-        nuevo_id = "55"
         return {"mensaje": "Viaje programado con éxito", "id": nuevo_id}
 
 
@@ -59,6 +58,7 @@ class ProgramacionService:
             3: "Finalizado", 
             4: "Cancelado", 
         }
+
         valor_estado = estados_dict.get(estado['estado'], '-')
     
         self.valida_viaje_facturado(id_viaje)
@@ -77,7 +77,7 @@ class ProgramacionService:
     # -- VALIDACIONES ----------------------------
     # --------------------------------------------
     def valida_vigencia_soat_revision_tecnica(self, placa):
-        fila = self.programacion_repo.soat_esta_vencido(placa)
+        fila = self.programacion_repo.get_documentos_unidad(placa)
         hoy = date.today()  
 
         documentos = {
@@ -86,8 +86,11 @@ class ProgramacionService:
         }
 
         for campo, (nombre, excepcion) in documentos.items():
-            vencimiento = fila[campo]
+            valor = fila.get(campo)
+            if not isinstance(valor, str):
+                raise excepcion(f"{nombre} no tiene una fecha de vencimiento registrada.")
 
+            vencimiento = date.fromisoformat(valor)
             if vencimiento <= hoy:
                 estado = "vence hoy" if vencimiento == hoy else "ya venció"
                 raise excepcion(f"{nombre} {estado}. Regularice su renovación.")
@@ -97,7 +100,6 @@ class ProgramacionService:
         data = self.programacion_repo.viaje_esta_facturado(id_viaje)
         if data:
             raise ViajeFacturado("El viaje ya se encuentra Facturado")
-
 
 
     # -- ESTADOS ----------------------
