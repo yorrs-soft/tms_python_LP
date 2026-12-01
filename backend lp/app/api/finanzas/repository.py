@@ -70,30 +70,16 @@ class FinanzasRepository(BaseRepository):
         self.execute_many_transaction(query, params, hacer_commit=False)
 
     def listar_facturas(self):
-        # query = """
-        #     SELECT f.id_factura, f.numero_factura, f.ruc, f.fecha_emision,
-        #            f.fecha_vcto, f.monto_total, f.detraccion, f.id_usuario,
-        #            f.fecha_registro,
-        #            COALESCE((
-        #                SELECT SUM(a.monto_cobrado)
-        #                FROM finanzas a
-        #                WHERE a.id_factura = f.id_factura
-        #                  AND a.estado_cobro IN ('PARCIAL', 'COBRADO')
-        #            ), 0.00) AS total_cobrado
-        #     FROM facturas f
-        #     WHERE (%s IS NULL OR f.ruc = %s)
-        #     ORDER BY f.id_factura DESC
-        #     LIMIT %s OFFSET %s
-        # """
         query = """
-            SELECT f.id_factura, f.numero_factura, f.ruc, f.fecha_emision,
+            SELECT f.id_factura, f.numero_factura, f.ruc,  c.razon_social, 
+                f.fecha_emision,
                 f.monto_total, f.detraccion, f.id_usuario,
-                f.fecha_registro, c.razon_social,
+                f.fecha_registro,
                 COALESCE((
                     SELECT SUM(a.monto_cobrado)
                     FROM finanzas a
                     WHERE a.id_factura = f.id_factura
-                    AND a.estado_cobro IN ('PARCIAL', 'COBRADO')
+                    AND a.estado_cobro IN ('PARCIAL', 'COBRADO', 'PENDIENTE')
                 ), 0.00) AS total_cobrado
             FROM facturas f
             INNER JOIN clientes c on c.ruc = f.ruc

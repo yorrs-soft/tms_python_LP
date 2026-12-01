@@ -78,14 +78,13 @@ class AbonoCreado(ResumenCobro):
     message: str
 
 
-class FacturaListado(ResumenCobro):
+class FacturaListado(BaseModel):
     id_factura: int
     numero_factura: str
     ruc: str
-    fecha_emision: date
-    # fecha_vcto: date
-    monto_total: Decimal
     razon_social: str
+    fecha_emision: date
+    monto_total: Decimal
     detraccion: str
     id_usuario: int
     fecha_registro: datetime | None

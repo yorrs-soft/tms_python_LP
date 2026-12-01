@@ -101,7 +101,12 @@ class FinanzasService:
 
     # ok ---
     def listar_facturas( self) -> list[FacturaListado]:
-        return self.repo.listar_facturas()
+        facturas = []
+        data =  self.repo.listar_facturas()
+        for x in data:
+            facturas.append(FacturaListado.model_validate(x))
+
+        return facturas
 
         # facturas = []
         # for fila in self.repo.listar_facturas(ruc, limite, offset):

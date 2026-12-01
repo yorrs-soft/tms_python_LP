@@ -38,7 +38,7 @@ class ApiFactura:
         return ApiFactura._ejecutar_peticion(metodo="GET", endpoint="/facturas", params=params)
 
     @staticmethod
-    def obtener_factura(id_factura):
+    def obtener_factura(params):
         return ApiFactura._ejecutar_peticion(metodo="GET", endpoint="/facturas", params=params)
      
     @staticmethod

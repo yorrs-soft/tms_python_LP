@@ -1,5 +1,4 @@
 
-
 # -*- coding: utf-8 -*-77
 # ----------------------------------------------------------------------------
 # Nombre:       Transcargo Paucbars
@@ -7,7 +6,8 @@
 # Creado:       20 de Junio 2021
 # Modificado:   ---------------------
 # ----------------------------------------------------------------------------
-#
+
+
 __version__ = "2.0" 
 
 # import ctypes
@@ -16,7 +16,7 @@ import json
 import os
 load_dotenv()
 
-from Modulos.facturacion.facturas.facturas_view import FacturasVIew
+from Modulos.facturacion.facturas.views.facturas_view import FacturasVIew
 
 from Modulos.operaciones.monitoreo.main_monitoreo_viaje import MainMonitoreoViaje
 

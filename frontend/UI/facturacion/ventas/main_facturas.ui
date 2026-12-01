@@ -211,6 +211,40 @@ border-radius:12px;
                 </widget>
                </item>
                <item>
+                <widget class="QToolButton" name="bt_nuevo">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>16777215</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Calibri</family>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string> Nueva Factura</string>
+                 </property>
+                 <property name="icon">
+                  <iconset>
+                   <normaloff>../../../qrc/Imagenes/add.png</normaloff>../../../qrc/Imagenes/add.png</iconset>
+                 </property>
+                 <property name="toolButtonStyle">
+                  <enum>Qt::ToolButtonTextBesideIcon</enum>
+                 </property>
+                 <property name="autoRaise">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
                 <spacer name="horizontalSpacer_2">
                  <property name="orientation">
                   <enum>Qt::Horizontal</enum>
@@ -371,7 +405,7 @@ border-radius:12px;
                  </column>
                  <column>
                   <property name="text">
-                   <string>Cobrado</string>
+                   <string>St Fn</string>
                   </property>
                  </column>
                 </widget>

@@ -37,9 +37,7 @@ def registrar_factura(
 
 
 @router.get("/facturas", response_model=list[FacturaListado])
-def listar_facturas(
-    servicio: FinanzasService = Depends(),
-):
+def listar_facturas( servicio: FinanzasService = Depends()):
     return servicio.listar_facturas()
 
 

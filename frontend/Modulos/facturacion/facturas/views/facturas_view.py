@@ -2,12 +2,11 @@
 from typing import TYPE_CHECKING
 
 from Modulos.contentablas.contenido_facturas import ContenidoFacturacion
+from Modulos.facturacion.delegate_facturacion import DelegateFacturacion
 from Modulos.facturacion.facturas.facturas_controller import ConsultaFacturasController
 from Modulos.facturacion.facturas.facturas_model import FacturasModel
 from Modulos.operaciones.monitoreo.asignar_ruta import AsignarRutaView
-from Modulos.operaciones.monitoreo.delegate_monitoreo import DelegateMonitoreo
-from Modulos.operaciones.monitoreo.monitoreo_controller import MonitoreoController
-from Modulos.operaciones.monitoreo.monitoreo_model import MonitoreoModel
+
 from PyQt5 import uic
 from PyQt5.QtGui import (QIcon, QKeyEvent)
 from PyQt5.QtCore import (Qt, pyqtSignal)
@@ -15,10 +14,8 @@ from PyQt5.QtWidgets import (QApplication, QMessageBox, QTableWidget)
 
 from Modulos.consumo_apis_servidor.controlador_base import ControladorBase
 from Modulos.Herramientas.ruta_relativa import resolver_ruta as rtv
-from Modulos.contentablas.contenido_programacion_flete import ContenidoProgramacionFlete
 from Modulos.Herramientas.menu_contextual.menu_contextual_update import MenuContextualTablas, runMenuContextual
 
-from Modulos.operaciones.programacion_fletes.views.registro_viaje_view import RegistroViajeView
 from generales.funcionesFormato import formatoTabla
 from generales.funcionesGenerales import manejar_tecla_escape, ordenar_columna_tabla
 from generales.toolsutils.spinner_api.dialogo_base import DialogoBase
@@ -79,16 +76,16 @@ class FacturasVIew(DialogoBase, ui_form, ControladorBase):
     def eventos(self):
         formatoTabla(self.get_tabla(), (60, 80, 100, 200, 90, 60, 55), self)
 
-        # self.get_tabla().setItemDelegate(DelegateMonitoreo())
+        self.get_tabla().setItemDelegate(DelegateFacturacion())
         self.get_tabla().horizontalHeader().sectionClicked.connect(lambda x: ordenar_columna_tabla(self.get_tabla(), x))
 
-        # self.bt_nuevo.clicked.connect(lambda : self.abrir_nuevo_registro('NUEVO'))
 
         self.iconos()
         self.configurar_spinner(self.label_spinner, self.frame_spinner)
         self.inicia_menu()
 
     def iconos(self):
+        self.bt_nuevo.setIcon(QIcon(':/icons/addguias'))
         self.bt_previus.setIcon(QIcon(':/icons/izquierda'))
         self.bt_next.setIcon(QIcon(':/icons/derecha'))
 
