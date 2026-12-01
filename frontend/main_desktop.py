@@ -1,5 +1,4 @@
 
-
 # -*- coding: utf-8 -*-77
 # ----------------------------------------------------------------------------
 # Nombre:       Transcargo Paucbars
@@ -7,14 +6,17 @@
 # Creado:       20 de Junio 2021
 # Modificado:   ---------------------
 # ----------------------------------------------------------------------------
-#
+
+
 __version__ = "2.0" 
 
 # import ctypes
+from dotenv import load_dotenv
 import json
 import os
-from dotenv import load_dotenv
 load_dotenv()
+
+from Modulos.facturacion.facturas.views.facturas_view import FacturasVIew
 
 from Modulos.operaciones.monitoreo.main_monitoreo_viaje import MainMonitoreoViaje
 
@@ -601,7 +603,7 @@ class Principal(QMainWindow, ui_form):
             'Programacion Flota': [MainProgramacionFlete, 'MainProgramacionFlete'],
             'Monitoreo': [MainMonitoreoViaje, 'MainMonitoreoViaje'],
 
-            # 'Facturas - Ventas': [ui_facturasVentas, 'ui_facturasVentas'],
+            'Facturas - Ventas': [FacturasVIew, 'FacturasVIew'],
             # 'Facturas - Compras': [uiFacturasCompras, 'uiFacturasCompras'], 
             # 'Sub - Contratados': [ui_facturasVentas, 'ui_facturasVentas'],
             # 'Detracciones': [uiMainDetracciones, 'uiMainDetracciones'],
