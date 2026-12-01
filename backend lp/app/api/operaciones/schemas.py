@@ -1,22 +1,27 @@
+
 from datetime import date
+from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
+EstadoProgramacion = Literal[1, 2, 3, 4]
 
 class NuevaProgramacion(BaseModel):
-    ruc: str = Field(min_length=1, max_length=15)
-    fechaProgramacion: date
-    tracto: str = Field(min_length=1, max_length=15)
-    acoplado: str = Field(min_length=1, max_length=15)
-    idConductor: str = Field(min_length=1, max_length=10)
-    origen: str = Field(min_length=1, max_length=100)
-    destino: str = Field(min_length=1, max_length=100)
-    detalle: str = Field(min_length=1, max_length=155)
-    montoFlete: float = Field(ge=0)
-    usuario: int
+	ruc:str
+	fechaProgramacion:date
+	tracto:str
+	acoplado:str
+	idConductor:str
+	origen:str
+	destino:str
+	detalle:str
+	montoFlete:float
+	usuario: str
 
 
 class CambioEstado(BaseModel):
-    codigo_viaje: int
-    estado_anterior: str = Field(min_length=1, max_length=45)
-    estado: int
+    codigo_viaje: str
+    estado_anterior: EstadoProgramacion
+    estado: EstadoProgramacion
+
+
