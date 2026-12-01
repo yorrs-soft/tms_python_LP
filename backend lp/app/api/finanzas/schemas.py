@@ -1,0 +1,95 @@
+from datetime import date, datetime
+from decimal import Decimal
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, Field, StringConstraints, model_validator
+from typing_extensions import Self
+
+IdPositivo = Annotated[int, Field(gt=0)]
+Importe = Annotated[Decimal, Field(gt=0, max_digits=10, decimal_places=2)]
+Ruc = Annotated[str, StringConstraints(pattern=r"^[0-9]{11}$")]
+NumeroFactura = Annotated[
+    str, StringConstraints(strip_whitespace=True, to_upper=True, min_length=1, max_length=15)
+]
+EstadoCobro = Literal["PENDIENTE", "PARCIAL", "COBRADO"]
+
+
+class ViajeFactura(BaseModel):
+    codigo_viaje: IdPositivo
+    importe: Importe
+
+
+class NuevaFactura(BaseModel):
+    fecha_emision: date
+    fecha_vcto: date
+    numero_factura: NumeroFactura
+    ruc: Ruc
+    monto_total: Importe
+    detraccion: Literal["SI", "NO"] = "NO"
+    id_usuario: IdPositivo
+    viajes: list[ViajeFactura] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validar_factura(self) -> Self:
+        if self.fecha_vcto < self.fecha_emision:
+            raise ValueError("El vencimiento no puede ser anterior a la emisión.")
+
+        codigos = {viaje.codigo_viaje for viaje in self.viajes}
+        if len(codigos) != len(self.viajes):
+            raise ValueError("Los códigos de viaje no pueden repetirse.")
+
+        total_viajes = sum((viaje.importe for viaje in self.viajes), Decimal("0.00"))
+        if total_viajes != self.monto_total:
+            raise ValueError("La suma de los importes por viaje debe coincidir con el total.")
+        return self
+
+
+class FacturaCreada(BaseModel):
+    id_factura: int
+    numero_factura: str
+    viajes: list[ViajeFactura]
+    message: str
+
+
+class NuevoAbono(BaseModel):
+    fecha_abono: date
+    monto_cobrado: Importe
+    id_usuario: IdPositivo
+
+
+class AbonoRegistrado(BaseModel):
+    id_finanzas: int
+    fecha_abono: date
+    monto_cobrado: Decimal
+    estado_cobro: EstadoCobro
+    id_usuario: int
+    fecha_registro: datetime
+
+
+class ResumenCobro(BaseModel):
+    total_cobrado: Decimal
+    saldo_pendiente: Decimal
+    estado_cobro: EstadoCobro
+
+
+class AbonoCreado(ResumenCobro):
+    id_finanzas: int
+    id_factura: int
+    message: str
+
+
+class FacturaListado(ResumenCobro):
+    id_factura: int
+    numero_factura: str
+    ruc: str
+    fecha_emision: date
+    fecha_vcto: date
+    monto_total: Decimal
+    detraccion: str
+    id_usuario: int
+    fecha_registro: datetime | None
+
+
+class FacturaDetalle(FacturaListado):
+    viajes: list[ViajeFactura]
+    abonos: list[AbonoRegistrado]
