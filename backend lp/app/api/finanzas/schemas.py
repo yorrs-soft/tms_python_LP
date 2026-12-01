@@ -83,11 +83,13 @@ class FacturaListado(ResumenCobro):
     numero_factura: str
     ruc: str
     fecha_emision: date
-    fecha_vcto: date
+    # fecha_vcto: date
     monto_total: Decimal
+    razon_social: str
     detraccion: str
     id_usuario: int
     fecha_registro: datetime | None
+    total_cobrado: Decimal
 
 
 class FacturaDetalle(FacturaListado):

@@ -69,23 +69,39 @@ class FinanzasRepository(BaseRepository):
         params = [(id_factura, viaje.codigo_viaje, viaje.importe) for viaje in viajes]
         self.execute_many_transaction(query, params, hacer_commit=False)
 
-    def listar_facturas(self, ruc: str | None, limite: int, offset: int):
+    def listar_facturas(self):
+        # query = """
+        #     SELECT f.id_factura, f.numero_factura, f.ruc, f.fecha_emision,
+        #            f.fecha_vcto, f.monto_total, f.detraccion, f.id_usuario,
+        #            f.fecha_registro,
+        #            COALESCE((
+        #                SELECT SUM(a.monto_cobrado)
+        #                FROM finanzas a
+        #                WHERE a.id_factura = f.id_factura
+        #                  AND a.estado_cobro IN ('PARCIAL', 'COBRADO')
+        #            ), 0.00) AS total_cobrado
+        #     FROM facturas f
+        #     WHERE (%s IS NULL OR f.ruc = %s)
+        #     ORDER BY f.id_factura DESC
+        #     LIMIT %s OFFSET %s
+        # """
         query = """
             SELECT f.id_factura, f.numero_factura, f.ruc, f.fecha_emision,
-                   f.fecha_vcto, f.monto_total, f.detraccion, f.id_usuario,
-                   f.fecha_registro,
-                   COALESCE((
-                       SELECT SUM(a.monto_cobrado)
-                       FROM finanzas a
-                       WHERE a.id_factura = f.id_factura
-                         AND a.estado_cobro IN ('PARCIAL', 'COBRADO')
-                   ), 0.00) AS total_cobrado
+                f.monto_total, f.detraccion, f.id_usuario,
+                f.fecha_registro, c.razon_social,
+                COALESCE((
+                    SELECT SUM(a.monto_cobrado)
+                    FROM finanzas a
+                    WHERE a.id_factura = f.id_factura
+                    AND a.estado_cobro IN ('PARCIAL', 'COBRADO')
+                ), 0.00) AS total_cobrado
             FROM facturas f
-            WHERE (%s IS NULL OR f.ruc = %s)
+            INNER JOIN clientes c on c.ruc = f.ruc
             ORDER BY f.id_factura DESC
-            LIMIT %s OFFSET %s
+            LIMIT 25 
+
         """
-        return self.execute_query(query, (ruc, ruc, limite, offset))
+        return self.execute_query(query)
 
     def obtener_factura(self, id_factura: int):
         query = """

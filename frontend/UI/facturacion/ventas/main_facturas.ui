@@ -6,9 +6,15 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1083</width>
-    <height>512</height>
+    <width>1024</width>
+    <height>415</height>
    </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>450</width>
+    <height>0</height>
+   </size>
   </property>
   <property name="windowTitle">
    <string>Dialog</string>
@@ -37,7 +43,7 @@
      <property name="frameShadow">
       <enum>QFrame::Raised</enum>
      </property>
-     <layout class="QHBoxLayout" name="horizontalLayout_22">
+     <layout class="QHBoxLayout" name="horizontalLayout_5">
       <property name="leftMargin">
        <number>0</number>
       </property>
@@ -51,17 +57,17 @@
        <number>0</number>
       </property>
       <item>
-       <widget class="QFrame" name="frame_2">
-        <property name="styleSheet">
-         <string notr="true"/>
-        </property>
+       <widget class="QFrame" name="frame_9">
         <property name="frameShape">
          <enum>QFrame::StyledPanel</enum>
         </property>
         <property name="frameShadow">
          <enum>QFrame::Raised</enum>
         </property>
-        <layout class="QVBoxLayout" name="verticalLayout_2">
+        <layout class="QVBoxLayout" name="verticalLayout_4">
+         <property name="spacing">
+          <number>6</number>
+         </property>
          <property name="leftMargin">
           <number>15</number>
          </property>
@@ -75,7 +81,7 @@
           <number>10</number>
          </property>
          <item>
-          <widget class="QLabel" name="label_4">
+          <widget class="QLabel" name="label_3">
            <property name="font">
             <font>
              <family>Courier New</family>
@@ -89,16 +95,22 @@
 margin-bottom: 2px;</string>
            </property>
            <property name="text">
-            <string> Facturacion - Compras General</string>
+            <string> Modulo - Facturas ventas</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QFrame" name="frame_tabla">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
            <property name="styleSheet">
             <string notr="true">#frame_tabla{
 background: #FBFCFC;
-border-radius: 12px;
+border-radius:12px;
 }</string>
            </property>
            <property name="frameShape">
@@ -107,12 +119,9 @@ border-radius: 12px;
            <property name="frameShadow">
             <enum>QFrame::Raised</enum>
            </property>
-           <layout class="QVBoxLayout" name="verticalLayout_10" stretch="0,0,0">
+           <layout class="QVBoxLayout" name="verticalLayout_3">
             <property name="spacing">
              <number>6</number>
-            </property>
-            <property name="leftMargin">
-             <number>9</number>
             </property>
             <property name="topMargin">
              <number>7</number>
@@ -124,15 +133,20 @@ border-radius: 12px;
              <number>9</number>
             </property>
             <item>
-             <widget class="QFrame" name="frame_6">
+             <widget class="QFrame" name="frame_5">
               <property name="maximumSize">
                <size>
-                <width>450</width>
+                <width>16777215</width>
                 <height>16777215</height>
                </size>
               </property>
               <property name="styleSheet">
-               <string notr="true"/>
+               <string notr="true">#frame_5{
+	border-top:0px solid #ABB2B9;
+	border-bottom:0px solid #ABB2B9;
+}
+
+</string>
               </property>
               <property name="frameShape">
                <enum>QFrame::StyledPanel</enum>
@@ -140,9 +154,9 @@ border-radius: 12px;
               <property name="frameShadow">
                <enum>QFrame::Raised</enum>
               </property>
-              <layout class="QHBoxLayout" name="horizontalLayout_8">
+              <layout class="QHBoxLayout" name="horizontalLayout_7">
                <property name="leftMargin">
-                <number>5</number>
+                <number>0</number>
                </property>
                <property name="topMargin">
                 <number>3</number>
@@ -160,70 +174,44 @@ border-radius: 12px;
                    <family>Calibri</family>
                   </font>
                  </property>
+                 <property name="styleSheet">
+                  <string notr="true"/>
+                 </property>
                  <property name="text">
-                  <string>Opciones   :  </string>
+                  <string>   Filtro  : </string>
                  </property>
                 </widget>
                </item>
                <item>
-                <widget class="QToolButton" name="bt_nuevo">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
+                <widget class="QLineEdit" name="line_filter">
+                 <property name="minimumSize">
+                  <size>
+                   <width>120</width>
+                   <height>23</height>
+                  </size>
                  </property>
-                 <property name="font">
-                  <font>
-                   <family>Calibri</family>
-                   <italic>false</italic>
-                  </font>
+                 <property name="maximumSize">
+                  <size>
+                   <width>0</width>
+                   <height>23</height>
+                  </size>
                  </property>
-                 <property name="toolTip">
-                  <string>Nuevo Registro</string>
-                 </property>
-                 <property name="text">
-                  <string> Nuevo Registro</string>
-                 </property>
-                 <property name="icon">
-                  <iconset>
-                   <normaloff>../../../qrc/Imagenes/agregaFile.png</normaloff>../../../qrc/Imagenes/agregaFile.png</iconset>
-                 </property>
-                 <property name="toolButtonStyle">
-                  <enum>Qt::ToolButtonTextBesideIcon</enum>
-                 </property>
-                 <property name="autoRaise">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QToolButton" name="bt_actu_detra">
                  <property name="font">
                   <font>
                    <family>Calibri</family>
                   </font>
                  </property>
-                 <property name="toolTip">
-                  <string/>
+                 <property name="styleSheet">
+                  <string notr="true">border-radius: 3px;
+</string>
                  </property>
-                 <property name="text">
-                  <string> Reactualizar Status Detrac.</string>
-                 </property>
-                 <property name="icon">
-                  <iconset>
-                   <normaloff>../../../qrc/Imagenes/update_new.png</normaloff>../../../qrc/Imagenes/update_new.png</iconset>
-                 </property>
-                 <property name="toolButtonStyle">
-                  <enum>Qt::ToolButtonTextBesideIcon</enum>
-                 </property>
-                 <property name="autoRaise">
-                  <bool>true</bool>
+                 <property name="placeholderText">
+                  <string>  Id Asiento</string>
                  </property>
                 </widget>
                </item>
                <item>
-                <spacer name="horizontalSpacer_3">
+                <spacer name="horizontalSpacer_2">
                  <property name="orientation">
                   <enum>Qt::Horizontal</enum>
                  </property>
@@ -239,14 +227,20 @@ border-radius: 12px;
              </widget>
             </item>
             <item>
-             <widget class="QFrame" name="frame_5">
+             <widget class="QFrame" name="frame_12">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
               <property name="frameShape">
                <enum>QFrame::StyledPanel</enum>
               </property>
               <property name="frameShadow">
                <enum>QFrame::Raised</enum>
               </property>
-              <layout class="QVBoxLayout" name="verticalLayout_3">
+              <layout class="QHBoxLayout" name="horizontalLayout_3">
                <property name="leftMargin">
                 <number>0</number>
                </property>
@@ -260,34 +254,94 @@ border-radius: 12px;
                 <number>0</number>
                </property>
                <item>
-                <widget class="QTableWidget" name="tb_compras">
+                <widget class="QTableWidget" name="tb_facturas">
+                 <property name="maximumSize">
+                  <size>
+                   <width>10000</width>
+                   <height>16777215</height>
+                  </size>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>MS Shell Dlg 2</family>
+                   <pointsize>8</pointsize>
+                  </font>
+                 </property>
+                 <property name="toolTip">
+                  <string/>
+                 </property>
                  <property name="styleSheet">
                   <string notr="true"/>
+                 </property>
+                 <property name="verticalScrollBarPolicy">
+                  <enum>Qt::ScrollBarAsNeeded</enum>
+                 </property>
+                 <property name="horizontalScrollBarPolicy">
+                  <enum>Qt::ScrollBarAsNeeded</enum>
+                 </property>
+                 <property name="sizeAdjustPolicy">
+                  <enum>QAbstractScrollArea::AdjustIgnored</enum>
+                 </property>
+                 <property name="autoScroll">
+                  <bool>true</bool>
                  </property>
                  <property name="editTriggers">
                   <set>QAbstractItemView::NoEditTriggers</set>
                  </property>
                  <property name="selectionMode">
-                  <enum>QAbstractItemView::SingleSelection</enum>
+                  <enum>QAbstractItemView::ExtendedSelection</enum>
                  </property>
-                 <property name="selectionBehavior">
-                  <enum>QAbstractItemView::SelectRows</enum>
+                 <property name="textElideMode">
+                  <enum>Qt::ElideRight</enum>
                  </property>
+                 <property name="showGrid">
+                  <bool>true</bool>
+                 </property>
+                 <property name="gridStyle">
+                  <enum>Qt::SolidLine</enum>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                 <attribute name="horizontalHeaderDefaultSectionSize">
+                  <number>93</number>
+                 </attribute>
+                 <attribute name="horizontalHeaderHighlightSections">
+                  <bool>true</bool>
+                 </attribute>
+                 <attribute name="horizontalHeaderMinimumSectionSize">
+                  <number>39</number>
+                 </attribute>
                  <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
                   <bool>true</bool>
                  </attribute>
                  <attribute name="verticalHeaderVisible">
                   <bool>false</bool>
                  </attribute>
+                 <attribute name="verticalHeaderCascadingSectionResizes">
+                  <bool>false</bool>
+                 </attribute>
                  <attribute name="verticalHeaderDefaultSectionSize">
                   <number>35</number>
+                 </attribute>
+                 <attribute name="verticalHeaderHighlightSections">
+                  <bool>true</bool>
                  </attribute>
                  <attribute name="verticalHeaderMinimumSectionSize">
                   <number>35</number>
                  </attribute>
+                 <attribute name="verticalHeaderShowSortIndicator" stdset="0">
+                  <bool>false</bool>
+                 </attribute>
+                 <attribute name="verticalHeaderStretchLastSection">
+                  <bool>false</bool>
+                 </attribute>
                  <column>
                   <property name="text">
-                   <string># Factura</string>
+                   <string>Id</string>
+                  </property>
+                  <property name="textAlignment">
+                   <set>AlignCenter</set>
                   </property>
                  </column>
                  <column>
@@ -297,57 +351,27 @@ border-radius: 12px;
                  </column>
                  <column>
                   <property name="text">
-                   <string>Proveedor</string>
+                   <string>Numero</string>
                   </property>
                  </column>
                  <column>
                   <property name="text">
-                   <string>Detalle</string>
+                   <string>Razon Social</string>
                   </property>
                  </column>
                  <column>
                   <property name="text">
-                   <string>Mon.</string>
+                   <string>Importe</string>
                   </property>
                  </column>
                  <column>
                   <property name="text">
-                   <string>Total Importe</string>
+                   <string>Detraccion</string>
                   </property>
                  </column>
                  <column>
                   <property name="text">
-                   <string>Adquiriente </string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>ruc</string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>Pdf</string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>%</string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>id_reg</string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>id_empresa</string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>Tipo Registro</string>
+                   <string>Cobrado</string>
                   </property>
                  </column>
                 </widget>
@@ -380,7 +404,7 @@ margin-top:3px;
                 <number>0</number>
                </property>
                <item>
-                <widget class="QLabel" name="label_5">
+                <widget class="QLabel" name="label_4">
                  <property name="font">
                   <font>
                    <family>Calibri</family>
@@ -401,7 +425,7 @@ margin-top:3px;
                  </property>
                  <property name="icon">
                   <iconset>
-                   <normaloff>../../../qrc/Imagenes/izquierda.png</normaloff>../../../qrc/Imagenes/izquierda.png</iconset>
+                   <normaloff>../qrc/Imagenes/izquierda.png</normaloff>../qrc/Imagenes/izquierda.png</iconset>
                  </property>
                  <property name="autoRaise">
                   <bool>true</bool>
@@ -477,7 +501,7 @@ margin-top:3px;
                  </property>
                  <property name="icon">
                   <iconset>
-                   <normaloff>../../../qrc/Imagenes/derecha.png</normaloff>../../../qrc/Imagenes/derecha.png</iconset>
+                   <normaloff>../qrc/Imagenes/derecha.png</normaloff>../qrc/Imagenes/derecha.png</iconset>
                  </property>
                  <property name="toolButtonStyle">
                   <enum>Qt::ToolButtonIconOnly</enum>
@@ -488,14 +512,14 @@ margin-top:3px;
                 </widget>
                </item>
                <item>
-                <widget class="QLabel" name="label_6">
+                <widget class="QLabel" name="label_5">
                  <property name="text">
                   <string/>
                  </property>
                 </widget>
                </item>
                <item>
-                <widget class="QLabel" name="label_10">
+                <widget class="QLabel" name="label_6">
                  <property name="font">
                   <font>
                    <family>Calibri</family>
@@ -533,7 +557,7 @@ margin-top:3px;
                  <property name="frameShadow">
                   <enum>QFrame::Raised</enum>
                  </property>
-                 <layout class="QHBoxLayout" name="horizontalLayout_3">
+                 <layout class="QHBoxLayout" name="horizontalLayout_4">
                   <property name="leftMargin">
                    <number>0</number>
                   </property>
@@ -547,7 +571,7 @@ margin-top:3px;
                    <number>0</number>
                   </property>
                   <item>
-                   <widget class="QLabel" name="label_2">
+                   <widget class="QLabel" name="label_10">
                     <property name="minimumSize">
                      <size>
                       <width>0</width>
@@ -630,6 +654,9 @@ margin-top:3px;
    </item>
   </layout>
  </widget>
+ <tabstops>
+  <tabstop>bt_next</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>

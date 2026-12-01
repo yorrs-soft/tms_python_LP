@@ -38,12 +38,9 @@ def registrar_factura(
 
 @router.get("/facturas", response_model=list[FacturaListado])
 def listar_facturas(
-    ruc: str | None = Query(default=None, pattern=r"^[0-9]{11}$"),
-    limite: int = Query(default=25, ge=1, le=100),
-    offset: int = Query(default=0, ge=0),
     servicio: FinanzasService = Depends(),
 ):
-    return servicio.listar_facturas(ruc, limite, offset)
+    return servicio.listar_facturas()
 
 
 @router.get("/facturas/{id_factura}", response_model=FacturaDetalle)

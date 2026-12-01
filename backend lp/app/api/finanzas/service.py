@@ -4,6 +4,7 @@ from fastapi import Depends
 
 from .excepciones import (
     AbonoSuperaSaldo,
+    FacturaDuplicada,
     FacturaExiste,
     FacturaNoExiste,
     UsuarioNoExiste,
@@ -47,84 +48,66 @@ class FinanzasService:
     def __init__(self, repo: FinanzasRepository = Depends()):
         self.repo = repo
 
+    # ok ----
     def registrar_factura(self, datos: NuevaFactura) -> FacturaCreada:
-        with self.repo.db:
-            codigos = [viaje.codigo_viaje for viaje in datos.viajes]
-            viajes = self.repo.obtener_viajes_para_facturar(codigos)
-            viajes_por_codigo = {int(viaje["codigo_viaje"]): viaje for viaje in viajes}
-            
-            faltantes = [
-                str(codigo) for codigo in codigos
-                if codigo not in viajes_por_codigo
-            ]
-
-            if faltantes:
-                raise ViajesNoExisten(f"Viajes no encontrados: {', '.join(faltantes)}.")
-
-            de_otro_cliente = [
-                str(codigo) for codigo, viaje in viajes_por_codigo.items()
-                if viaje["ruc"] != datos.ruc
-            ]
-
-            if de_otro_cliente:
-                codigos = ", ".join(de_otro_cliente)
-                raise ViajesDeOtroCliente(f"Estos viajes pertenecen a otro cliente: {codigos}.")
-
-            if not self.repo.factura_existe(NuevaFactura.numero_factura):
-                raise FacturaExiste("El número de factura ya existe.")
-
-            self._validar_usuario(datos.id_usuario)
+        try:    
+            self.validacion_creacion_factura(datos)
 
             id_factura = self.repo.insertar_factura(datos)
             self.repo.asociar_viajes(id_factura, datos.viajes)
 
-            return FacturaCreada(
+            respuesta = FacturaCreada(
                 id_factura=id_factura,
                 numero_factura=datos.numero_factura,
                 viajes=datos.viajes,
                 message="Factura registrada.",
             )
+            self.repo.confirmar_transaccion()
+            return respuesta
+
+        except Exception:
+            if self.repo.db.in_transaction:
+                self.repo.db.rollback()
+            raise
 
 
+    def validacion_creacion_factura(self, datos:NuevaFactura):
+        codigos = [viaje.codigo_viaje for viaje in datos.viajes]
 
-        # with self.repo.transaccion():
-        #     viajes = self.repo.obtener_viajes_para_facturar(codigos)
-        #     viajes_por_codigo = {int(viaje["codigo_viaje"]): viaje for viaje in viajes}
+        viajes = self.repo.obtener_viajes_para_facturar(codigos)
+        viajes_por_codigo = {int(viaje["codigo_viaje"]): viaje for viaje in viajes}
 
-        #     faltantes = [
-        #         str(codigo) for codigo in codigos
-        #         if codigo not in viajes_por_codigo
-        #     ]
-        #     if faltantes:
-        #         raise ViajesNoExisten(f"Viajes no encontrados: {', '.join(faltantes)}.")
+        faltantes = [
+            str(codigo) for codigo in codigos
+            if codigo not in viajes_por_codigo
+        ]
+        if faltantes:
+            raise ViajesNoExisten(f"Viajes no encontrados: {', '.join(faltantes)}.")
 
-        #     de_otro_cliente = [
-        #         str(codigo) for codigo, viaje in viajes_por_codigo.items()
-        #         if viaje["ruc"] != datos.ruc
-        #     ]
-        #     if de_otro_cliente:
-        #         codigos = ", ".join(de_otro_cliente)
-        #         raise ViajesDeOtroCliente(f"Estos viajes pertenecen a otro cliente: {codigos}.")
+        de_otro_cliente = [
+            str(codigo) for codigo, viaje in viajes_por_codigo.items()
+            if viaje["ruc"] != datos.ruc
+        ]
+        if de_otro_cliente:
+            raise ViajesDeOtroCliente(
+                f"Estos viajes pertenecen a otro cliente: {', '.join(de_otro_cliente)}."
+            )
 
-        #     self._validar_usuario(datos.id_usuario)
-        #     id_factura = self.repo.insertar_factura(datos)
-        #     self.repo.asociar_viajes(id_factura, datos.viajes)
+        if self.repo.factura_existe(datos.numero_factura):
+            raise FacturaDuplicada("El número de factura ya existe.")
 
-        #     return FacturaCreada(
-        #         id_factura=id_factura,
-        #         numero_factura=datos.numero_factura,
-        #         viajes=datos.viajes,
-        #         message="Factura registrada.",
-        #     )
+        self._validar_usuario(datos.id_usuario)
 
-    def listar_facturas(
-        self, ruc: str | None, limite: int, offset: int
-    ) -> list[FacturaListado]:
-        facturas = []
-        for fila in self.repo.listar_facturas(ruc, limite, offset):
-            resumen = resumir_cobro(fila["monto_total"], fila["total_cobrado"])
-            facturas.append(FacturaListado.model_validate(fila | resumen.model_dump()))
-        return facturas
+
+    # ok ---
+    def listar_facturas( self) -> list[FacturaListado]:
+        return self.repo.listar_facturas()
+
+        # facturas = []
+        # for fila in self.repo.listar_facturas(ruc, limite, offset):
+        #     resumen = resumir_cobro(fila["monto_total"], fila["total_cobrado"])
+        #     facturas.append(FacturaListado.model_validate(fila | resumen.model_dump()))
+        # return facturas
 
     def obtener_factura(self, id_factura: int) -> FacturaDetalle:
         fila = self.repo.obtener_factura(id_factura)
