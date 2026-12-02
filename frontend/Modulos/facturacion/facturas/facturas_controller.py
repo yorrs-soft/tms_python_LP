@@ -35,22 +35,6 @@ class ConsultaFacturasController:
         self.vista.llenar_tabla()
 
 
-    # def cargar_detalle(self, id_factura: int, al_cargar=None, al_fallar=None):
-    #     def procesar_detalle(datos):
-    #         detalle = FacturaDetalleDTO.desde_sql(datos)
-    #         self.modelo.set_detalle(detalle)
-    #         if al_cargar is not None:
-    #             al_cargar(detalle)
-
-    #     self.vista.ejecutar_api_con_modal(
-    #         funcion_api=self.api_factura.obtener_factura,
-    #         callback_exito=procesar_detalle,
-    #         callback_error=al_fallar,
-    #         mostrar_alerta_exito=False,
-    #         id_factura=id_factura,
-    #     )
-
-
       # -- REGISTRO FACTURA ----
     def abrir_nuevo_registro(self):
         self.ventana_nueva = RegistroFacturaView(self.modelo, self.vista)

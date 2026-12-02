@@ -24,6 +24,7 @@ from .schemas import (
     FacturaDetalle,
     FacturaListado,
     EstadoCobro,
+    FinanzasListado,
     GuiaParaFacturar,
     NuevaFactura,
     NuevoAbono,
@@ -166,6 +167,20 @@ class FinanzasService:
             viajes=viajes,
             abonos=abonos,
         )
+
+
+
+    # FINANNZAS ---------------------------
+    # -------------------------------------
+    def listar_facturas_finanzas(self)-> list[FinanzasListado]:
+        finanzas = []
+        data = self.repo.listar_facturas_finanzas()
+        for x in data:
+            finanzas.append(FinanzasListado.model_validate(x))
+        return finanzas
+
+    def listar_facturas_finanzas_pendientes(self, ruc:str):
+        return self.repo.listar_facturas_finanzas_pendientes(ruc)
 
     def registrar_abono(self, id_factura: int, datos: NuevoAbono) -> AbonoCreado:
         with self.repo.transaccion():

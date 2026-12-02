@@ -7,7 +7,6 @@ from fastapi import APIRouter, Depends, HTTPException
 router = APIRouter(prefix="/api/clientes", tags=["clientes"])
 
 
-@router.get("")
 @router.get("/")
 def listar_clientes(servicio: ClientesService = Depends()):
     return servicio.listar()

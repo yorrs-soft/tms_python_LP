@@ -13,16 +13,6 @@ class FinanzasRepository(BaseRepository):
     def __init__(self, db_connection=Depends(obtener_conexion_bd)):
         super().__init__(db_connection)
 
-    @contextmanager
-    def transaccion(self):
-        self.db.start_transaction()
-        try:
-            yield
-            self.confirmar_transaccion()
-        except Exception:
-            if self.db.in_transaction:
-                self.db.rollback()
-            raise
 
     def obtener_viajes_para_facturar(self, codigos: list[int]):
         marcadores = ", ".join(["%s"] * len(codigos))
@@ -120,6 +110,69 @@ class FinanzasRepository(BaseRepository):
     def bloquear_factura_para_abono(self, id_factura: int):
         query = "SELECT monto_total FROM facturas WHERE id_factura = %s FOR UPDATE"
         return self.execute_query(query, (id_factura,), fetch_one=True)
+
+
+    # -- FINANZAS --------------------------
+    def listar_facturas_finanzas(self):
+        query = """
+            SELECT id_finanzas, ft.id_factura, ft.numero_factura,
+            ft.fecha_emision, ft.fecha_vcto,
+            c.razon_social, 
+            ft.monto_total AS total_factura,
+            COALESCE(cobros.total_cobrado, 0.00) AS total_cobrado,
+            ft.monto_total - COALESCE(cobros.total_cobrado, 0.00) AS saldo,
+            (COALESCE(cobros.total_cobrado, 0.00) >= ft.monto_total) AS status_factura,
+            DATEDIFF(ft.fecha_vcto, CURDATE()) AS dias_vcto
+            from facturas ft
+            inner join clientes c on c.ruc = ft.ruc
+            LEFT JOIN (
+                SELECT
+                    id_factura,
+                    MAX(id_finanzas) AS id_finanzas,
+                    SUM(
+                        CASE
+                            WHEN estado_cobro IN ('PARCIAL', 'COBRADO') THEN monto_cobrado
+                            ELSE 0.00
+                        END
+                    ) AS total_cobrado
+                FROM finanzas
+                GROUP BY id_factura
+            ) AS cobros ON cobros.id_factura = ft.id_factura
+            ORDER BY ft.fecha_emision DESC, ft.id_factura DESC;
+        """
+        return self.execute_query(query)
+
+    def listar_facturas_finanzas_pendientes(self, ruc):
+        query = """
+            SELECT id_finanzas, ft.id_factura, ft.numero_factura,
+            ft.fecha_emision, ft.fecha_vcto,
+            c.razon_social, 
+            ft.monto_total AS total_factura,
+            COALESCE(cobros.total_cobrado, 0.00) AS total_cobrado,
+            ft.monto_total - COALESCE(cobros.total_cobrado, 0.00) AS saldo,
+            (COALESCE(cobros.total_cobrado, 0.00) >= ft.monto_total) AS status_factura,
+            DATEDIFF(ft.fecha_vcto, CURDATE()) AS dias_vcto
+            from facturas ft
+            inner join clientes c on c.ruc = ft.ruc
+            LEFT JOIN (
+                SELECT
+                    id_factura,
+                    MAX(id_finanzas) AS id_finanzas,
+                    SUM(
+                        CASE
+                            WHEN estado_cobro IN ('PARCIAL', 'COBRADO') THEN monto_cobrado
+                            ELSE 0.00
+                        END
+                    ) AS total_cobrado
+                FROM finanzas
+                GROUP BY id_factura
+            ) AS cobros ON cobros.id_factura = ft.id_factura
+            WHERE COALESCE(cobros.total_cobrado, 0.00) < ft.monto_total
+            and ft.ruc = %s
+            ORDER BY ft.fecha_emision DESC, ft.id_factura DESC;
+        
+        """
+        return self.execute_query(query, (ruc,))
 
     def total_abonado(self, id_factura: int):
         query = """
