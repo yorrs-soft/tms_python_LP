@@ -2,7 +2,6 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from Modulos.consumo_apis_servidor.api_tms.api_programacion import ApiProgramacion
-from Modulos.facturacion.facturas.facturas_dto import ViajeFacturaDTO
 from Modulos.operaciones.monitoreo.monitoreo_model import MonitoreoModel
 from PyQt5 import uic
 from PyQt5.QtCore import (Qt)
@@ -76,6 +75,12 @@ class AsociarGuiasView(QDialog, ui_form):
     def get_tabla(self)-> QTableWidget:
         return self.tb_guias
 
+    def get_fila(self):
+        return self.get_tabla().currentRow()
+
+    def mostrar_mensaje(self, mensaje):
+        QMessageBox.information(self, 'Informe', mensaje)
+
 
     # --MOSTRAR INFORMACION  -------
     def cargar_guias(self, guias):
@@ -121,42 +126,45 @@ class AsociarGuiasView(QDialog, ui_form):
         self.serie.setFocus()
 
         self.get_tabla().setCurrentCell(0,0)
+        self.bt_guardar.setEnabled(True)
 
 
     def guardar_guias(self):
-        lista_guias = []
-        for x in self.lista_guias:
-            lista_guias = [
-                {
-                    "tipo_guia": x['tipo_guia'],
-                    "serie": x['serie'],
-                    "correlativa": x['correlativa'],
-                }
-            ]
+        pendientes = [
+            guia for guia in self.lista_guias
+            if guia.get("id_guia") is None
+        ]
 
-        data_json = {
-            "usuario": "43665349",
-            "guias": lista_guias
+        if not pendientes: return
+
+        datos_json = {
+            "usuario": 43665349,
+            "guias": pendientes,
         }
-        print(data_json)
+
 
         viaje = self.modelo.get_objeto_seleccionado()
         if not viaje: return
 
-        print(viaje.id_viaje)
         self.parent_main.ejecutar_api_con_modal(
             funcion_api=self.api.asociar_guias_a_viaje,
             callback_exito=self._procesar_asociacion,
             mostrar_alerta_exito=False,
-            data_json= data_json,
+            data_json= datos_json,
             codigo_viaje=viaje.id_viaje
         )
 
     def _procesar_asociacion(self, data):
-        print(data)
+        texto_guias = "\n".join(
+            f"{guia['serie']}-{guia['correlativa']}" 
+            for guia in self.lista_guias
+            if guia["tipo_guia"] == "31"
+        )
+        self.mostrar_mensaje('Guias agregadas correctamente')
+        self.parent_main.agregar_texto_Celda(9, 'OK')
+        self.parent_main.agregar_texto_Celda(10,  texto_guias)
 
-
-
+        self.close()
 
 
 

@@ -29,7 +29,7 @@ class NuevaGuia(DatosGuia):
 
 class NuevasGuias(BaseModel):
     usuario: Annotated[int, Field(gt=0)]
-    guias: list[DatosGuia]
+    guias: Annotated[list[DatosGuia], Field(min_length=1)]
 
 
 class GuiaRegistrada(BaseModel):

@@ -1,6 +1,7 @@
-from typing import Optional
+from typing import List, Optional
 
-from Modulos.facturacion.facturas.facturas_dto import FacturaDetalleDTO, FacturaDTO
+from Modulos.facturacion.facturas.facturas_dto import FacturaDTO, ViajesPendientesFacturaDTO
+from PyQt5.QtGui import QColor
 from generales.toolsutils.utilitarios import Utilitarios
 
 
@@ -8,8 +9,8 @@ class FacturasModel:
     def __init__(self):
         self.objeto_actual: Optional[FacturaDTO] = None
         self.lista_completa: list[FacturaDTO] = []
-        self.detalle_actual: Optional[FacturaDetalleDTO] = None
-
+        self.lista_seleccionados:list[ViajesPendientesFacturaDTO] = []
+   
     def set_objeto_seleccionado(self, objeto: Optional[FacturaDTO]):
         self.objeto_actual = objeto
         self.detalle_actual = None
@@ -24,11 +25,9 @@ class FacturasModel:
     def get_lista_completa(self) -> list[FacturaDTO]:
         return self.lista_completa
 
-    def set_detalle(self, detalle: FacturaDetalleDTO):
-        self.detalle_actual = detalle
+    def get_lista_seleccionados(self):
+        return self.lista_seleccionados
 
-    def get_detalle(self) -> Optional[FacturaDetalleDTO]:
-        return self.detalle_actual
 
     def parsea_sql_to_modelo(self, data_sql, columna_orden=None, modelo=None):
         if columna_orden == None:
@@ -40,3 +39,15 @@ class FacturasModel:
             return lista_parseada
         except:
             return []
+
+    def toggle_seleccionado(self, objeto:ViajesPendientesFacturaDTO):
+        id_buscar = objeto.codigo_viaje
+
+        for i, item in enumerate(self.lista_seleccionados):
+            if item.codigo_viaje == id_buscar:
+                self.lista_seleccionados.pop(i)
+                return
+        self.lista_seleccionados.append(objeto)
+
+    def get_total_seleccionado(self):
+        return sum([ x.flete for x in self.lista_seleccionados])

@@ -75,6 +75,6 @@ class MonitoreoDTO:
 
     @property
     def get_asignada(self):
-        return self.asignada if self.asignada else 'NO'
+        return 'OK' if self.asignada else 'NO'
 
 

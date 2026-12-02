@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>782</width>
-    <height>388</height>
+    <width>797</width>
+    <height>364</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -162,27 +162,6 @@
                         </property>
                         <property name="text">
                          <string>Fechas   :</string>
-                        </property>
-                        <property name="alignment">
-                         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                        </property>
-                       </widget>
-                      </item>
-                      <item>
-                       <widget class="QLabel" name="label_2">
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="font">
-                         <font>
-                          <family>Calibri</family>
-                         </font>
-                        </property>
-                        <property name="text">
-                         <string>  Moneda  :</string>
                         </property>
                         <property name="alignment">
                          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -364,7 +343,7 @@
                      <property name="frameShadow">
                       <enum>QFrame::Raised</enum>
                      </property>
-                     <layout class="QVBoxLayout" name="verticalLayout_5" stretch="0,0,0,0,0,1,0,0,0,0,0">
+                     <layout class="QVBoxLayout" name="verticalLayout_5" stretch="0,0,0,0,1,0,0,0,0,0">
                       <property name="spacing">
                        <number>4</number>
                       </property>
@@ -381,7 +360,7 @@
                        <number>3</number>
                       </property>
                       <item>
-                       <widget class="QDateEdit" name="fechaft">
+                       <widget class="QDateEdit" name="fecha">
                         <property name="enabled">
                          <bool>true</bool>
                         </property>
@@ -417,34 +396,7 @@
                        </widget>
                       </item>
                       <item>
-                       <widget class="QComboBox" name="comboMoneda">
-                        <property name="enabled">
-                         <bool>true</bool>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>60</width>
-                          <height>20</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>0</width>
-                          <height>20</height>
-                         </size>
-                        </property>
-                        <property name="font">
-                         <font>
-                          <family>Calibri</family>
-                         </font>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true"/>
-                        </property>
-                       </widget>
-                      </item>
-                      <item>
-                       <widget class="QComboBox" name="comboTipo">
+                       <widget class="QComboBox" name="combo_tipo">
                         <property name="minimumSize">
                          <size>
                           <width>90</width>
@@ -462,6 +414,11 @@
                           <family>Calibri</family>
                          </font>
                         </property>
+                        <item>
+                         <property name="text">
+                          <string>Factura</string>
+                         </property>
+                        </item>
                        </widget>
                       </item>
                       <item>
@@ -492,7 +449,7 @@
                           <number>0</number>
                          </property>
                          <item>
-                          <widget class="QLineEdit" name="serieft">
+                          <widget class="QLineEdit" name="serie">
                            <property name="enabled">
                             <bool>true</bool>
                            </property>
@@ -528,7 +485,7 @@
                           </widget>
                          </item>
                          <item>
-                          <widget class="QLineEdit" name="lcorrelativa">
+                          <widget class="QLineEdit" name="correlativa">
                            <property name="enabled">
                             <bool>true</bool>
                            </property>
@@ -591,7 +548,7 @@
                           <number>0</number>
                          </property>
                          <item>
-                          <widget class="QLineEdit" name="fruc">
+                          <widget class="QLineEdit" name="ruc">
                            <property name="enabled">
                             <bool>true</bool>
                            </property>
@@ -619,30 +576,7 @@
                             <number>11</number>
                            </property>
                            <property name="readOnly">
-                            <bool>true</bool>
-                           </property>
-                          </widget>
-                         </item>
-                         <item>
-                          <widget class="QToolButton" name="bt_nc">
-                           <property name="maximumSize">
-                            <size>
-                             <width>16777215</width>
-                             <height>20</height>
-                            </size>
-                           </property>
-                           <property name="text">
-                            <string/>
-                           </property>
-                           <property name="icon">
-                            <iconset>
-                             <normaloff>../../../qrc/Imagenes/asociar.png</normaloff>../../../qrc/Imagenes/asociar.png</iconset>
-                           </property>
-                           <property name="toolButtonStyle">
-                            <enum>Qt::ToolButtonIconOnly</enum>
-                           </property>
-                           <property name="autoRaise">
-                            <bool>true</bool>
+                            <bool>false</bool>
                            </property>
                           </widget>
                          </item>
@@ -663,7 +597,7 @@
                        </widget>
                       </item>
                       <item>
-                       <widget class="QLineEdit" name="fproveedor">
+                       <widget class="QLineEdit" name="razon_social">
                         <property name="enabled">
                          <bool>true</bool>
                         </property>
@@ -699,7 +633,7 @@
                        </widget>
                       </item>
                       <item>
-                       <widget class="QLineEdit" name="fdetalle">
+                       <widget class="QLineEdit" name="detalle">
                         <property name="enabled">
                          <bool>true</bool>
                         </property>
@@ -727,12 +661,12 @@
                          </font>
                         </property>
                         <property name="readOnly">
-                         <bool>true</bool>
+                         <bool>false</bool>
                         </property>
                        </widget>
                       </item>
                       <item>
-                       <widget class="QLineEdit" name="freal">
+                       <widget class="QLineEdit" name="importe">
                         <property name="enabled">
                          <bool>true</bool>
                         </property>
@@ -760,13 +694,13 @@ background: #85C1E9;
 background: #AED6F1</string>
                         </property>
                         <property name="text">
-                         <string>0.00</string>
+                         <string/>
                         </property>
                         <property name="alignment">
                          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
                         </property>
                         <property name="readOnly">
-                         <bool>true</bool>
+                         <bool>false</bool>
                         </property>
                        </widget>
                       </item>
@@ -792,9 +726,9 @@ background: #AED6F1</string>
                           <number>0</number>
                          </property>
                          <item>
-                          <widget class="QComboBox" name="comboorden">
+                          <widget class="QComboBox" name="combo_orden">
                            <property name="enabled">
-                            <bool>false</bool>
+                            <bool>true</bool>
                            </property>
                            <property name="sizePolicy">
                             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -819,10 +753,15 @@ background: #AED6F1</string>
                              <family>Calibri</family>
                             </font>
                            </property>
+                           <item>
+                            <property name="text">
+                             <string>No Aplica</string>
+                            </property>
+                           </item>
                           </widget>
                          </item>
                          <item>
-                          <widget class="QLineEdit" name="forden">
+                          <widget class="QLineEdit" name="nro_orden">
                            <property name="enabled">
                             <bool>true</bool>
                            </property>
@@ -882,9 +821,9 @@ background: #AED6F1</string>
                           <number>0</number>
                          </property>
                          <item>
-                          <widget class="QComboBox" name="comboPago">
+                          <widget class="QComboBox" name="combo_pago">
                            <property name="enabled">
-                            <bool>false</bool>
+                            <bool>true</bool>
                            </property>
                            <property name="sizePolicy">
                             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -909,6 +848,19 @@ background: #AED6F1</string>
                              <family>Calibri</family>
                             </font>
                            </property>
+                           <property name="currentIndex">
+                            <number>-1</number>
+                           </property>
+                           <item>
+                            <property name="text">
+                             <string>Contado</string>
+                            </property>
+                           </item>
+                           <item>
+                            <property name="text">
+                             <string>Credito</string>
+                            </property>
+                           </item>
                           </widget>
                          </item>
                          <item>
@@ -935,7 +887,7 @@ background: #AED6F1</string>
                             <set>Qt::AlignCenter</set>
                            </property>
                            <property name="readOnly">
-                            <bool>true</bool>
+                            <bool>false</bool>
                            </property>
                           </widget>
                          </item>
@@ -977,9 +929,9 @@ background: #AED6F1</string>
                           <number>0</number>
                          </property>
                          <item>
-                          <widget class="QComboBox" name="comboDetra">
+                          <widget class="QComboBox" name="combo_detra">
                            <property name="enabled">
-                            <bool>false</bool>
+                            <bool>true</bool>
                            </property>
                            <property name="minimumSize">
                             <size>
@@ -996,6 +948,11 @@ background: #AED6F1</string>
                            <property name="maxVisibleItems">
                             <number>18</number>
                            </property>
+                           <item>
+                            <property name="text">
+                             <string>asa</string>
+                            </property>
+                           </item>
                           </widget>
                          </item>
                          <item>
@@ -1065,7 +1022,7 @@ background: #e8eaed</string>
              </font>
             </property>
             <property name="title">
-             <string>Fletes Pendientes</string>
+             <string> Viajes Pendientes</string>
             </property>
             <layout class="QVBoxLayout" name="verticalLayout_7">
              <property name="topMargin">
@@ -1118,7 +1075,7 @@ background: #e8eaed</string>
                  </widget>
                 </item>
                 <item>
-                 <widget class="QTableWidget" name="tablaguias">
+                 <widget class="QTableWidget" name="tb_viajes">
                   <property name="sizePolicy">
                    <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
                     <horstretch>0</horstretch>
@@ -1156,10 +1113,10 @@ background: #e8eaed</string>
                    <bool>false</bool>
                   </attribute>
                   <attribute name="verticalHeaderDefaultSectionSize">
-                   <number>24</number>
+                   <number>30</number>
                   </attribute>
                   <attribute name="verticalHeaderMinimumSectionSize">
-                   <number>24</number>
+                   <number>30</number>
                   </attribute>
                   <column>
                    <property name="text">
@@ -1199,7 +1156,7 @@ border-top:1px solid #ABB2B9;
                     <number>5</number>
                    </property>
                    <property name="rightMargin">
-                    <number>0</number>
+                    <number>5</number>
                    </property>
                    <property name="bottomMargin">
                     <number>5</number>
@@ -1207,7 +1164,7 @@ border-top:1px solid #ABB2B9;
                    <item>
                     <widget class="QToolButton" name="bt_guardar">
                      <property name="enabled">
-                      <bool>true</bool>
+                      <bool>false</bool>
                      </property>
                      <property name="minimumSize">
                       <size>
@@ -1236,31 +1193,6 @@ border-top:1px solid #ABB2B9;
                     </widget>
                    </item>
                    <item>
-                    <widget class="QToolButton" name="bt_zip">
-                     <property name="enabled">
-                      <bool>false</bool>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Calibri</family>
-                      </font>
-                     </property>
-                     <property name="text">
-                      <string>Carga Zip</string>
-                     </property>
-                     <property name="icon">
-                      <iconset>
-                       <normaloff>../../../Downloads/icons8-winrar-48.png</normaloff>../../../Downloads/icons8-winrar-48.png</iconset>
-                     </property>
-                     <property name="toolButtonStyle">
-                      <enum>Qt::ToolButtonTextBesideIcon</enum>
-                     </property>
-                     <property name="autoRaise">
-                      <bool>true</bool>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
                     <spacer name="horizontalSpacer_3">
                      <property name="orientation">
                       <enum>Qt::Horizontal</enum>
@@ -1272,6 +1204,36 @@ border-top:1px solid #ABB2B9;
                       </size>
                      </property>
                     </spacer>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="label_total">
+                     <property name="minimumSize">
+                      <size>
+                       <width>80</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Calibri</family>
+                       <pointsize>9</pointsize>
+                       <weight>75</weight>
+                       <bold>true</bold>
+                      </font>
+                     </property>
+                     <property name="text">
+                      <string>0.00</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                     </property>
+                    </widget>
                    </item>
                   </layout>
                  </widget>
@@ -1292,24 +1254,23 @@ border-top:1px solid #ABB2B9;
   </layout>
  </widget>
  <tabstops>
-  <tabstop>fechaft</tabstop>
-  <tabstop>serieft</tabstop>
-  <tabstop>lcorrelativa</tabstop>
-  <tabstop>fruc</tabstop>
-  <tabstop>fproveedor</tabstop>
-  <tabstop>fdetalle</tabstop>
-  <tabstop>freal</tabstop>
-  <tabstop>comboorden</tabstop>
-  <tabstop>forden</tabstop>
-  <tabstop>comboPago</tabstop>
+  <tabstop>fecha</tabstop>
+  <tabstop>combo_tipo</tabstop>
+  <tabstop>serie</tabstop>
+  <tabstop>correlativa</tabstop>
+  <tabstop>ruc</tabstop>
+  <tabstop>razon_social</tabstop>
+  <tabstop>detalle</tabstop>
+  <tabstop>importe</tabstop>
+  <tabstop>combo_orden</tabstop>
+  <tabstop>nro_orden</tabstop>
+  <tabstop>combo_pago</tabstop>
   <tabstop>line_dias</tabstop>
-  <tabstop>comboDetra</tabstop>
+  <tabstop>combo_detra</tabstop>
   <tabstop>label_porc</tabstop>
   <tabstop>check_seleccion</tabstop>
-  <tabstop>tablaguias</tabstop>
+  <tabstop>tb_viajes</tabstop>
   <tabstop>bt_guardar</tabstop>
-  <tabstop>bt_zip</tabstop>
-  <tabstop>bt_nc</tabstop>
   <tabstop>tabWidget</tabstop>
  </tabstops>
  <resources/>

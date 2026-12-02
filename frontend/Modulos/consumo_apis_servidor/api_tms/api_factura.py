@@ -8,7 +8,6 @@ class ApiFactura:
 
     @staticmethod
     def _ejecutar_peticion(metodo, endpoint="", json_data=None, params=None):
-        """Método centralizado para ejecutar peticiones HTTP y manejar errores."""
         url = f"{ApiFactura.BASE_URL}{endpoint}"
         
         try:
@@ -38,10 +37,14 @@ class ApiFactura:
         return ApiFactura._ejecutar_peticion(metodo="GET", endpoint="/facturas", params=params)
 
     @staticmethod
+    def obtener_viajes_pendientes(params):
+        return ApiFactura._ejecutar_peticion(metodo="GET", endpoint="/viajes-pendientes", params=params)
+    
+
+    @staticmethod
     def obtener_factura(params):
         return ApiFactura._ejecutar_peticion(metodo="GET", endpoint="/facturas", params=params)
-     
+
     @staticmethod
-    def registrar_factura(datos_json):
-        return ApiFactura._ejecutar_peticion(metodo="GET", endpoint="/facturas", params=params)
-        # return ejecutar_peticion_finanzas("POST", "/facturas", json_data=datos_json)
+    def registrar_factura(data_json):
+        return ApiFactura._ejecutar_peticion(metodo="POST", endpoint="/facturas", json_data=data_json)

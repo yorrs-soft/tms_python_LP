@@ -49,7 +49,7 @@ class OperacionesRepository(BaseRepository):
             inner join clientes c on c.ruc = p.ruc
             INNER JOIN conductores cnd on cnd.dni_conductor = p.id_conductor
             LEFT JOIN facturas_programacion fp on fp.codigo_viaje = p.codigo_viaje
-            LEFT JOIN guias g on g.codigo_viaje = p.codigo_viaje
+            LEFT JOIN guias g on g.codigo_viaje = p.codigo_viaje AND g.tipo_guia = "31"
             LEFT JOIN catalogo_estados_programacion ce on ce.id_estados = p.estado_programacion
             group by p.codigo_viaje
             LIMIT 25

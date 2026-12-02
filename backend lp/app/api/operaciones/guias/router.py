@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Path, status
 
 from .excepciones import (
+    GuiaDuplicada,
     GuiaNoExiste,
     ReferenciaGuiaNoExiste,
     UltimaGuiaDeViajeFacturado,
@@ -34,19 +35,20 @@ def obtener_guia(codigo_viaje: IdRuta, id_guia: IdRuta, servicio: ServicioGuias)
 
 
 @router.post(
-    "",
+    "", 
     status_code=status.HTTP_201_CREATED,
-    response_model=GuiaRegistrada | list[GuiaRegistrada],
+    # response_model=list[GuiaRegistrada],
 )
 def registrar_guia(
-    codigo_viaje: IdRuta, datos: NuevasGuias | NuevaGuia, servicio: ServicioGuias,
+    # codigo_viaje: IdRuta, datos: NuevasGuias | NuevaGuia, servicio: ServicioGuias,
+    codigo_viaje: IdRuta, datos: NuevasGuias, servicio: ServicioGuias,
 ):
     try:
-        if isinstance(datos, NuevasGuias):
-            return servicio.registrar_guias(codigo_viaje, datos)
-        return servicio.registrar_guia(codigo_viaje, datos)
+       return servicio.registrar_guia(codigo_viaje, datos)
     except ReferenciaGuiaNoExiste as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except GuiaDuplicada as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
 @router.put("/{id_guia}", status_code=status.HTTP_204_NO_CONTENT)
@@ -57,6 +59,8 @@ def actualizar_guia(
         servicio.actualizar_guia(codigo_viaje, id_guia, datos)
     except GuiaNoExiste as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except GuiaDuplicada as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
 @router.delete("/{id_guia}", status_code=status.HTTP_204_NO_CONTENT)

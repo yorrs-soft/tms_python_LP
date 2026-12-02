@@ -1,5 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 
+from app.api.clientes.excepciones import RucNoExiste
+
 from .excepciones import (
     AbonoSuperaSaldo,
     FacturaDuplicada,
@@ -37,6 +39,7 @@ def registrar_factura(
     except (FacturaDuplicada, ViajesDeOtroCliente) as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
+   
 
 # ok --
 @router.get("/facturas", response_model=list[FacturaListado])
@@ -75,9 +78,14 @@ def registrar_abono(
 
 
 
-@router.get("/viajes-pendientes", response_model=list[ViajePendienteFactura])
+@router.get("/viajes-pendientes", 
+    # response_model=list[ViajePendienteFactura]
+    )
 def listar_viajes_pendientes(
     ruc: str = Query(pattern=r"^[0-9]{11}$"),
     servicio: FinanzasService = Depends(),
-):
-    return servicio.listar_viajes_pendientes(ruc)
+):  
+    try:
+        return servicio.listar_viajes_pendientes(ruc)
+    except (RucNoExiste) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc

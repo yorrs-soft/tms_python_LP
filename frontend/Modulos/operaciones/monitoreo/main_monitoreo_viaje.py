@@ -123,6 +123,11 @@ class MainMonitoreoViaje(DialogoBase, ui_form, ControladorBase):
         objeto_modelo = item.data(Qt.UserRole)
         return objeto_modelo
 
+    def agregar_texto_Celda(self, columna, valor):
+        item = self.get_tabla().item(self.get_fila(), columna)
+        if not item: return
+        item.setText(valor)
+
     def mostrar_mensaje(self, mensaje):
         QMessageBox.information(self, 'Informe', mensaje)
 

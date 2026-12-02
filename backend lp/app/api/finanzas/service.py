@@ -2,6 +2,9 @@ from decimal import Decimal
 
 from fastapi import Depends
 
+from app.api.clientes.excepciones import RucNoExiste
+from app.api.clientes.repository import ClientesRepository
+
 from .excepciones import (
     AbonoSuperaSaldo,
     FacturaDuplicada,
@@ -47,8 +50,11 @@ def resumir_cobro(monto_total: Decimal, total_cobrado: Decimal) -> ResumenCobro:
 
 
 class FinanzasService:
-    def __init__(self, repo: FinanzasRepository = Depends()):
+    def __init__(self,
+            repo_cliente:ClientesRepository=Depends(),
+            repo: FinanzasRepository = Depends()):
         self.repo = repo
+        self.repo_cliente = repo_cliente
 
     # ok ----
     def registrar_factura(self, datos: NuevaFactura) -> FacturaCreada:
@@ -72,7 +78,7 @@ class FinanzasService:
                 self.repo.db.rollback()
             raise
 
-
+    # ok --
     def validacion_creacion_factura(self, datos:NuevaFactura):
         codigos = [viaje.codigo_viaje for viaje in datos.viajes]
 
@@ -168,21 +174,18 @@ class FinanzasService:
                 message="Abono registrado.",
             )
 
+    # ok --
     def _validar_usuario(self, id_usuario: int) -> None:
         if not self.repo.existe_usuario(id_usuario):
             raise UsuarioNoExiste("El usuario no existe.")
 
 
     # -- GUIAS PDTES PARA ASOCIAR A FACTURA ----
-    def listar_viajes_pendientes(self, ruc: str) -> list[ViajePendienteFactura]:
-        filas = self.repo.listar_viajes_pendientes(ruc)
-        viajes: dict[int, ViajePendienteFactura] = {}
+    def listar_viajes_pendientes(self, ruc: str):
+        valor_ruc = self.repo_cliente.buscar_por_ruc(ruc) 
+        if not valor_ruc:
+            raise RucNoExiste("El ruc no existe en la BD")
 
-        for fila in filas:
-            codigo = int(fila["codigo_viaje"])
-            if codigo not in viajes:
-                viajes[codigo] = ViajePendienteFactura.model_validate({**fila, "guias": []})
-
-            viajes[codigo].guias.append(GuiaParaFacturar.model_validate(fila))
-
-        return list(viajes.values())
+        viajes = self.repo.listar_viajes_pendientes(ruc)
+        return {"viajes":viajes, "valor_ruc":valor_ruc}
+        

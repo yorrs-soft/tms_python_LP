@@ -1,5 +1,5 @@
 
-from Modulos.facturacion.facturas.facturas_dto import FacturaDTO
+from Modulos.facturacion.facturas.facturas_dto import FacturaDTO, ViajesPendientesFacturaDTO
 from PyQt5.QtCore import (Qt)
 
 from generales.colores_app import ColoresApp
@@ -29,38 +29,24 @@ class ContenidoFacturacion():
 			fila +=1
 		tabla.resizeRowsToContents()
 
-	
 
-	def tabla_lista_monitoreo(self, tabla, rst, referencia):
+	def tabla_viajes_pendientes(self, tabla, rst, referencia):
 		fila = referencia
 		for x in rst:
-			x:MonitoreoDTO = x
-
-			placas = f"{x.tracto} / {x.acoplado}"
-			ruta = f"{x.origen} - {x.destino}"
+			x:ViajesPendientesFacturaDTO = x
 
 			tabla.insertRow(fila)
-			tabla.setItem(fila, 0, setitemTabla(self, 'colum', x.id_viaje, 'C', colorB=self.colores.color_asientos, data_obj=x))
-			tabla.setItem(fila, 1, setitemTabla(self, 'colum', x.fecha_programacion , 'C'))
-			tabla.setItem(fila, 2, setitemTabla(self, 'colum', ' ' + str(x.razon_social) , 'I'))
-			tabla.setItem(fila, 3, setitemTabla(self, 'colum', placas , 'C'))
-			tabla.setItem(fila, 4, setitemTabla(self, 'colum', ' ' + str(x.conductor) , 'I'))
-			tabla.setItem(fila, 5, setitemTabla(self, 'colum', ' ' + ruta , 'I'))
-			tabla.setItem(fila, 6, setitemTabla(self, 'colum', ' ' + x.detalle , 'I'))
-			tabla.setItem(fila, 7, setitemTabla(self, 'colum', ' ' + x.estado_flete, 'I'))
-			tabla.setItem(fila, 8, setitemTabla(self, 'colum', x.get_recibida, 'C'))
-			tabla.setItem(fila, 9, setitemTabla(self, 'colum', x.get_asignada, 'C'))
-			tabla.setItem(fila, 10, setitemTabla(self, 'colum', x.nro_guias , 'C'))
-			tabla.setItem(fila, 11, setitemTabla(self, 'colum', x.incidencias, 'C'))
+			tabla.setItem(fila, 0, setitemTabla(self, 'colum', str(x.codigo_viaje), 'C', colorB=self.colores.color_floral, data_obj=x))
+			tabla.setItem(fila, 1, setitemTabla(self, 'colum', x.guias , 'C'))
+			tabla.setItem(fila, 2, setitemTabla(self, 'colum', x.get_monto_visual , 'D'))			
+			tabla.item(fila,0).setCheckState(Qt.Unchecked)
 			tabla.item(fila,0).setFlags(Qt.ItemIsEnabled)
-			# tabla.item(fila,6).setFlags(Qt.ItemIsEnabled)
-			tabla.item(fila,7).setFlags(Qt.ItemIsEnabled)
-			tabla.item(fila,8).setFlags(Qt.ItemIsEnabled)
-			tabla.item(fila,9).setFlags(Qt.ItemIsEnabled)
-			tabla.item(fila,10).setFlags(Qt.ItemIsEnabled)
-			tabla.item(fila,11).setFlags(Qt.ItemIsEnabled)
-		
+
 			fila +=1
 		tabla.resizeRowsToContents()
+
+	
+	
+
 
 	
