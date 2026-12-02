@@ -115,4 +115,5 @@ class ViajePendienteFactura(BaseModel):
     destino: str | None
     detalle: str | None
     monto_flete: Decimal
-    guias: list[GuiaParaFacturar]
+    n_guias: str
+    razon_social: str

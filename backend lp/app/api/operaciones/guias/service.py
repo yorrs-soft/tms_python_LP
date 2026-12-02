@@ -1,8 +1,10 @@
+from typing import List
+
 from fastapi import Depends
 
 from .excepciones import GuiaNoExiste, UltimaGuiaDeViajeFacturado, ViajeNoExiste
 from .repository import GuiasRepository
-from .schemas import DatosGuia, GuiaRegistrada, NuevaGuia
+from .schemas import DatosGuia, NuevaGuia, NuevasGuias
 
 
 class GuiasService:
@@ -20,15 +22,37 @@ class GuiasService:
             raise GuiaNoExiste("La guía indicada no existe en este viaje.")
         return guia
 
-    def registrar_guia(self, codigo_viaje: int, datos: NuevaGuia) -> GuiaRegistrada:
-        id_guia = self.repo.insertar_guia(codigo_viaje, datos)
-        return GuiaRegistrada(
-            id_guia=id_guia,
-            codigo_viaje=codigo_viaje,
-            recibida="NO",
-            fecha_recibida=None,
-            **datos.model_dump(),
-        )
+    def registrar_guia(self, codigo_viaje: int, datos: NuevasGuias):
+        # self._valida_existencia_guia(codigo_viaje, datos)
+
+        registradas = []
+        try:
+            id_guia = self.repo.insertar_guias(codigo_viaje, datos)
+            for guia in datos.guias:
+                nueva_guia = NuevaGuia(usuario=datos.usuario, **guia.model_dump())
+                registradas.append(nueva_guia)
+
+            self.repo.confirmar_transaccion()
+            return registradas
+        except Exception:
+            if self.repo.db.in_transaction:
+                self.repo.db.rollback()
+            raise
+
+    # def registrar_guias(self, codigo_viaje: int, datos: NuevasGuias) -> list[GuiaRegistrada]:
+    #     registradas: list[GuiaRegistrada] = []
+    #     try:
+    #         for guia in datos.guias:
+    #             nueva_guia = NuevaGuia(usuario=datos.usuario, **guia.model_dump())
+    #             registrada = self.registrar_guia(codigo_viaje, nueva_guia, hacer_commit=False)
+    #             registradas.append(registrada)
+
+    #         self.repo.confirmar_transaccion()
+    #         return registradas
+    #     except Exception:
+    #         if self.repo.db.in_transaction:
+    #             self.repo.db.rollback()
+    #         raise
 
     def actualizar_guia(self, codigo_viaje: int, id_guia: int, datos: DatosGuia) -> None:
         filas = self.repo.actualizar_guia(codigo_viaje, id_guia, datos)

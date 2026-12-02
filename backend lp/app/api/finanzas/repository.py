@@ -52,14 +52,6 @@ class FinanzasRepository(BaseRepository):
             datos.monto_total, datos.detraccion, datos.id_usuario,
         )
         return self.execute_transaction(query, params, hacer_commit=False, row_count=False)
-        # try:
-        #     return self.execute_transaction(
-        #         query, params, hacer_commit=False, row_count=False
-        #     )
-        # except IntegrityError as exc:
-        #     if exc.errno == errorcode.ER_DUP_ENTRY:
-        #         raise FacturaDuplicada("El número de factura ya existe.") from exc
-        #     raise
 
     def asociar_viajes(self, id_factura: int, viajes: list[ViajeFactura]) -> None:
         query = """
@@ -154,19 +146,24 @@ class FinanzasRepository(BaseRepository):
 
 
     # -- consultas al momento de asociar Factura -----
+    # ------------------------------------------------
+    # -- ok
     def listar_viajes_pendientes(self, ruc: str):
         query = """
             SELECT p.codigo_viaje, p.fecha_programacion, p.tracto, p.acoplado,
-                   p.origen, p.destino, p.detalle, p.monto_flete,
-                   g.id_guia, g.tipo_guia, g.serie, g.correlativa, g.ruta_imagen
+                p.origen, p.destino, p.detalle, p.monto_flete,
+                group_concat(concat(g.serie, '-', g.correlativa) ORDER BY g.id_guia separator '\n') as n_guias, 
+                g.ruta_imagen, c.razon_social
             FROM programacion_unidades AS p
-            INNER JOIN guias AS g ON g.codigo_viaje = p.codigo_viaje
+            INNER JOIN guias AS g ON g.codigo_viaje = p.codigo_viaje and tipo_guia = "31"
+            inner join clientes c on c.ruc = p.ruc
             WHERE p.ruc = %s
-              AND NOT EXISTS (
-                  SELECT 1
-                  FROM facturas_programacion AS fp
-                  WHERE fp.codigo_viaje = p.codigo_viaje
-              )
+                AND NOT EXISTS (
+                    SELECT 1
+                    FROM facturas_programacion AS fp
+                    WHERE fp.codigo_viaje = p.codigo_viaje
+                )
+            group by p.codigo_viaje
             ORDER BY p.fecha_programacion DESC, p.codigo_viaje DESC, g.id_guia
         """
         return self.execute_query(query, (ruc,))

@@ -4,8 +4,7 @@ from mysql.connector.errors import IntegrityError
 
 from app.core.db import BaseRepository, obtener_conexion_bd
 
-from .excepciones import ReferenciaGuiaNoExiste
-from .schemas import DatosGuia, NuevaGuia
+from .schemas import DatosGuia, NuevasGuias
 
 
 class GuiasRepository(BaseRepository):
@@ -38,7 +37,7 @@ class GuiasRepository(BaseRepository):
         """
         return self.execute_query(query, (codigo_viaje, id_guia), fetch_one=True)
 
-    def insertar_guia(self, codigo_viaje: int, datos: NuevaGuia) -> int:
+    def insertar_guias( self, codigo_viaje: int, datos:NuevasGuias) -> int:
         query = """
             INSERT INTO guias (
                 codigo_viaje, tipo_guia, serie, correlativa, ruta_imagen,
@@ -46,16 +45,14 @@ class GuiasRepository(BaseRepository):
             )
             VALUES (%s, %s, %s, %s, %s, 'NO', NULL, %s)
         """
-        params = (
-            codigo_viaje, datos.tipo_guia, datos.serie,
-            datos.correlativa, datos.ruta_imagen, datos.usuario,
-        )
-        try:
-            return self.execute_transaction(query, params, row_count=False)
-        except IntegrityError as exc:
-            if exc.errno == errorcode.ER_NO_REFERENCED_ROW_2:
-                raise ReferenciaGuiaNoExiste("El viaje o el usuario indicado no existe.") from exc
-            raise
+        params = []
+        for x in datos.guias:
+            params.append((
+                codigo_viaje, x.tipo_guia, x.serie,
+                x.correlativa, x.ruta_imagen, datos.usuario,
+            ))
+        return self.execute_many_transaction(query, params)
+      
 
     def actualizar_guia(self, codigo_viaje: int, id_guia: int, datos: DatosGuia) -> int:
         query = """
@@ -67,7 +64,14 @@ class GuiasRepository(BaseRepository):
             datos.tipo_guia, datos.serie, datos.correlativa,
             datos.ruta_imagen, codigo_viaje, id_guia,
         )
-        return self.execute_transaction(query, params)
+        try:
+            return self.execute_transaction(query, params)
+        except IntegrityError as exc:
+            if exc.errno == errorcode.ER_DUP_ENTRY:
+                raise GuiaDuplicada(
+                    codigo_viaje, datos.tipo_guia, datos.serie, datos.correlativa
+                ) from exc
+            raise
 
     def es_ultima_guia_de_viaje_facturado(self, codigo_viaje: int, id_guia: int) -> bool:
         query = """

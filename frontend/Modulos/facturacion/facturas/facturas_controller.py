@@ -1,12 +1,9 @@
 from Modulos.consumo_apis_servidor.api_tms.api_factura import ApiFactura
 from Modulos.facturacion.facturas.facturas_dto import (
-    FacturaCreadaDTO,
-    FacturaDetalleDTO,
     FacturaDTO,
-    NuevaFacturaDTO,
 )
 from Modulos.facturacion.facturas.facturas_model import FacturasModel
-from Modulos.facturacion.facturas.views.registro import RegistroView
+from Modulos.facturacion.facturas.views.registro_factura import RegistroFacturaView
 
 
 class ConsultaFacturasController:
@@ -38,38 +35,37 @@ class ConsultaFacturasController:
         self.vista.llenar_tabla()
 
 
-    def cargar_detalle(self, id_factura: int, al_cargar=None, al_fallar=None):
-        def procesar_detalle(datos):
-            detalle = FacturaDetalleDTO.desde_sql(datos)
-            self.modelo.set_detalle(detalle)
-            if al_cargar is not None:
-                al_cargar(detalle)
+    # def cargar_detalle(self, id_factura: int, al_cargar=None, al_fallar=None):
+    #     def procesar_detalle(datos):
+    #         detalle = FacturaDetalleDTO.desde_sql(datos)
+    #         self.modelo.set_detalle(detalle)
+    #         if al_cargar is not None:
+    #             al_cargar(detalle)
 
-        self.vista.ejecutar_api_con_modal(
-            funcion_api=self.api_factura.obtener_factura,
-            callback_exito=procesar_detalle,
-            callback_error=al_fallar,
-            mostrar_alerta_exito=False,
-            id_factura=id_factura,
-        )
+    #     self.vista.ejecutar_api_con_modal(
+    #         funcion_api=self.api_factura.obtener_factura,
+    #         callback_exito=procesar_detalle,
+    #         callback_error=al_fallar,
+    #         mostrar_alerta_exito=False,
+    #         id_factura=id_factura,
+    #     )
 
 
       # -- REGISTRO FACTURA ----
     def abrir_nuevo_registro(self):
-        self.ventana_nueva = RegistroView(self.modelo, self.vista)
+        self.ventana_nueva = RegistroFacturaView(self.modelo, self.vista)
+        self.ventana_nueva.signal_procesa_factura.connect(self.procesar_registro_factura)
         self.ventana_nueva.show()
 
 
-# class FacturasController(ConsultaFacturasController):
-#     def registrar_factura(self, factura: NuevaFacturaDTO, al_guardar=None, al_fallar=None):
-#         def procesar_alta(datos):
-#             creada = FacturaCreadaDTO.desde_sql(datos)
-#             if al_guardar is not None:
-#                 al_guardar(creada)
+    # -- PROCESAMOS REGISTRO DE FACTURA --------
+    def procesar_registro_factura(self, data_formulario):
+        self.vista.ejecutar_api_con_modal(
+            funcion_api=self.api_factura.registrar_factura,
+            callback_exito=self.procesar_guardado_factura,
+            mostrar_alerta_exito=False,
+            data_json= data_formulario
+        )
 
-#         self.vista.ejecutar_api_con_modal(
-#             funcion_api=self.api_factura.registrar_factura,
-#             callback_exito=procesar_alta,
-#             callback_error=al_fallar,
-#             datos_json=factura.a_json(),
-#         )
+    def procesar_guardado_factura(self, data):
+        print(data)
