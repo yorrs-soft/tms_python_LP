@@ -60,12 +60,15 @@ class ConsultaFacturasController:
 
     # -- PROCESAMOS REGISTRO DE FACTURA --------
     def procesar_registro_factura(self, data_formulario):
+        self.data_formulario = data_formulario
+
         self.vista.ejecutar_api_con_modal(
             funcion_api=self.api_factura.registrar_factura,
             callback_exito=self.procesar_guardado_factura,
-            mostrar_alerta_exito=False,
             data_json= data_formulario
         )
 
     def procesar_guardado_factura(self, data):
         print(data)
+        self.ventana_nueva.close()
+

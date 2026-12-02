@@ -38,9 +38,6 @@ class NuevaFactura(BaseModel):
         if len(codigos) != len(self.viajes):
             raise ValueError("Los códigos de viaje no pueden repetirse.")
 
-        total_viajes = sum((viaje.importe for viaje in self.viajes), Decimal("0.00"))
-        if total_viajes != self.monto_total:
-            raise ValueError("La suma de los importes por viaje debe coincidir con el total.")
         return self
 
 
@@ -49,8 +46,7 @@ class FacturaCreada(BaseModel):
     numero_factura: str
     viajes: list[ViajeFactura]
     message: str
-
-
+   
 class NuevoAbono(BaseModel):
     fecha_abono: date
     monto_cobrado: Importe

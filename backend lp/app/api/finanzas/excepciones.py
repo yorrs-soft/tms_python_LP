@@ -36,3 +36,6 @@ class ViajesYaFacturados(FinanzasError):
 
 class ViajesSinGuias(FinanzasError):
     pass
+
+class MontoFacturaNoCoincide(FinanzasError):
+    pass
