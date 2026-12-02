@@ -22,9 +22,9 @@ class ApiFactura:
 
         except requests.exceptions.HTTPError:
             # Si el backend envía un mensaje de error en el body (como nuestras validaciones de Guava)
-            mensaje_backend = response.text if response.text else f"Error HTTP: {response.status_code}" #type:ignore
+            mensaje_backend = response.json()['detail'] if response.text else f"Error HTTP: {response.status_code}" #type:ignore
             raise Exception(mensaje_backend) 
-
+            
         except requests.exceptions.ConnectionError:
             raise Exception("Error de conexión: ¿Está encendido el servidor Spring Boot?")
 

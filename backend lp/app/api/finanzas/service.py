@@ -10,9 +10,11 @@ from .excepciones import (
     FacturaDuplicada,
     FacturaExiste,
     FacturaNoExiste,
+    MontoFacturaNoCoincide,
     UsuarioNoExiste,
     ViajesDeOtroCliente,
     ViajesNoExisten,
+    ViajesYaFacturados,
 )
 from .repository import FinanzasRepository
 from .schemas import (
@@ -68,8 +70,9 @@ class FinanzasService:
                 id_factura=id_factura,
                 numero_factura=datos.numero_factura,
                 viajes=datos.viajes,
-                message="Factura registrada.",
+                message="Factura registrada correctamente",
             )
+
             self.repo.confirmar_transaccion()
             return respuesta
 
@@ -81,6 +84,16 @@ class FinanzasService:
     # ok --
     def validacion_creacion_factura(self, datos:NuevaFactura):
         codigos = [viaje.codigo_viaje for viaje in datos.viajes]
+
+        total_viajes = sum(
+            (viaje.importe for viaje in datos.viajes),
+            Decimal("0.00"),
+        )
+
+        if total_viajes != datos.monto_total:
+            raise MontoFacturaNoCoincide(
+                "La suma de los importes por viaje debe coincidir con el total."
+            )
 
         viajes = self.repo.obtener_viajes_para_facturar(codigos)
         viajes_por_codigo = {int(viaje["codigo_viaje"]): viaje for viaje in viajes}
@@ -100,6 +113,12 @@ class FinanzasService:
             raise ViajesDeOtroCliente(
                 f"Estos viajes pertenecen a otro cliente: {', '.join(de_otro_cliente)}."
             )
+
+        facturados = self.repo.obtener_codigos_facturados(codigos)
+
+        if facturados:
+            detalle = ", ".join(str(codigo) for codigo in sorted(facturados))
+            raise ViajesYaFacturados(f"Estos viajes ya están facturados: {detalle}.")
 
         if self.repo.factura_existe(datos.numero_factura):
             raise FacturaDuplicada("El número de factura ya existe.")

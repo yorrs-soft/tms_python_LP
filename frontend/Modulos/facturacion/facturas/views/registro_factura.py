@@ -219,4 +219,5 @@ class RegistroFacturaView(QDialog, ui_form):
         }
 
         self.signal_procesa_factura.emit(data_json)
+        
 

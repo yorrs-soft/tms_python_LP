@@ -6,9 +6,11 @@ from .excepciones import (
     AbonoSuperaSaldo,
     FacturaDuplicada,
     FacturaNoExiste,
+    MontoFacturaNoCoincide,
     UsuarioNoExiste,
     ViajesDeOtroCliente,
     ViajesNoExisten,
+    ViajesYaFacturados,
 )
 from .schemas import (
     AbonoCreado,
@@ -38,7 +40,10 @@ def registrar_factura(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except (FacturaDuplicada, ViajesDeOtroCliente) as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
-
+    except MontoFacturaNoCoincide as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except ViajesYaFacturados as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
    
 
 # ok --
