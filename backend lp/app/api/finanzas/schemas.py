@@ -93,7 +93,6 @@ class FacturaDetalle(FacturaListado):
 
 
 
-
 class GuiaParaFacturar(BaseModel):
     id_guia: int
     tipo_guia: Literal["09", "31"]
@@ -113,3 +112,18 @@ class ViajePendienteFactura(BaseModel):
     monto_flete: Decimal
     n_guias: str
     razon_social: str
+
+
+class FinanzasListado(BaseModel):
+    id_finanzas: int | None
+    id_factura:int
+    numero_factura: str
+    fecha_emision: date
+    fecha_vcto: date
+    ruc: str
+    razon_social:str
+    total_factura: Decimal
+    total_cobrado: Decimal
+    saldo: Decimal
+    status_factura: bool
+    dias_vcto:int

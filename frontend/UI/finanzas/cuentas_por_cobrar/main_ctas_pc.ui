@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>976</width>
-    <height>611</height>
+    <width>1062</width>
+    <height>249</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -221,6 +221,35 @@ border-radius:12px;
                 </widget>
                </item>
                <item>
+                <spacer name="horizontalSpacer_4">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeType">
+                  <enum>QSizePolicy::Fixed</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>68</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
+                <widget class="QToolButton" name="bt_registrar">
+                 <property name="text">
+                  <string> Registrar Cobro</string>
+                 </property>
+                 <property name="toolButtonStyle">
+                  <enum>Qt::ToolButtonTextBesideIcon</enum>
+                 </property>
+                 <property name="autoRaise">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
                 <spacer name="horizontalSpacer_2">
                  <property name="orientation">
                   <enum>Qt::Horizontal</enum>
@@ -264,7 +293,7 @@ border-radius:12px;
                 <number>2</number>
                </property>
                <item>
-                <widget class="QTableWidget" name="tb_cuentas_pc">
+                <widget class="QTableWidget" name="tb_finanzas">
                  <property name="maximumSize">
                   <size>
                    <width>10000</width>
@@ -353,11 +382,6 @@ border-radius:12px;
                  </column>
                  <column>
                   <property name="text">
-                   <string>Condicion</string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
                    <string>Fecha Ft</string>
                   </property>
                  </column>
@@ -369,11 +393,6 @@ border-radius:12px;
                  <column>
                   <property name="text">
                    <string>Cliente</string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>Mon.</string>
                   </property>
                  </column>
                  <column>
@@ -399,11 +418,6 @@ border-radius:12px;
                  <column>
                   <property name="text">
                    <string>Dias V.</string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>Empresa</string>
                   </property>
                  </column>
                 </widget>
@@ -563,6 +577,19 @@ margin-top:3px;
                 </widget>
                </item>
                <item>
+                <spacer name="horizontalSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
                 <widget class="QLabel" name="label_16">
                  <property name="minimumSize">
                   <size>
@@ -579,6 +606,90 @@ margin-top:3px;
                  <property name="text">
                   <string/>
                  </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QFrame" name="frame_spinner">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="frameShape">
+                  <enum>QFrame::StyledPanel</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Raised</enum>
+                 </property>
+                 <layout class="QHBoxLayout" name="horizontalLayout_4">
+                  <property name="leftMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>0</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="label_11">
+                    <property name="minimumSize">
+                     <size>
+                      <width>0</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>Calibri</family>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Consulta Api  :  </string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_spinner">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>85</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>1668750</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>Calibri</family>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
                 </widget>
                </item>
                <item>

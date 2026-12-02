@@ -16,6 +16,7 @@ import json
 import os
 load_dotenv()
 
+from Modulos.finanzas.views.finanzas_view import FinanzasView
 from Modulos.facturacion.facturas.views.facturas_view import FacturasVIew
 
 from Modulos.operaciones.monitoreo.main_monitoreo_viaje import MainMonitoreoViaje
@@ -604,6 +605,7 @@ class Principal(QMainWindow, ui_form):
             'Monitoreo': [MainMonitoreoViaje, 'MainMonitoreoViaje'],
 
             'Facturas - Ventas': [FacturasVIew, 'FacturasVIew'],
+            'Cuentas por Cobrar': [FinanzasView, 'FinanzasView'],
             # 'Facturas - Compras': [uiFacturasCompras, 'uiFacturasCompras'], 
             # 'Sub - Contratados': [ui_facturasVentas, 'ui_facturasVentas'],
             # 'Detracciones': [uiMainDetracciones, 'uiMainDetracciones'],

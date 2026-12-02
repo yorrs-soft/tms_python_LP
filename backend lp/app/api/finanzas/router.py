@@ -17,6 +17,7 @@ from .schemas import (
     FacturaCreada,
     FacturaDetalle,
     FacturaListado,
+    FinanzasListado,
     NuevaFactura,
     NuevoAbono,
     ViajePendienteFactura,
@@ -25,6 +26,45 @@ from .service import FinanzasService
 
 router = APIRouter(prefix="/api/finanzas", tags=["finanzas"])
 
+
+# FINANZAS ----------------------------
+# -------------------------------------
+# ok --
+@router.get("/", response_model=list[FinanzasListado])
+def listar_facturas_finanzas( servicio: FinanzasService = Depends()):
+    return servicio.listar_facturas_finanzas()
+
+# ok --
+@router.get("/facturas-pendientes/{ruc}", response_model=list[FinanzasListado])
+def listar_facturas_finanzas_pendientes( 
+    ruc:str, 
+    servicio: FinanzasService = Depends()
+    ):
+    return servicio.listar_facturas_finanzas_pendientes(ruc)
+
+
+
+@router.post(
+    "/facturas/{id_factura}/abonos",
+    response_model=AbonoCreado,
+    status_code=status.HTTP_201_CREATED,
+)
+def registrar_abono(
+    datos: NuevoAbono,
+    id_factura: int = Path(gt=0),
+    servicio: FinanzasService = Depends(),
+):
+    try:
+        return servicio.registrar_abono(id_factura, datos)
+    except (FacturaNoExiste, UsuarioNoExiste) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except AbonoSuperaSaldo as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+
+ # FACTURAS VENTAS ---------------------
+ # -------------------------------------
 
 # ok --
 @router.post("/facturas", response_model=FacturaCreada,
@@ -52,7 +92,6 @@ def listar_facturas( servicio: FinanzasService = Depends()):
     return servicio.listar_facturas()
 
 
-
 @router.get("/facturas/{id_factura}", response_model=FacturaDetalle)
 def obtener_factura(
     id_factura: int = Path(gt=0),
@@ -64,27 +103,9 @@ def obtener_factura(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
-@router.post(
-    "/facturas/{id_factura}/abonos",
-    response_model=AbonoCreado,
-    status_code=status.HTTP_201_CREATED,
-)
-def registrar_abono(
-    datos: NuevoAbono,
-    id_factura: int = Path(gt=0),
-    servicio: FinanzasService = Depends(),
-):
-    try:
-        return servicio.registrar_abono(id_factura, datos)
-    except (FacturaNoExiste, UsuarioNoExiste) as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except AbonoSuperaSaldo as exc:
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
-
-
-
+# ok ---
 @router.get("/viajes-pendientes", 
-    # response_model=list[ViajePendienteFactura]
+    response_model=list[ViajePendienteFactura]
     )
 def listar_viajes_pendientes(
     ruc: str = Query(pattern=r"^[0-9]{11}$"),

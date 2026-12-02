@@ -1,5 +1,6 @@
 
 from Modulos.facturacion.facturas.facturas_dto import FacturaDTO, ViajesPendientesFacturaDTO
+from Modulos.finanzas.finanzas_dto import FinanzasDTO
 from PyQt5.QtCore import (Qt)
 
 from generales.colores_app import ColoresApp
@@ -47,6 +48,25 @@ class ContenidoFacturacion():
 
 	
 	
+	def tabla_finanzas_cuentas_por_cobrar(self, tabla, rst, referencia):
+		fila = referencia
+		for x in rst:
+			x:FinanzasDTO= x
 
+			tabla.insertRow(fila)
+			tabla.setItem(fila, 0, setitemTabla(self, 'colum', x.numero_factura, 'C', colorB=self.colores.color_asientos, data_obj=x))
+			tabla.setItem(fila, 1, setitemTabla(self, 'colum', x.fecha_formateada_emision , 'C'))
+			tabla.setItem(fila, 2, setitemTabla(self, 'colum', x.fecha_formateada_vcto , 'C'))
+			tabla.setItem(fila, 3, setitemTabla(self, 'colum', ' ' + x.razon_social , 'I'))
+			tabla.setItem(fila, 4, setitemTabla(self, 'colum', x.total_factura_visual , 'D'))
+			tabla.setItem(fila, 5, setitemTabla(self, 'colum', x.total_cobrado_visual , 'D'))
+			tabla.setItem(fila, 6, setitemTabla(self, 'colum', x.total_saldo_visual , 'D'))
+			tabla.setItem(fila, 7, setitemTabla(self, 'colum', x.status_factura, 'C'))
+			tabla.setItem(fila, 8, setitemTabla(self, 'colum', x.dias_vcto, 'C'))
+			tabla.item(fila,0).setFlags(Qt.ItemIsEnabled)
+			# tabla.item(fila,4).setFlags(Qt.ItemIsEnabled)
+			# tabla.item(fila,5).setFlags(Qt.ItemIsEnabled)
+			fila +=1
+		tabla.resizeRowsToContents()
 
 	

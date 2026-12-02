@@ -3,7 +3,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal, Optional
 
-from Modulos.finanzas.finanzas_dto import AbonoRegistradoDTO, EstadoCobro
+from Modulos.finanzas.finanzas_dto import  EstadoCobro
 
 
 @dataclass

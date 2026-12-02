@@ -9,7 +9,6 @@ class ApiClientes:
 
     @staticmethod
     def _ejecutar_peticion(metodo, endpoint="", json_data=None, params=None):
-        """Método centralizado para ejecutar peticiones HTTP y manejar errores."""
         url = f"{ApiClientes.BASE_URL}{endpoint}"
         
         try:
@@ -24,11 +23,11 @@ class ApiClientes:
 
         except requests.exceptions.HTTPError:
             # Si el backend envía un mensaje de error en el body (como nuestras validaciones de Guava)
-            mensaje_backend = response.text if response.text else f"Error HTTP: {response.status_code}" #type:ignore
+            mensaje_backend = response.json()['detail'] if response.text else f"Error HTTP: {response.status_code}" #type:ignore
             raise Exception(mensaje_backend) 
 
         except requests.exceptions.ConnectionError:
-            raise Exception("Error de conexión: ¿Está encendido el servidor Spring Boot?")
+            raise Exception("Error de conexión: ¿ Está encendido el servidor FastAPI ?")
 
 
     @staticmethod
@@ -50,8 +49,6 @@ class ApiClientes:
     @staticmethod
     def listar_clientes_filtro(filtro):
         return ApiClientes._ejecutar_peticion("GET", endpoint="/buscar", params={"filtro": filtro})
-
-
 
     @staticmethod
     def eliminar_cliente(ruc):
