@@ -54,11 +54,11 @@ class ContenidoFacturacion():
 
 			tabla.insertRow(fila)
 			tabla.setItem(fila, 0, setitemTabla(self, 'colum', str(x['numero_factura']), 'C'))
-			tabla.setItem(fila, 1, setitemTabla(self, 'colum', format(float(x['total_factura']), '0,.2f') , 'D'))
+			tabla.setItem(fila, 1, setitemTabla(self, 'colum', format(float(x['total_cobrado']), '0,.2f') , 'D')) #ojo aca es total cobrado
 			tabla.setItem(fila, 2, setitemTabla(self, 'colum', format(float(x['total_detraccion']), '0,.2f') , 'D', colorF=self.colores.color_rojo_200))
 			tabla.setItem(fila, 3, setitemTabla(self, 'colum', format(float(x['otros_descuentos']), '0,.2f') , 'D', colorF=color_descuentos))
 			tabla.setItem(fila, 4, setitemTabla(self, 'colum', str(x['detalle']), 'C'))
-			tabla.setItem(fila, 5, setitemTabla(self, 'colum', str(x['total_neto']), 'C'))
+			tabla.setItem(fila, 5, setitemTabla(self, 'colum', str(x['total_neto']), 'D'))
 			fila +=1
 		tabla.resizeRowsToContents()
 

@@ -60,6 +60,16 @@ class AbonoRegistrado(BaseModel):
     estado_cobro: EstadoCobro
     id_usuario: int
     fecha_registro: datetime
+    id_cobro: int | None = None
+    monto_detraccion: Decimal = Decimal("0.00")
+    ajuste: Decimal = Decimal("0.00")
+    concepto_ajuste: str | None = None
+    medio_pago: Literal["BANCO", "EFECTIVO"] | None = None
+    moneda: str | None = None
+    id_banco: int | None = None
+    banco: str | None = None
+    numero_operacion: str | None = None
+    referencia_voucher: str | None = None
 
 
 class ResumenCobro(BaseModel):
@@ -140,3 +150,53 @@ class ClienteParaFactura(BaseModel):
 class ViajesPendientesRespuesta(BaseModel):
     viajes: list[ViajePendienteFactura]
     valor_ruc: ClienteParaFactura
+
+
+ImporteCobro = Annotated[Decimal, Field(gt=0, max_digits=12, decimal_places=2)]
+ImporteDetraccion = Annotated[Decimal, Field(ge=0, max_digits=10, decimal_places=2)]
+AjusteCobro = Annotated[Decimal, Field(max_digits=10, decimal_places=2)]
+NumeroOperacion = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=64)]
+ReferenciaVoucher = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=512)]
+ConceptoAjuste = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=255)]
+
+
+class BancoListado(BaseModel):
+    id_banco: int
+    nombre: str
+
+
+class AplicacionCobro(BaseModel):
+    id_factura: IdPositivo
+    monto_cobrado: Importe
+    monto_detraccion: ImporteDetraccion = Decimal("0.00")
+    ajuste: AjusteCobro = Decimal("0.00")
+    concepto_ajuste: ConceptoAjuste | None = None
+
+
+class NuevoCobro(BaseModel):
+    ruc: Ruc
+    fecha_operacion: date
+    moneda: Literal["PEN", "SOL"] = "PEN"
+    medio_pago: Literal["BANCO", "EFECTIVO"]
+    id_banco: IdPositivo | None = None
+    numero_operacion: NumeroOperacion | None = None
+    monto_recibido: ImporteCobro
+    referencia_voucher: ReferenciaVoucher | None = None
+    id_usuario: IdPositivo
+    facturas: list[AplicacionCobro] = Field(min_length=1)
+
+
+class AplicacionCobroCreada(ResumenCobro):
+    id_finanzas: int
+    id_factura: int
+    monto_cobrado: Decimal
+    monto_detraccion: Decimal
+    ajuste: Decimal
+    total_neto: Decimal
+
+
+class CobroCreado(BaseModel):
+    id_cobro: int
+    monto_recibido: Decimal
+    abonos: list[AplicacionCobroCreada]
+    message: str

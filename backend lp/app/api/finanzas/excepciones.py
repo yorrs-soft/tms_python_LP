@@ -39,3 +39,15 @@ class ViajesSinGuias(FinanzasError):
 
 class MontoFacturaNoCoincide(FinanzasError):
     pass
+
+
+class BancoNoDisponible(FinanzasError):
+    pass
+
+
+class DatosCobroInvalidos(FinanzasError):
+    pass
+
+
+class FacturaDeOtroCliente(FinanzasError):
+    pass

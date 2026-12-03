@@ -7,6 +7,9 @@ from app.api.clientes.repository import ClientesRepository
 
 from .excepciones import (
     AbonoSuperaSaldo,
+    BancoNoDisponible,
+    DatosCobroInvalidos,
+    FacturaDeOtroCliente,
     FacturaDuplicada,
     FacturaExiste,
     FacturaNoExiste,
@@ -20,6 +23,9 @@ from .repository import FinanzasRepository
 from .schemas import (
     AbonoCreado,
     AbonoRegistrado,
+    AplicacionCobroCreada,
+    BancoListado,
+    CobroCreado,
     FacturaCreada,
     FacturaDetalle,
     FacturaListado,
@@ -28,6 +34,7 @@ from .schemas import (
     GuiaParaFacturar,
     NuevaFactura,
     NuevoAbono,
+    NuevoCobro,
     ResumenCobro,
     ViajeFactura,
     ViajePendienteFactura,
@@ -159,7 +166,7 @@ class FinanzasService:
             (abono.monto_cobrado for abono in abonos if abono.estado_cobro != "PENDIENTE"),
             start=Decimal("0.00"),
         )
-        resumen = resumir_cobro(fila["monto_total"], total_cobrado)
+        resumen = resumir_cobro(Decimal(fila["monto_total"]), total_cobrado)
 
         return FacturaDetalle(
             **fila,
@@ -170,7 +177,7 @@ class FinanzasService:
 
 
 
-    # FINANNZAS ---------------------------
+    # FINANZAS ---------------------------
     # -------------------------------------
     def listar_facturas_finanzas(self)-> list[FinanzasListado]:
         finanzas = []
@@ -191,15 +198,10 @@ class FinanzasService:
 
             monto_total = factura["monto_total"]
             total_anterior = self.repo.total_abonado(id_factura)
-            saldo_anterior = monto_total - total_anterior
-
-            if datos.monto_cobrado > saldo_anterior:
-                raise AbonoSuperaSaldo(
-                    f"El abono supera el saldo pendiente de {saldo_anterior:.2f}."
-                )
-
+            resumen = self._resumir_abono(
+                monto_total, total_anterior, datos.monto_cobrado
+            )
             self._validar_usuario(datos.id_usuario)
-            resumen = resumir_cobro(monto_total, total_anterior + datos.monto_cobrado)
             id_finanzas = self.repo.insertar_abono(id_factura, datos, resumen.estado_cobro)
 
             return AbonoCreado(
@@ -208,6 +210,111 @@ class FinanzasService:
                 id_factura=id_factura,
                 message="Abono registrado.",
             )
+
+
+    # ok ----
+    def listar_bancos_activos(self) -> list[BancoListado]:
+        return [BancoListado.model_validate(fila) for fila in self.repo.listar_bancos_activos()]
+
+    # ok -----
+    def registrar_cobro(self, datos: NuevoCobro) -> CobroCreado:
+        netos = self._calcular_netos_cobro(datos)
+
+        try:
+            facturas = {}
+            for id_factura in sorted(netos):
+                factura = self.repo.bloquear_factura_para_abono(id_factura)
+                if factura is None:
+                    raise FacturaNoExiste(f"La factura {id_factura} no existe.")
+
+                if factura["ruc"] != datos.ruc:
+                    raise FacturaDeOtroCliente(f"La factura {id_factura} pertenece a otro cliente.") 
+                facturas[id_factura] = factura
+
+            self._validar_usuario(datos.id_usuario)
+            if datos.id_banco is not None and not self.repo.existe_banco_activo(datos.id_banco):
+                raise BancoNoDisponible("El banco no existe o está inactivo.")
+
+            resumenes = {
+                item.id_factura: self._resumir_abono(
+                    facturas[item.id_factura]["monto_total"],
+                    self.repo.total_abonado(item.id_factura),
+                    item.monto_cobrado,
+                )
+                for item in datos.facturas
+            }
+
+            id_cobro = self.repo.insertar_cobro(datos)
+            abonos = []
+            for item in datos.facturas:
+                resumen = resumenes[item.id_factura]
+                id_finanzas = self.repo.insertar_aplicacion_cobro(
+                    id_cobro, datos, item, resumen.estado_cobro
+                )
+                abonos.append(AplicacionCobroCreada(
+                    **resumen.model_dump(),
+                    id_finanzas=id_finanzas,
+                    id_factura=item.id_factura,
+                    monto_cobrado=item.monto_cobrado,
+                    monto_detraccion=item.monto_detraccion,
+                    ajuste=item.ajuste,
+                    total_neto=netos[item.id_factura],
+                ))
+
+            self.repo.confirmar_transaccion()
+            
+            return CobroCreado(
+                id_cobro=id_cobro,
+                monto_recibido=datos.monto_recibido,
+                abonos=abonos,
+                message="Cobro registrado.",
+            )
+
+        except Exception:
+            if self.repo.db.in_transaction:
+                self.repo.db.rollback()
+            raise
+
+    # ok ----
+    @staticmethod
+    def _calcular_netos_cobro(datos: NuevoCobro) -> dict[int, Decimal]:
+        if datos.medio_pago == "BANCO" and datos.id_banco is None:
+            raise DatosCobroInvalidos("Selecciona el banco de la operación.")
+        if datos.medio_pago == "EFECTIVO" and datos.id_banco is not None:
+            raise DatosCobroInvalidos("Un cobro en efectivo no debe tener banco.")
+
+        netos = {}
+        for item in datos.facturas:
+            if item.id_factura in netos:
+                raise DatosCobroInvalidos(f"La factura {item.id_factura} está repetida.")
+            if item.monto_detraccion > item.monto_cobrado:
+                raise DatosCobroInvalidos(
+                    f"La detracción de la factura {item.id_factura} supera el monto aplicado."
+                )
+            neto = item.monto_cobrado - item.monto_detraccion + item.ajuste
+            if neto < 0:
+                raise DatosCobroInvalidos(f"El neto de la factura {item.id_factura} es negativo.")
+            netos[item.id_factura] = neto
+
+        total_neto = sum(netos.values(), Decimal("0.00"))
+
+        if total_neto != datos.monto_recibido:
+            raise DatosCobroInvalidos(
+                f"El monto recibido ({datos.monto_recibido:.2f}) debe coincidir con "
+                f"la suma neta aplicada ({total_neto:.2f})."
+            )
+        return netos
+
+    @staticmethod
+    def _resumir_abono(
+        monto_total: Decimal, total_anterior: Decimal, monto_cobrado: Decimal
+    ) -> ResumenCobro:
+        saldo_anterior = monto_total - total_anterior
+        if monto_cobrado > saldo_anterior:
+            raise AbonoSuperaSaldo(
+                f"El abono supera el saldo pendiente de {saldo_anterior:.2f}."
+            )
+        return resumir_cobro(monto_total, total_anterior + monto_cobrado)
 
     # ok --
     def _validar_usuario(self, id_usuario: int) -> None:
@@ -223,4 +330,3 @@ class FinanzasService:
 
         viajes = self.repo.listar_viajes_pendientes(ruc)
         return {"viajes":viajes, "valor_ruc":valor_ruc}
-        

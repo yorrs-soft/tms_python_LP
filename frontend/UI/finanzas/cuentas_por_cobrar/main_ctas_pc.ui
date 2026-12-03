@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1062</width>
-    <height>249</height>
+    <height>443</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -230,7 +230,7 @@ border-radius:12px;
                  </property>
                  <property name="sizeHint" stdset="0">
                   <size>
-                   <width>68</width>
+                   <width>30</width>
                    <height>20</height>
                   </size>
                  </property>
@@ -238,6 +238,11 @@ border-radius:12px;
                </item>
                <item>
                 <widget class="QToolButton" name="bt_registrar">
+                 <property name="font">
+                  <font>
+                   <family>Calibri</family>
+                  </font>
+                 </property>
                  <property name="text">
                   <string> Registrar Cobro</string>
                  </property>

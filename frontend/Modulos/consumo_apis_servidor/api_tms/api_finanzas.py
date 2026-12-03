@@ -36,6 +36,18 @@ class ApiFinanzas:
     def listar_facturas_pendientes(ruc):
         return ApiFinanzas._ejecutar_peticion(metodo="GET", endpoint=f"/facturas-pendientes/{ruc}")
 
+    @staticmethod
+    def listar_bancos():
+        return ApiFinanzas._ejecutar_peticion(metodo="GET", endpoint="/bancos")
+
+
+    @staticmethod
+    def registrar_cobro_facturas(data_json):
+        return ApiFinanzas._ejecutar_peticion(metodo="POST", endpoint="/cobros", json_data=data_json)
+
+
+
+
 
 
     # @staticmethod

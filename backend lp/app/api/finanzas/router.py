@@ -4,6 +4,9 @@ from app.api.clientes.excepciones import RucNoExiste
 
 from .excepciones import (
     AbonoSuperaSaldo,
+    BancoNoDisponible,
+    DatosCobroInvalidos,
+    FacturaDeOtroCliente,
     FacturaDuplicada,
     FacturaNoExiste,
     MontoFacturaNoCoincide,
@@ -14,12 +17,15 @@ from .excepciones import (
 )
 from .schemas import (
     AbonoCreado,
+    BancoListado,
+    CobroCreado,
     FacturaCreada,
     FacturaDetalle,
     FacturaListado,
     FinanzasListado,
     NuevaFactura,
     NuevoAbono,
+    NuevoCobro,
     ViajePendienteFactura,
     ViajesPendientesRespuesta,
 )
@@ -43,6 +49,24 @@ def listar_facturas_finanzas_pendientes(
     ):
     return servicio.listar_facturas_finanzas_pendientes(ruc)
 
+
+# ok ---
+@router.get("/bancos", response_model=list[BancoListado])
+def listar_bancos(servicio: FinanzasService = Depends()):
+    return servicio.listar_bancos_activos()
+
+
+ # OK ---
+@router.post("/cobros", response_model=CobroCreado, status_code=status.HTTP_201_CREATED)
+def registrar_cobro(datos: NuevoCobro, servicio: FinanzasService = Depends()):
+    try:
+        return servicio.registrar_cobro(datos)
+    except (FacturaNoExiste, UsuarioNoExiste) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except (AbonoSuperaSaldo, FacturaDeOtroCliente) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except (BancoNoDisponible, DatosCobroInvalidos) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @router.post(
