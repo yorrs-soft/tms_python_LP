@@ -3,10 +3,10 @@ from datetime import date
 
 from app.api.clientes.excepciones import RucNoExiste
 from app.api.clientes.repository import ClientesRepository
-from app.api.operaciones.excepciones import (ConductorNoExiste, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
+from app.api.operaciones.excepciones import (ConductorNoExiste, GuiasNoCargadas, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
     SoatVencido, ViajeConEstado, ViajeFacturado)
 from app.api.operaciones.repository import OperacionesRepository
-from app.api.operaciones.schemas import CambioEstado, NuevaProgramacion
+from app.api.operaciones.schemas import CambioEstado, NuevaIncidencia, NuevaProgramacion
 from fastapi import Depends
 
 
@@ -59,11 +59,11 @@ class ProgramacionService:
             4: "Cancelado", 
         }
 
-        valor_estado = estados_dict.get(estado['estado'], '-')
+        valor_estado = estados_dict.get(estado['estado'], '-') #type:ignore
     
         self.valida_viaje_facturado(id_viaje)
 
-        if estado['estado'] in [2, 3, 4]:
+        if estado['estado'] in [2, 3, 4]: 
             raise ViajeConEstado(f"El viaje no puede ser eliminado: \nYa se encuentra {valor_estado}")  
 
         eliminado = self.programacion_repo.eliminar_viaje(id_viaje)
@@ -104,7 +104,6 @@ class ProgramacionService:
 
     # -- ESTADOS ----------------------
     # ---------------------------------
-
     def guardar_cambio_estado(self, datos: CambioEstado):
         transiciones = {
             1: {2,  4},  
@@ -114,6 +113,9 @@ class ProgramacionService:
         if datos.estado not in transiciones.get(datos.estado_anterior, ()):
             raise ViajeConEstado("El cambio de estado solicitado no está permitido.")
 
+        if not self.programacion_repo.existe_guias_por_codigo_viaje(datos.codigo_viaje):
+            raise GuiasNoCargadas("Viaje no tiene guias asignadas")
+    
         filas = self.programacion_repo.guardar_cambio_estado(datos)
 
         if filas == 0:
@@ -128,3 +130,20 @@ class ProgramacionService:
                 )
 
         return {"message": "Estado de programación guardado"}
+
+
+    # -- INCICENCIAS-------------------------------
+    # ---------------------------------------------
+    def agregar_incidencia(self, datos:NuevaIncidencia):
+        if not self.programacion_repo.existe_viaje_por_codigo(datos.codigo_viaje):
+            raise IdNoExiste("El ID del viaje no existe en la BD")
+
+        try:
+            self.programacion_repo.agregar_incidencias(datos)
+
+            return {"message": "Incidencia agregada correctamente"}
+        
+        except Exception:
+            if self.programacion_repo.db.in_transaction:
+                self.programacion_repo.db.rollback()
+            raise

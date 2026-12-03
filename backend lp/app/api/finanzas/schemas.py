@@ -137,7 +137,7 @@ class FinanzasListado(BaseModel):
     saldo: Decimal
     status_factura: Decimal
     dias_vcto:int
-
+    estado_cobro: Literal["PENDIENTE", "PARCIAL", "COBRADO"]
 
 
 class ClienteParaFactura(BaseModel):

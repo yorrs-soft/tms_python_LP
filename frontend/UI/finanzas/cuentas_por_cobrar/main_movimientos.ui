@@ -1027,28 +1027,6 @@ margin-top: 2px;
                 <number>1</number>
                </property>
                <item>
-                <widget class="QToolButton" name="bt_boucher">
-                 <property name="font">
-                  <font>
-                   <family>Calibri</family>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string> Cargar Boucher</string>
-                 </property>
-                 <property name="icon">
-                  <iconset>
-                   <normaloff>../../../qrc/Imagenes/addimage.png</normaloff>../../../qrc/Imagenes/addimage.png</iconset>
-                 </property>
-                 <property name="toolButtonStyle">
-                  <enum>Qt::ToolButtonTextBesideIcon</enum>
-                 </property>
-                 <property name="autoRaise">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item>
                 <widget class="QToolButton" name="bt_guardar">
                  <property name="enabled">
                   <bool>false</bool>

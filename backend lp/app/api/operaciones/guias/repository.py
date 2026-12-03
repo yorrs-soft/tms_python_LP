@@ -18,6 +18,7 @@ class GuiasRepository(BaseRepository):
 
         return self.execute_query(query, (codigo_viaje,), fetch_one=True) is not None
 
+
     def listar_guias(self, codigo_viaje: int):
         query = """
             SELECT id_guia, codigo_viaje, tipo_guia, serie, correlativa,

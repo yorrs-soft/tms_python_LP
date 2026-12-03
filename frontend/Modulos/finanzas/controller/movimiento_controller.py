@@ -34,7 +34,7 @@ class MovimientosController():
     # -- PROCESOS ----------------------
     # ----------------------------------
     def buscar_razon_social(self):
-        self.parent_main.ejecutar_api_con_modal(
+        self.vista.ejecutar_api_con_modal(
             funcion_api=self.api_clientes.get_informacion_por_ruc,
             callback_exito=self.procesar_busqueda,
             callback_error=self.procesar_error_busqueda,
@@ -122,7 +122,7 @@ class MovimientosController():
           } 
 
         # Consumimos api ---
-        self.parent_main.ejecutar_api_con_modal(
+        self.vista.ejecutar_api_con_modal(
             funcion_api=self.api_finanzas.registrar_cobro_facturas,
             callback_exito=self.procesar_registro_facturas,
             data_json= data_json

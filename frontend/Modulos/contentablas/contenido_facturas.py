@@ -76,11 +76,11 @@ class ContenidoFacturacion():
 			tabla.setItem(fila, 4, setitemTabla(self, 'colum', x.total_factura_visual , 'D'))
 			tabla.setItem(fila, 5, setitemTabla(self, 'colum', x.total_cobrado_visual , 'D'))
 			tabla.setItem(fila, 6, setitemTabla(self, 'colum', x.total_saldo_visual , 'D'))
-			tabla.setItem(fila, 7, setitemTabla(self, 'colum', x.status_factura, 'C'))
+			tabla.setItem(fila, 7, setitemTabla(self, 'colum', x.estado_cobro, 'C'))
 			tabla.setItem(fila, 8, setitemTabla(self, 'colum', x.dias_vcto, 'C'))
 			tabla.item(fila,0).setFlags(Qt.ItemIsEnabled)
-			# tabla.item(fila,4).setFlags(Qt.ItemIsEnabled)
-			# tabla.item(fila,5).setFlags(Qt.ItemIsEnabled)
+			tabla.item(fila,8).setFlags(Qt.ItemIsEnabled)
+			
 			fila +=1
 		tabla.resizeRowsToContents()
 

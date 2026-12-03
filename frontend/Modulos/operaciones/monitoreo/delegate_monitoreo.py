@@ -12,11 +12,12 @@ class DelegateMonitoreo(BaseIconDelegate):
 
 
     def handler_guia_recibida(self, painter, option, index):
+        icono = ":/icons/check_not"
         if index.data().strip() == 'OK':
             icono = ":/icons/asociada_svg"
         elif index.data().strip() == 'NO':
             icono = ":/icons/check_not"
-        else:
-            icono = ":/icons/check_negro"
+        # else:
+        #     icono = ":/icons/check_negro"
 
         self.paint_check_icon(painter, index, option.rect, icono)

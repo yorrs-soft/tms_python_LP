@@ -2,14 +2,17 @@ from typing import List
 
 from fastapi import Depends
 
-from .excepciones import GuiaNoExiste, UltimaGuiaDeViajeFacturado, ViajeNoExiste
+from app.api.operaciones.repository import OperacionesRepository
+
+from .excepciones import EstadoNoCorresponde, GuiaNoExiste, UltimaGuiaDeViajeFacturado, ViajeNoExiste
 from .repository import GuiasRepository
 from .schemas import DatosGuia, NuevaGuia, NuevasGuias
 
 
 class GuiasService:
-    def __init__(self, repo: GuiasRepository = Depends()):
+    def __init__(self, repo: GuiasRepository = Depends(), repo_prog:OperacionesRepository=Depends()):
         self.repo = repo
+        self.repo_programacion = repo_prog
 
     def listar_guias(self, codigo_viaje: int):
         if not self.repo.existe_viaje(codigo_viaje):
@@ -23,7 +26,9 @@ class GuiasService:
         return guia
 
     def registrar_guia(self, codigo_viaje: int, datos: NuevasGuias):
-        # self._valida_existencia_guia(codigo_viaje, datos)
+        estado = self.repo_programacion.buscar_estado_viaje(codigo_viaje)
+        if estado['estado_programacion'] != 2:
+            raise EstadoNoCorresponde("Solo se puede asignar guias a un viaje con estado\n* EN RUTA")
 
         registradas = []
         try:
@@ -39,20 +44,6 @@ class GuiasService:
                 self.repo.db.rollback()
             raise
 
-    # def registrar_guias(self, codigo_viaje: int, datos: NuevasGuias) -> list[GuiaRegistrada]:
-    #     registradas: list[GuiaRegistrada] = []
-    #     try:
-    #         for guia in datos.guias:
-    #             nueva_guia = NuevaGuia(usuario=datos.usuario, **guia.model_dump())
-    #             registrada = self.registrar_guia(codigo_viaje, nueva_guia, hacer_commit=False)
-    #             registradas.append(registrada)
-
-    #         self.repo.confirmar_transaccion()
-    #         return registradas
-    #     except Exception:
-    #         if self.repo.db.in_transaction:
-    #             self.repo.db.rollback()
-    #         raise
 
     def actualizar_guia(self, codigo_viaje: int, id_guia: int, datos: DatosGuia) -> None:
         filas = self.repo.actualizar_guia(codigo_viaje, id_guia, datos)

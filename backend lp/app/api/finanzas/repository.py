@@ -155,6 +155,13 @@ class FinanzasRepository(BaseRepository):
             COALESCE(cobros.total_cobrado, 0.00) AS total_cobrado,
             ft.monto_total - COALESCE(cobros.total_cobrado, 0.00) AS saldo,
             (COALESCE(cobros.total_cobrado, 0.00) >= ft.monto_total) AS status_factura,
+            
+            CASE
+                WHEN COALESCE(cobros.total_cobrado, 0.00) = 0.00 THEN 'PENDIENTE'
+                WHEN cobros.total_cobrado >= ft.monto_total THEN 'COBRADO'
+                ELSE 'PARCIAL'
+            END AS estado_cobro,
+
             DATEDIFF(ft.fecha_vcto, CURDATE()) AS dias_vcto
             from facturas ft
             inner join clientes c on c.ruc = ft.ruc

@@ -21,6 +21,7 @@ class FinanzasDTO:
     saldo: Decimal
     status_factura: Decimal
     dias_vcto:int
+    estado_cobro: EstadoCobro
     
     @classmethod
     def desde_sql(cls, data: dict):
@@ -39,6 +40,7 @@ class FinanzasDTO:
             saldo=Decimal(str(data["saldo"])),
             status_factura= Decimal(data['status_factura']),
             dias_vcto= data['dias_vcto'],
+            estado_cobro=data["estado_cobro"]
         )
 
     @property

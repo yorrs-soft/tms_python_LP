@@ -78,3 +78,8 @@ class ApiProgramacion:
     @staticmethod
     def asociar_guias_a_viaje(data_json, codigo_viaje):
         return ApiProgramacion._ejecutar_peticion("POST", endpoint=f'/programacion/{codigo_viaje}/guias', json_data=data_json)
+
+    
+    @staticmethod
+    def agregar_incidencia(data_json):
+        return ApiProgramacion._ejecutar_peticion("POST", endpoint='/incidencias', json_data=data_json)
