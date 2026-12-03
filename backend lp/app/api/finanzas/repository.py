@@ -1,4 +1,5 @@
 from contextlib import contextmanager
+from decimal import Decimal
 
 from fastapi import Depends
 from mysql.connector import IntegrityError, errorcode
@@ -6,13 +7,24 @@ from mysql.connector import IntegrityError, errorcode
 from app.core.db import BaseRepository, obtener_conexion_bd
 
 from .excepciones import FacturaDuplicada
-from .schemas import EstadoCobro, NuevaFactura, NuevoAbono, ViajeFactura
+from .schemas import AplicacionCobro, EstadoCobro, NuevaFactura, NuevoAbono, NuevoCobro, ViajeFactura
 
 
 class FinanzasRepository(BaseRepository):
     def __init__(self, db_connection=Depends(obtener_conexion_bd)):
         super().__init__(db_connection)
 
+
+    @contextmanager
+    def transaccion(self):
+        self.db.start_transaction(isolation_level="READ COMMITTED")
+        try:
+            yield
+            self.confirmar_transaccion()
+        except Exception:
+            if self.db.in_transaction:
+                self.db.rollback()
+            raise
 
     def obtener_viajes_para_facturar(self, codigos: list[int]):
         marcadores = ", ".join(["%s"] * len(codigos))
@@ -73,10 +85,13 @@ class FinanzasRepository(BaseRepository):
 
     def obtener_factura(self, id_factura: int):
         query = """
-            SELECT id_factura, numero_factura, ruc, fecha_emision, fecha_vcto,
-                   monto_total, detraccion, id_usuario, fecha_registro
-            FROM facturas
-            WHERE id_factura = %s
+            SELECT f.id_factura, f.numero_factura, f.ruc, c.razon_social,
+                   f.fecha_emision, f.fecha_vcto,
+                   CAST(f.monto_total AS CHAR) AS monto_total,
+                   f.detraccion, f.id_usuario, f.fecha_registro
+            FROM facturas AS f
+            INNER JOIN clientes AS c ON c.ruc = f.ruc
+            WHERE f.id_factura = %s
         """
         return self.execute_query(query, (id_factura,), fetch_one=True)
 
@@ -99,17 +114,35 @@ class FinanzasRepository(BaseRepository):
 
     def listar_abonos(self, id_factura: int):
         query = """
-            SELECT id_finanzas, fecha_abono, monto_cobrado,
-                   estado_cobro, id_usuario, fecha_registro
-            FROM finanzas
-            WHERE id_factura = %s
-            ORDER BY fecha_abono, id_finanzas
+            SELECT fn.id_finanzas, fn.fecha_abono,
+                   CAST(fn.monto_cobrado AS CHAR) AS monto_cobrado,
+                   fn.estado_cobro, fn.id_usuario, fn.fecha_registro,
+                   fn.id_cobro,
+                   CAST(fn.monto_detraccion AS CHAR) AS monto_detraccion,
+                   CAST(fn.ajuste AS CHAR) AS ajuste,
+                   fn.concepto_ajuste,
+                   cb.medio_pago, cb.moneda, cb.id_banco,
+                   b.nombre AS banco,
+                   cb.numero_operacion, cb.referencia_voucher
+            FROM finanzas AS fn
+            LEFT JOIN cobros AS cb ON cb.id_cobro = fn.id_cobro
+            LEFT JOIN bancos AS b ON b.id_banco = cb.id_banco
+            WHERE fn.id_factura = %s
+            ORDER BY fn.fecha_abono, fn.id_finanzas
         """
         return self.execute_query(query, (id_factura,))
 
     def bloquear_factura_para_abono(self, id_factura: int):
-        query = "SELECT monto_total FROM facturas WHERE id_factura = %s FOR UPDATE"
-        return self.execute_query(query, (id_factura,), fetch_one=True)
+        query = """
+            SELECT ruc, CAST(monto_total AS CHAR) AS monto_total
+            FROM facturas
+            WHERE id_factura = %s
+            FOR UPDATE
+        """
+        factura = self.execute_query(query, (id_factura,), fetch_one=True)
+        if factura is not None:
+            factura["monto_total"] = Decimal(factura["monto_total"])
+        return factura
 
 
     # -- FINANZAS --------------------------
@@ -146,7 +179,9 @@ class FinanzasRepository(BaseRepository):
     def listar_facturas_finanzas_pendientes(self, ruc):
         query = """
             SELECT id_finanzas, ft.id_factura, ft.numero_factura,
-            ft.monto_total AS total_factura, ft.detraccion,
+            ft.monto_total AS total_factura, ft.detraccion, 
+            COALESCE(cobros.monto_detraccion, 0) as monto_detraccion, 
+            COALESCE(cobros.ajuste, 0) as ajuste,
             COALESCE(cobros.total_cobrado, 0.00) AS total_cobrado,
             ft.monto_total - COALESCE(cobros.total_cobrado, 0.00) AS saldo
             from facturas ft
@@ -155,6 +190,8 @@ class FinanzasRepository(BaseRepository):
                 SELECT
                     id_factura,
                     MAX(id_finanzas) AS id_finanzas,
+                    monto_detraccion,
+                    ajuste,
                     SUM(
                         CASE
                             WHEN estado_cobro IN ('PARCIAL', 'COBRADO') THEN monto_cobrado
@@ -174,12 +211,13 @@ class FinanzasRepository(BaseRepository):
 
     def total_abonado(self, id_factura: int):
         query = """
-            SELECT COALESCE(SUM(monto_cobrado), 0.00) AS total_cobrado
+            SELECT CAST(COALESCE(SUM(monto_cobrado), 0.00) AS CHAR) AS total_cobrado
             FROM finanzas
             WHERE id_factura = %s
               AND estado_cobro IN ('PARCIAL', 'COBRADO')
         """
-        return self.execute_query(query, (id_factura,), fetch_one=True)["total_cobrado"]
+        fila = self.execute_query(query, (id_factura,), fetch_one=True)
+        return Decimal(fila["total_cobrado"])
 
     def insertar_abono(
         self, id_factura: int, datos: NuevoAbono, estado: EstadoCobro
@@ -194,6 +232,57 @@ class FinanzasRepository(BaseRepository):
         return self.execute_transaction(query, params, hacer_commit=False, row_count=False)
 
 
+
+
+    def listar_bancos_activos(self):
+        query = """
+            SELECT id_banco, nombre
+            FROM bancos
+            WHERE activo = 1
+            ORDER BY nombre
+        """
+        return self.execute_query(query)
+
+    def existe_banco_activo(self, id_banco: int) -> bool:
+        query = "SELECT id_banco FROM bancos WHERE id_banco = %s AND activo = 1 FOR SHARE"
+        return self.execute_query(query, (id_banco,), fetch_one=True) is not None
+
+    def insertar_cobro(self, datos: NuevoCobro) -> int:
+        query = """
+            INSERT INTO cobros (
+                ruc, fecha_operacion, moneda, medio_pago, id_banco,
+                numero_operacion, monto_recibido, referencia_voucher, id_usuario
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        """
+        moneda = "PEN" if datos.moneda == "SOL" else datos.moneda
+        params = (
+            datos.ruc, datos.fecha_operacion, moneda, datos.medio_pago,
+            datos.id_banco, datos.numero_operacion, datos.monto_recibido,
+            datos.referencia_voucher, datos.id_usuario,
+        )
+        return self.execute_transaction(query, params, hacer_commit=False, row_count=False)
+
+    def insertar_aplicacion_cobro(
+        self,
+        id_cobro: int,
+        datos: NuevoCobro,
+        aplicacion: AplicacionCobro,
+        estado: EstadoCobro,
+    ) -> int:
+        query = """
+            INSERT INTO finanzas (
+                id_cobro, id_factura, fecha_abono, monto_cobrado, estado_cobro,
+                id_usuario, monto_detraccion, ajuste, concepto_ajuste
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        """
+        params = (
+            id_cobro, aplicacion.id_factura, datos.fecha_operacion,
+            aplicacion.monto_cobrado, estado, datos.id_usuario,
+            aplicacion.monto_detraccion, aplicacion.ajuste, aplicacion.concepto_ajuste,
+        )
+        return self.execute_transaction(query, params, hacer_commit=False, row_count=False)
 
 
     # -- consultas al momento de asociar Factura -----
@@ -246,4 +335,3 @@ class FinanzasRepository(BaseRepository):
         """
         filas = self.execute_query(query, tuple(codigos))
         return {int(fila["codigo_viaje"]) for fila in filas}
-    

@@ -27,7 +27,7 @@ qtCreatorFile = rtv("UI/finanzas/cuentas_por_cobrar/lista_cuentas_cobrar.ui")
 ui_form, QtBaseClass = uic.loadUiType(qtCreatorFile) 
 
 class ListaCuentasPorCobrarView(QDialog, ui_form):
-    signal_procesar_seleccionados = pyqtSignal(list)
+    signal_procesar_seleccionados = pyqtSignal(list, str)
 
     def __init__(self, modelo, parent:'RegistroMovimientosView'):
         super().__init__(parent)
@@ -160,34 +160,37 @@ class ListaCuentasPorCobrarView(QDialog, ui_form):
 
         if aplica_detraccion:
             tasa_detraccion = Decimal(str(dto.detraccion)) / Decimal('100') 
-            monto_detraccion = round((monto_cobrar * tasa_detraccion), 2) * -1
-
-            item_detra = tabla.item(row, 4)
-            if not item_detra: return
-            item_detra.setText(str(monto_detraccion))
-            item_detra.setForeground(QColor(self.colores.color_rojo_200))
-
+            monto_detraccion = round((monto_cobrar * tasa_detraccion), 2) 
         else:
             monto_detraccion = Decimal('0.0')
-            item_detra = tabla.item(row, 4)
-            if item_detra:
-              item_detra.setText("0.00") 
+           
+        dto.monto_detraccion = monto_detraccion
 
-        # -- otros descuentos ---
-        item_descuentos = tabla.item(row, 5)
-        if item_descuentos:
-            item_descuentos.setForeground(QColor(self.colores.color_letra))
-            # if otros_descuentos < 0:    
-            #     item_descuentos.setForeground(QColor(self.colores.color_rojo_200))
-
-        nuevo_saldo = monto_cobrar + monto_detraccion + otros_descuentos
+        nuevo_saldo = monto_cobrar - monto_detraccion + otros_descuentos
         dto.saldo = round(nuevo_saldo,2)
 
         tabla.blockSignals(True)
         try:
+            # detraccion ---
+            item_detra = tabla.item(row, 4)
+            if item_detra:
+                if aplica_detraccion:
+                    item_detra.setText(str(monto_detraccion))
+                    item_detra.setForeground(QColor(self.colores.color_rojo_200))
+                else:
+                    item_detra.setText("0.00")
+                    item_detra.setForeground(QColor(self.colores.color_letra))
+        
+            # -- otros descuentos ---
+            item_descuentos = tabla.item(row, 5)
+            if item_descuentos:
+                item_descuentos.setForeground(QColor(self.colores.color_letra))
+                if otros_descuentos < 0:    
+                    item_descuentos.setForeground(QColor(self.colores.color_rojo_200))
+
             item_saldo = tabla.item(row, 6)
-            if not item_saldo :  return     
-            item_saldo.setText(str(dto.saldo))
+            if item_saldo:       
+                item_saldo.setText(str(dto.saldo))
                 
         finally:
             tabla.blockSignals(False)
@@ -248,5 +251,7 @@ class ListaCuentasPorCobrarView(QDialog, ui_form):
             return
 
         self.mostrar_mensaje("Facturas agregadas correctamente")
-        self.signal_procesar_seleccionados.emit(self.modelo.lista_seleccionados)
+
+        total_seleccionadas = self.label_seleccion.text().strip()
+        self.signal_procesar_seleccionados.emit(self.modelo.lista_seleccionados, total_seleccionadas)
         self.close()

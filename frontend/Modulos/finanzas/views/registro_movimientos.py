@@ -1,6 +1,7 @@
 
 from typing import TYPE_CHECKING
 
+from Modulos.consumo_apis_servidor.api_tms.api_finanzas import ApiFinanzas
 from Modulos.consumo_apis_servidor.controlador_base import ControladorBase
 from Modulos.contentablas.contenido_facturas import ContenidoFacturacion
 from Modulos.finanzas.finanzas_model import FinanzasModel
@@ -8,7 +9,7 @@ from Modulos.finanzas.finanzas_model import FinanzasModel
 from PyQt5 import uic
 from PyQt5.QtGui import (QIcon, QKeyEvent)
 from PyQt5.QtCore import (Qt, pyqtSignal)
-from PyQt5.QtWidgets import (QApplication, QDialog, QMessageBox, QTableWidget)
+from PyQt5.QtWidgets import (QApplication, QCheckBox, QDialog, QMessageBox, QTableWidget)
 
 from Modulos.Herramientas.ruta_relativa import resolver_ruta as rtv
 
@@ -26,10 +27,12 @@ ui_form, QtBaseClass = uic.loadUiType(qtCreatorFile)
 class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
     signal_ruc = pyqtSignal()
 
+    check_banco :QCheckBox
+    check_efectivo :QCheckBox
+
     def __init__(self, modelo, parent:'FinanzasView'):
         super().__init__(parent)
         self.setup_controlador()
-
      
         self.parent_main = parent
         self.setupUi(self)
@@ -58,6 +61,8 @@ class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
     def eventos(self):
         formatoTabla(self.get_tabla(), (100, 80, 80, 80, 180, 90), self)
 
+        self.check_banco.stateChanged.connect(self.activar_numero_operacion)
+
         validatorNumero(self.ruc, "[1234567890]+")
         fecha_actual(self.fecha)
 
@@ -66,6 +71,8 @@ class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
 
     def iconos(self):
         self.bt_lista.setIcon(QIcon(':/icons/lista'))
+        self.bt_guardar.setIcon(QIcon(':/icons/guardar'))
+
         
 
     # -- getters y setters ---
@@ -83,8 +90,33 @@ class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
         return objeto_modelo
 
     def mostrar_mensaje(self, mensaje):
-        QMessageBox.information(self, 'Informe', mensaje)
+        QMessageBox.information(self, 'Informe', mensaje)   
 
+    def mostrar_advertencia(self, mensaje):
+        QMessageBox.warning(self, "Advertencia", mensaje)
+
+
+    def get_data_formulario(self):
+        medio_pago = "BANCO" if self.check_banco.isChecked() else "EFECTIVO"
+        id_banco = self.combo_banco.currentData() if medio_pago == 'BANCO' else None
+
+        return {
+            "ruc": self.ruc.text().strip(),
+            "fecha_operacion": self.fecha.date().toPyDate().isoformat(),
+            "moneda": "SOL",
+            "medio_pago": medio_pago,
+            "id_banco": id_banco,
+            "numero_operacion": self.operacion.text().strip(),
+            "monto_recibido": self.importe_cobrado.text().strip(),
+        }
+
+
+    # -- FUNCIONES GENERALES ----------------------
+    def activar_numero_operacion(self, event):
+        self.operacion.setReadOnly(True)
+        if event == 2:
+            self.operacion.setReadOnly(False)
+            self.operacion.clear()
 
 
     # # -- MOSTRAR INFORMACION --------------------
@@ -94,3 +126,18 @@ class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
         if not data: return
 
         self.tabla.tabla_registro_movimientos(self.get_tabla(), data, 0)
+
+    def cargar_bancos(self):
+        self.parent_main.ejecutar_api_con_modal(
+            funcion_api=ApiFinanzas().listar_bancos,
+            callback_exito=self.procesar_bancos,
+            mostrar_alerta_exito=False,
+        )
+
+    def procesar_bancos(self, data):
+        self.combo_banco.clear()
+
+        for banco in data or []:
+            self.combo_banco.addItem(banco["nombre"], banco["id_banco"])
+
+        self.combo_banco.setCurrentIndex(-1)

@@ -88,6 +88,8 @@ class FinanzasView(DialogoBase, ui_form, ControladorBase):
     def iconos(self):
         self.bt_previus.setIcon(QIcon(':/icons/izquierda'))
         self.bt_next.setIcon(QIcon(':/icons/derecha'))
+        self.bt_registrar.setIcon(QIcon(':/icons/efectivo'))
+        
 
     # .....................................
     def inicia_menu(self):
@@ -99,7 +101,7 @@ class FinanzasView(DialogoBase, ui_form, ControladorBase):
         
         item = self.get_objeto_fila_actual(self.get_fila())
         self.modelo.set_objeto_seleccionado(item)
-
+        return
         menu = MenuContextualTablas(self)
         menu.createItemMenu(['', 'Opciones :'], '').menu_enabled(False)
         menu.createItemMenu(['edita', 'Asignar ruta'], self.ver_asignar_ruta)

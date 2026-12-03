@@ -102,7 +102,7 @@
             </font>
            </property>
            <property name="styleSheet">
-            <string notr="true">background: #F9E79F</string>
+            <string notr="true">background-color: rgba(0,0,0,0.0650)</string>
            </property>
            <property name="currentIndex">
             <number>0</number>
@@ -495,9 +495,11 @@ border-left:0px solid #ABB2B9;</string>
                      <bool>false</bool>
                     </property>
                     <property name="styleSheet">
-                     <string notr="true">#bt_lista_dctos:focus {
-	background:#C2E0F4
-}</string>
+                     <string notr="true">#bt_lista{
+	margin-top:3px;
+}
+
+</string>
                     </property>
                     <property name="text">
                      <string> Lista - Dctos</string>
@@ -836,7 +838,7 @@ border-left:0px solid #ABB2B9;</string>
                       <number>0</number>
                      </property>
                      <item>
-                      <widget class="QLineEdit" name="noperacion">
+                      <widget class="QLineEdit" name="operacion">
                        <property name="enabled">
                         <bool>true</bool>
                        </property>
@@ -890,7 +892,7 @@ border-left:0px solid #ABB2B9;</string>
                       </widget>
                      </item>
                      <item>
-                      <widget class="QLineEdit" name="importe">
+                      <widget class="QLineEdit" name="importe_cobrado">
                        <property name="minimumSize">
                         <size>
                          <width>90</width>
@@ -953,16 +955,17 @@ border-left:0px solid #ABB2B9;</string>
              <widget class="QTableWidget" name="tb_movimientos">
               <property name="styleSheet">
                <string notr="true">background: #e8eaed;
-border:none;</string>
+border:none;
+margin-top: 3px;</string>
               </property>
               <property name="selectionMode">
                <enum>QAbstractItemView::NoSelection</enum>
               </property>
               <attribute name="verticalHeaderDefaultSectionSize">
-               <number>21</number>
+               <number>28</number>
               </attribute>
               <attribute name="verticalHeaderMinimumSectionSize">
-               <number>21</number>
+               <number>28</number>
               </attribute>
               <column>
                <property name="text">
@@ -971,7 +974,7 @@ border:none;</string>
               </column>
               <column>
                <property name="text">
-                <string>Total Bruto</string>
+                <string>Total Cobrado B.</string>
                </property>
               </column>
               <column>
@@ -1272,8 +1275,8 @@ border-radius:2px;</string>
   <tabstop>check_efectivo</tabstop>
   <tabstop>fecha</tabstop>
   <tabstop>combo_banco</tabstop>
-  <tabstop>noperacion</tabstop>
-  <tabstop>importe</tabstop>
+  <tabstop>operacion</tabstop>
+  <tabstop>importe_cobrado</tabstop>
   <tabstop>bt_guardar</tabstop>
   <tabstop>tb_movimientos</tabstop>
  </tabstops>

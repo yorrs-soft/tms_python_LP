@@ -71,6 +71,8 @@ class FacturasPendientesDTO:
     total_cobrado: Decimal
     saldo: Decimal
     detraccion:int
+    monto_detraccion:Decimal
+    # ajuste: Decimal
     descuentos: Decimal = Decimal('0.0')  
 
     @classmethod
@@ -84,6 +86,7 @@ class FacturasPendientesDTO:
             total_factura=Decimal(str(data["total_factura"])),
             total_cobrado=Decimal(str(data["total_cobrado"])),
             saldo=Decimal(str(data["saldo"])),
+            monto_detraccion=Decimal(str(data["monto_detraccion"])),
             detraccion= int(data['detraccion'])
         )
 

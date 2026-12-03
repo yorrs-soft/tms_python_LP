@@ -2,11 +2,11 @@ from typing import TYPE_CHECKING
 
 from Modulos.consumo_apis_servidor.api_tms.api_clientes import ApiClientes
 from Modulos.consumo_apis_servidor.api_tms.api_finanzas import ApiFinanzas
-from Modulos.finanzas.finanzas_dto import FacturasPendientesDTO, FinanzasDTO
+from Modulos.finanzas.finanzas_dto import FacturasPendientesDTO
 from Modulos.finanzas.finanzas_model import FinanzasModel
 from Modulos.finanzas.views.lista_cuentas_por_cobrar_view import ListaCuentasPorCobrarView
 from Modulos.finanzas.views.registro_movimientos import RegistroMovimientosView
-from generales.funcionesGenerales import alerta, sinalerta
+from generales.funcionesGenerales import alerta, sinalerta, valida_campos_vacios
 
 if TYPE_CHECKING:
     from Modulos.finanzas.views.finanzas_view import FinanzasView
@@ -22,11 +22,13 @@ class MovimientosController():
         
     def iniciar_ventana_movimiento(self):
         self.vista.show()
+        self.vista.cargar_bancos()
         self.eventos()
 
     def eventos(self):
         self.vista.signal_ruc.connect(self.buscar_razon_social)
         self.vista.bt_lista.clicked.connect(self.abrir_cuentas_por_cobrar)
+        self.vista.bt_guardar.clicked.connect(self.guardar_operacion)
 
 
     # -- PROCESOS ----------------------
@@ -71,17 +73,18 @@ class MovimientosController():
 
     # -- PENDIENTES DE COBRAR -------------------------------
     # -------------------------------------------------------
-    
-    def recibir_facturas_seleccionadas(self, data:list[FacturasPendientesDTO]):
-        lista = []
+    def recibir_facturas_seleccionadas(self, data:list[FacturasPendientesDTO], total_seleccionados: str):
+        if not data: return
+
+        self.vista.bt_guardar.setEnabled(True)
         
+        lista = []
         for x in data:
-            monto_detraccion = round(x.total_cobrado * x.detraccion, 2) 
             lista.append(
                 {
                 "numero_factura": x.numero_factura,
-                "total_factura": x.total_factura,
-                "total_detraccion": monto_detraccion,
+                "total_cobrado": x.total_cobrado,
+                "total_detraccion": x.monto_detraccion,
                 "otros_descuentos": x.descuentos,
                 "detalle": '-',
                 "total_neto": x.total_saldo_visual,
@@ -89,3 +92,43 @@ class MovimientosController():
             )
 
         self.vista.llenar_tabla(lista)
+        self.vista.label_lotes.setText(str(total_seleccionados))
+
+
+    # -- PROCESAR GUARDADO INFORMACION ------------
+    def guardar_operacion(self):
+        if valida_campos_vacios(self.parent_main, [self.vista.frame_7, self.vista.frame_3]): return
+
+        formulario = self.vista.get_data_formulario() 
+        if formulario["medio_pago"] == "BANCO" and formulario["id_banco"] is None:
+            self.vista.mostrar_advertencia("Selecciona el banco de la operación.")
+            return
+
+        lista_facturas = []
+        for x in self.modelo.lista_seleccionados:
+            lista_facturas.append(
+                {
+                    "id_factura": x.id_factura,
+                    "monto_cobrado": str(x.total_cobrado),
+                    "monto_detraccion": str(x.monto_detraccion),
+                    "ajuste": str(x.descuentos),
+                    "concepto_ajuste": "--"
+                })
+
+        data_json = {
+           **formulario,
+           "id_usuario": 43665349,
+            "facturas": lista_facturas
+          } 
+
+        # Consumimos api ---
+        self.parent_main.ejecutar_api_con_modal(
+            funcion_api=self.api_finanzas.registrar_cobro_facturas,
+            callback_exito=self.procesar_registro_facturas,
+            data_json= data_json
+        )
+
+
+    def procesar_registro_facturas(self, data):
+        print(data)
+        self.vista.close()
