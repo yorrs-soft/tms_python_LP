@@ -19,6 +19,7 @@ class ProgramacionFletesDTO:
     estado_flete: str
     ruc: str
     facturado: str
+    numero_factura:str
         
     @classmethod
     def desde_sql(cls, data:dict):
@@ -35,6 +36,7 @@ class ProgramacionFletesDTO:
             flete= float(data['flete']),
             estado_flete= data['estado'],
             facturado= data['id_factura'],
+            numero_factura= data['numero_factura'],
             ruc= data['ruc'],
      )
 
@@ -60,6 +62,10 @@ class ProgramacionFletesDTO:
     def get_numero_factura(self):
         return self.facturado if self.facturado else '--'
 
+
+    @property
+    def get_numero_documento(self):
+        return self.numero_factura if self.numero_factura else '-'
 
 
 

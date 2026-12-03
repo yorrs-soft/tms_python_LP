@@ -25,3 +25,7 @@ class CambioEstado(BaseModel):
     estado: EstadoProgramacion
 
 
+class NuevaIncidencia(BaseModel):
+	codigo_viaje:int
+	mensaje:str
+	usuario:int

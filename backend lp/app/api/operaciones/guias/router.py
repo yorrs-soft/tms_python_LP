@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Path, status
 
 from .excepciones import (
+    EstadoNoCorresponde,
     GuiaDuplicada,
     GuiaNoExiste,
     ReferenciaGuiaNoExiste,
@@ -47,7 +48,7 @@ def registrar_guia(
        return servicio.registrar_guia(codigo_viaje, datos)
     except ReferenciaGuiaNoExiste as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except GuiaDuplicada as exc:
+    except (GuiaDuplicada, EstadoNoCorresponde ) as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 

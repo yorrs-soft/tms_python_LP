@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 from Modulos.consumo_apis_servidor.api_tms.api_finanzas import ApiFinanzas
 from Modulos.consumo_apis_servidor.controlador_base import ControladorBase
 from Modulos.contentablas.contenido_facturas import ContenidoFacturacion
+from Modulos.finanzas.delegate_finanzas import DelegateFinanzasEstilos
 from Modulos.finanzas.finanzas_model import FinanzasModel
 
 from PyQt5 import uic
@@ -128,7 +129,7 @@ class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
         self.tabla.tabla_registro_movimientos(self.get_tabla(), data, 0)
 
     def cargar_bancos(self):
-        self.parent_main.ejecutar_api_con_modal(
+        self.ejecutar_api_con_modal(
             funcion_api=ApiFinanzas().listar_bancos,
             callback_exito=self.procesar_bancos,
             mostrar_alerta_exito=False,

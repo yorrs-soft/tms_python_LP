@@ -20,3 +20,7 @@ class GuiaDuplicada(Exception):
 
 class UltimaGuiaDeViajeFacturado(Exception):
     pass
+
+
+class EstadoNoCorresponde(Exception):
+    pass

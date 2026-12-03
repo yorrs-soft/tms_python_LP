@@ -6,16 +6,12 @@ from Modulos.operaciones.monitoreo.monitoreo_model import MonitoreoModel
 from PyQt5 import uic
 from PyQt5.QtGui import (QIcon, QKeyEvent)
 from PyQt5.QtCore import (Qt)
-from PyQt5.QtWidgets import (QApplication, QComboBox, QDateEdit, QDialog, QLineEdit)
+from PyQt5.QtWidgets import (QApplication, QComboBox, QDialog)
 
 
 from Modulos.Herramientas.ruta_relativa import resolver_ruta as rtv
-from Modulos.consumo_apis_servidor.api_tms.api_clientes import ApiClientes
 from Modulos.consumo_apis_servidor.api_tms.api_programacion import ApiProgramacion
-from Modulos.operaciones.programacion_fletes.models.programacion_flete_models import ProgramacionFleteModel
-from generales.funcionesGenerales import alerta, clear_form_vacio, conectar_mayusculas, fecha_actual, formato_moneda, manejar_tecla_enter, sinalerta, valida_campos_vacios, valida_input_autocompletado, validatorNumero
-from generales.toolsutils.fecha_utils import FechaUtils
-from generales.toolsutils.placas_autocompletado import PlacasAutoCompletado
+from generales.funcionesGenerales import  valida_campos_vacios
 
 if TYPE_CHECKING:   
     from Modulos.operaciones.monitoreo.main_monitoreo_viaje import MainMonitoreoViaje
@@ -107,10 +103,11 @@ class AsignarRutaView(QDialog, ui_form):
         if not item: return
 
         data_json = {
-            "codigo_viaje": item.id_viaje,
-            "estado_anterior": item.estado_flete,
+            "codigo_viaje": str(item.id_viaje),
+            "estado_anterior": item.id_estados,
             "estado": self.id_estado
         }
+
         self.parent_main.ejecutar_api_con_modal(
             funcion_api= self.api.guardar_cambio_estado,
             callback_exito=self.procesar_cambio_estado,
@@ -119,4 +116,7 @@ class AsignarRutaView(QDialog, ui_form):
 
 
     def procesar_cambio_estado(self, data):
-        pass
+        estado = self.combo_estado.currentText().strip()
+
+        self.parent_main.update_columna_estado(estado)
+        self.close()

@@ -30,3 +30,7 @@ class RevisionTecnicaVencida(OperacionesError):
 class ConflictoEstadoProgramacion(Exception):
     pass
 
+
+
+class GuiasNoCargadas(OperacionesError):
+	pass

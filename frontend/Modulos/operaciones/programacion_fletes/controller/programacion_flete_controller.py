@@ -46,7 +46,7 @@ class ProgramacionFleteController:
     def procesar_response(self, datos):
         if not datos: return
 
-        data_parseada =self.modelo.parsea_sql_to_modelo(datos, modelo=ProgramacionFletesDTO)
+        data_parseada =self.modelo.parsea_sql_to_modelo(datos, columna_orden='fecha_programacion', modelo=ProgramacionFletesDTO)
         self.modelo.set_lista_completa(data_parseada)
         self.vista.llenar_tabla()
 

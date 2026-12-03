@@ -102,10 +102,14 @@ class MainProgramacionFlete(DialogoBase, ui_form, ControladorBase):
         item = self.get_objeto_fila_actual(self.get_fila())
         self.modelo.set_objeto_seleccionado(item)
 
+        select = self.modelo.get_objeto_seleccionado()
+        if not select : return
+
+        has_eliminar = select.estado_flete == "PROGRAMADO" 
+
         menu = MenuContextualTablas(self)
-        menu.createItemMenu(['', 'Opciones :'], '').menu_enabled(False)
-        menu.createItemMenu(['edita', 'Editar'], )
-        menu.createItemMenu(['elimina', 'Eliminar viaje Programado'], self.controller.eliminar_viaje)
+        menu.createItemMenu(['edita', 'Editar'], ).menu_enabled(False)
+        menu.createItemMenu(['elimina', 'Eliminar viaje Programado'], self.controller.eliminar_viaje).menu_enabled(has_eliminar)
         menu.add_separator()
         # menu.createItemMenu(['mas_detalle', ''], '')
         menu.createItemMenu(['mas_detalle', 'Ver detalle lateral'], '')
@@ -150,3 +154,4 @@ class MainProgramacionFlete(DialogoBase, ui_form, ControladorBase):
     def proceso_limpiar_filtro(self):
         # -- recargamos tabla ---
         self.controller.cargar_datos_tabla()
+

@@ -432,9 +432,12 @@ class Principal(QMainWindow, ui_form):
     # ....................................................................................
     
     def keyPressEvent(self, event):  # type: ignore
-        if event.key() == Qt.Key_Escape:
-            self.ventana_dw.close()
-        QMainWindow.keyPressEvent(self, event)
+        try:
+            if event.key() == Qt.Key_Escape:
+                self.ventana_dw.close()
+            QMainWindow.keyPressEvent(self, event)
+        except:
+            pass
 
     def resizeEvent(self, event):  # type: ignore
         pass

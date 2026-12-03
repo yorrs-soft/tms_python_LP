@@ -1,6 +1,6 @@
 
 from fastapi import Depends
-from app.api.operaciones.schemas import CambioEstado
+from app.api.operaciones.schemas import CambioEstado, NuevaIncidencia
 from app.core.db import BaseRepository, obtener_conexion_bd
 
 class OperacionesRepository(BaseRepository):
@@ -8,7 +8,7 @@ class OperacionesRepository(BaseRepository):
         super().__init__(db_connection)
 
 
-    def existe_viaje_por_codigo(self, codigo_viaje: str) -> bool:
+    def existe_viaje_por_codigo(self, codigo_viaje: int) -> bool:
         query = """ 
             SELECT 1
             FROM programacion_unidades
@@ -18,6 +18,21 @@ class OperacionesRepository(BaseRepository):
         fila = self.execute_query(query, (codigo_viaje,), fetch_one=True)
         return fila is not None
 
+    def buscar_estado_viaje(self, codigo_viaje:int):
+        query = """
+            SELECT estado_programacion FROM programacion_unidades
+            where codigo_viaje = %s
+        """
+        return self.execute_query(query, (codigo_viaje,), fetch_one=True)
+
+
+    def existe_guias_por_codigo_viaje(self, codigo_viaje:str)->bool:
+        query = """
+            SELECT 1 FROM guias
+            where codigo_viaje=%s
+        """
+        return self.execute_query(query, (codigo_viaje,), fetch_one=True) is not None
+
     def listar_flota_programada(self):
         query = """
             SELECT p.codigo_viaje, p.ruc as ruc, c.razon_social, 
@@ -25,11 +40,12 @@ class OperacionesRepository(BaseRepository):
             tracto, acoplado, origen, destino, detalle, monto_flete as flete, 
             ce.nombre as estado,
             concat(cnd.nombres, ' ', cnd.apellidos) as nombre_conductor,
-            dni_conductor, fp.id_factura
+            dni_conductor, fp.id_factura, ft.numero_factura
             from programacion_unidades p
             inner join clientes c on c.ruc = p.ruc
             INNER JOIN conductores cnd on cnd.dni_conductor = p.id_conductor
             LEFT JOIN facturas_programacion fp on fp.codigo_viaje = p.codigo_viaje
+            LEFT JOIN facturas ft on ft.id_factura = fp.id_factura
             INNER JOIN catalogo_estados_programacion ce on ce.id_estados = p.estado_programacion
             limit 25 
             """
@@ -138,7 +154,6 @@ class OperacionesRepository(BaseRepository):
         return self.execute_query(query, (id_viaje,) )
 
 
-
     def guardar_cambio_estado(self, datos: CambioEstado):
        query = """
            UPDATE programacion_unidades
@@ -157,3 +172,17 @@ class OperacionesRepository(BaseRepository):
            WHERE codigo_viaje = %s
         """
         return self.execute_query(query, (codigo_viaje,), fetch_one=True)
+
+
+    def agregar_incidencias(self, datos:NuevaIncidencia):
+        query = """
+            INSERT INTO historial_programacion
+            (codigo_viaje, incidencias, id_usuario)
+            values (%s, %s, %s)
+        """
+        params = (
+            datos.codigo_viaje,
+            datos.mensaje,
+            datos.usuario,
+        )
+        return self.execute_transaction(query, params)

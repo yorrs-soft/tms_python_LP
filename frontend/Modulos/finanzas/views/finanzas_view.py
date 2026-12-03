@@ -5,6 +5,7 @@ from Modulos.contentablas.contenido_facturas import ContenidoFacturacion
 from Modulos.facturacion.delegate_facturacion import DelegateFacturacion
 from Modulos.facturacion.facturas.facturas_controller import ConsultaFacturasController
 from Modulos.facturacion.facturas.facturas_model import FacturasModel
+from Modulos.finanzas.delegate_finanzas import DelegateFinanzasEstilos
 from Modulos.finanzas.finanzas_controller import FinanzasController
 from Modulos.finanzas.finanzas_model import FinanzasModel
 from Modulos.operaciones.monitoreo.asignar_ruta import AsignarRutaView
@@ -78,7 +79,7 @@ class FinanzasView(DialogoBase, ui_form, ControladorBase):
     def eventos(self):
         formatoTabla(self.get_tabla(), (100, 80, 80, 180, 90, 90, 90, 55, 65), self)
 
-        # self.get_tabla().setItemDelegate(DelegateFacturacion())
+        self.get_tabla().setItemDelegate(DelegateFinanzasEstilos())
         self.get_tabla().horizontalHeader().sectionClicked.connect(lambda x: ordenar_columna_tabla(self.get_tabla(), x))
 
         self.iconos()
@@ -135,7 +136,6 @@ class FinanzasView(DialogoBase, ui_form, ControladorBase):
         self.get_tabla().setRowCount(0)
 
         if not data: return
-
         self.tabla.tabla_finanzas_cuentas_por_cobrar(self.get_tabla(), data, 0 )
         self.get_tabla().setCurrentCell(0, 0)
 

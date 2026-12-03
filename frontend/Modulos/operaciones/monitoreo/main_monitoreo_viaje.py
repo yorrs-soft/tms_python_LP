@@ -101,8 +101,9 @@ class MainMonitoreoViaje(DialogoBase, ui_form, ControladorBase):
 
         menu = MenuContextualTablas(self)
         menu.createItemMenu(['', 'Opciones :'], '').menu_enabled(False)
-        menu.createItemMenu(['send', 'Cambiar estado del viaje'], self.ver_asignar_ruta)
+        menu.createItemMenu(['send', 'Cambiar estado del viaje registrado'], self.ver_asignar_ruta)
         menu.createItemMenu(['ingredion', 'Asociar guias remisión'], self.controller.ver_asociar_guias ).menu_enabled(True)
+        menu.createItemMenu(['addguias', 'Agregar incidencias'], self.controller.ver_registrar_incidenciasa ).menu_enabled(True)
         menu.add_separator()
         menu.createItemMenu(['exportapdf', 'Cargar guia conformidad'], )
       
@@ -153,3 +154,9 @@ class MainMonitoreoViaje(DialogoBase, ui_form, ControladorBase):
     def proceso_limpiar_filtro(self):
         # -- recargamos tabla ---
         self.controller.cargar_datos_tabla()
+
+    # --------------------------------------
+    def update_columna_estado(self, estado):
+        item = self.get_tabla().item(self.get_fila(), 7) 
+        if not item: return
+        item.setText(str(estado))

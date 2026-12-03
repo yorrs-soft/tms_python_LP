@@ -1,12 +1,13 @@
 
 from app.api.clientes.excepciones import RucNoExiste
 from app.api.operaciones.excepciones import (
-        ConductorNoExiste, 
+        ConductorNoExiste,
+        GuiasNoCargadas, 
         IdNoExiste,
         PlacaNoExiste, 
         RevisionTecnicaVencida, 
         SoatVencido, ViajeConEstado, ViajeFacturado)
-from app.api.operaciones.schemas import CambioEstado, NuevaProgramacion
+from app.api.operaciones.schemas import CambioEstado, NuevaIncidencia, NuevaProgramacion
 from fastapi import APIRouter, Depends, HTTPException
 from app.api.operaciones.guias.router import router as router_guias
 
@@ -15,10 +16,6 @@ from app.api.operaciones.programacion_service import ProgramacionService
 router = APIRouter(prefix="/api/operaciones", tags=["operaciones"])
 router.include_router(router_guias)
 
-
-@router.get("/")
-def get_lista_programacioness(servicio: ProgramacionService = Depends()):
-    return {"hola": "gola"}
 
 @router.get("/programacion")
 def get_lista_programaciones(servicio: ProgramacionService = Depends()):
@@ -74,5 +71,18 @@ def cambio_de_estado_programacion(
     except (IdNoExiste) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
-    except ViajeConEstado as exc:
+    except (ViajeConEstado, GuiasNoCargadas) as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+
+@router.post("/incidencias")
+def agregar_incidencia_viaje(
+    datos:NuevaIncidencia,
+    servicio: ProgramacionService = Depends()):
+    try:
+        return servicio.agregar_incidencia(datos)
+    
+    except (IdNoExiste) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+

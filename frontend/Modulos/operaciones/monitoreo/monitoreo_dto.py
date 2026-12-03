@@ -18,6 +18,7 @@ class MonitoreoDTO:
     conductor: str
     dni_conductor:str
     estado_flete: str
+    id_estados:int
     recibida: str
     asignada: str
     nro_guias: str
@@ -40,6 +41,7 @@ class MonitoreoDTO:
             conductor= data['nombre_conductor'],
             dni_conductor= data['dni_conductor'],
             estado_flete= data['estado'],
+            id_estados= data['id_estados'],
             recibida= data['recibida'],
             asignada= data['asignada'],
             nro_guias= data['nro_guias'],
@@ -71,7 +73,7 @@ class MonitoreoDTO:
 
     @property
     def get_recibida(self):
-        return self.recibida if self.recibida else '-'
+        return self.recibida if self.recibida else 'NO'
 
     @property
     def get_asignada(self):
