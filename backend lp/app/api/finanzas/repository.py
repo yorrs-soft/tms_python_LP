@@ -116,7 +116,7 @@ class FinanzasRepository(BaseRepository):
     def listar_facturas_finanzas(self):
         query = """
             SELECT id_finanzas, ft.id_factura, ft.numero_factura,
-            ft.fecha_emision, ft.fecha_vcto,
+            ft.fecha_emision, ft.fecha_vcto, ft.ruc, 
             c.razon_social, 
             ft.monto_total AS total_factura,
             COALESCE(cobros.total_cobrado, 0.00) AS total_cobrado,
@@ -142,16 +142,13 @@ class FinanzasRepository(BaseRepository):
         """
         return self.execute_query(query)
 
+
     def listar_facturas_finanzas_pendientes(self, ruc):
         query = """
             SELECT id_finanzas, ft.id_factura, ft.numero_factura,
-            ft.fecha_emision, ft.fecha_vcto,
-            c.razon_social, 
-            ft.monto_total AS total_factura,
+            ft.monto_total AS total_factura, ft.detraccion,
             COALESCE(cobros.total_cobrado, 0.00) AS total_cobrado,
-            ft.monto_total - COALESCE(cobros.total_cobrado, 0.00) AS saldo,
-            (COALESCE(cobros.total_cobrado, 0.00) >= ft.monto_total) AS status_factura,
-            DATEDIFF(ft.fecha_vcto, CURDATE()) AS dias_vcto
+            ft.monto_total - COALESCE(cobros.total_cobrado, 0.00) AS saldo
             from facturas ft
             inner join clientes c on c.ruc = ft.ruc
             LEFT JOIN (
@@ -170,9 +167,10 @@ class FinanzasRepository(BaseRepository):
             WHERE COALESCE(cobros.total_cobrado, 0.00) < ft.monto_total
             and ft.ruc = %s
             ORDER BY ft.fecha_emision DESC, ft.id_factura DESC;
-        
+    
         """
         return self.execute_query(query, (ruc,))
+
 
     def total_abonado(self, id_factura: int):
         query = """

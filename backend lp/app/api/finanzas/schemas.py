@@ -125,5 +125,18 @@ class FinanzasListado(BaseModel):
     total_factura: Decimal
     total_cobrado: Decimal
     saldo: Decimal
-    status_factura: bool
+    status_factura: Decimal
     dias_vcto:int
+
+
+
+class ClienteParaFactura(BaseModel):
+    ruc: str
+    razon_social: str
+    direccion: str | None
+    diasCredito: int | None
+
+
+class ViajesPendientesRespuesta(BaseModel):
+    viajes: list[ViajePendienteFactura]
+    valor_ruc: ClienteParaFactura

@@ -29,13 +29,13 @@ class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
     def __init__(self, modelo, parent:'FinanzasView'):
         super().__init__(parent)
         self.setup_controlador()
-        
+
      
         self.parent_main = parent
         self.setupUi(self)
         self.setWindowTitle("Registro de Movimientos")
-        self.setWindowFlag(Qt.WindowMinimizeButtonHint, True)
         self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
+        self.setWindowFlag(Qt.MSWindowsFixedSizeDialogHint, True)
 
         self.modelo:FinanzasModel = modelo
         self.tabla = ContenidoFacturacion()
@@ -56,7 +56,7 @@ class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
             super().keyPressEvent(event)
 
     def eventos(self):
-        formatoTabla(self.get_tabla(), (100, 80, 80, 180, 90, 90, 90, 55, 65), self)
+        formatoTabla(self.get_tabla(), (100, 80, 80, 80, 180, 90), self)
 
         validatorNumero(self.ruc, "[1234567890]+")
         fecha_actual(self.fecha)
@@ -87,15 +87,10 @@ class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
 
 
 
-
-
     # # -- MOSTRAR INFORMACION --------------------
     # # -------------------------------------------
-    # def llenar_tabla(self):
-    #     data = self.modelo.get_lista_completa()
-    #     self.get_tabla().setRowCount(0)
+    def llenar_tabla(self, data):
+        self.get_tabla().setRowCount(0)
+        if not data: return
 
-    #     if not data: return
-
-    #     self.tabla.tabla_finanzas_cuentas_por_cobrar(self.get_tabla(), data, 0 )
-    #     self.get_tabla().setCurrentCell(0, 0)
+        self.tabla.tabla_registro_movimientos(self.get_tabla(), data, 0)

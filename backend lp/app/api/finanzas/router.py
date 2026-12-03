@@ -21,6 +21,7 @@ from .schemas import (
     NuevaFactura,
     NuevoAbono,
     ViajePendienteFactura,
+    ViajesPendientesRespuesta,
 )
 from .service import FinanzasService
 
@@ -35,7 +36,7 @@ def listar_facturas_finanzas( servicio: FinanzasService = Depends()):
     return servicio.listar_facturas_finanzas()
 
 # ok --
-@router.get("/facturas-pendientes/{ruc}", response_model=list[FinanzasListado])
+@router.get("/facturas-pendientes/{ruc}")
 def listar_facturas_finanzas_pendientes( 
     ruc:str, 
     servicio: FinanzasService = Depends()
@@ -104,9 +105,7 @@ def obtener_factura(
 
 
 # ok ---
-@router.get("/viajes-pendientes", 
-    response_model=list[ViajePendienteFactura]
-    )
+@router.get("/viajes-pendientes", response_model=ViajesPendientesRespuesta)
 def listar_viajes_pendientes(
     ruc: str = Query(pattern=r"^[0-9]{11}$"),
     servicio: FinanzasService = Depends(),

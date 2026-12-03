@@ -4,7 +4,6 @@ from Modulos.consumo_apis_servidor.api_tms.api_finanzas import ApiFinanzas
 from Modulos.finanzas.controller.movimiento_controller import MovimientosController
 from Modulos.finanzas.finanzas_dto import FinanzasDTO
 from Modulos.finanzas.finanzas_model import FinanzasModel
-from Modulos.finanzas.views.registro_movimientos import RegistroMovimientosView
 
 if TYPE_CHECKING:
     from Modulos.finanzas.views.finanzas_view import FinanzasView

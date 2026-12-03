@@ -315,7 +315,7 @@ class BaseEditorDelegate(QStyledItemDelegate):
         editor.setStyleSheet(self.EDITOR_STYLE)
         editor.setCalendarPopup(True)  # Muestra el calendario al hacer clic
         editor.setDisplayFormat("dd-MM-yyyy")
-        fecha_actual(self, editor)
+        fecha_actual(editor)
 
         return editor
 
@@ -344,5 +344,5 @@ class BaseEditorDelegate(QStyledItemDelegate):
         return line
 
     def _validar_numero(self, editor, regex_str=None):
-        validatorNumero(self, editor, "[1234567890.]+")
+        validatorNumero(editor, "[1234567890.]+")
 

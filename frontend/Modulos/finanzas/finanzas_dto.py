@@ -9,7 +9,7 @@ EstadoCobro = Literal["PENDIENTE", "PARCIAL", "COBRADO"]
 
 @dataclass
 class FinanzasDTO:
-    id_finanzas: int
+    id_finanzas: int | None
     id_factura:int
     numero_factura: str
     fecha_emision: date
@@ -19,23 +19,25 @@ class FinanzasDTO:
     total_factura: Decimal
     total_cobrado: Decimal
     saldo: Decimal
-    status_factura: bool
+    status_factura: Decimal
     dias_vcto:int
-
+    
     @classmethod
     def desde_sql(cls, data: dict):
+        id_finanzas = data["id_finanzas"]
+    
         return cls(
+            id_finanzas=int(id_finanzas) if id_finanzas is not None else None,
             id_factura=int(data["id_factura"]),
-            id_finanzas=int(data["id_finanzas"]),
             numero_factura=data["numero_factura"],
-            fecha_emision=data["fecha_emision"],
-            fecha_vcto=data["fecha_vcto"],
+            fecha_emision=date.fromisoformat(data["fecha_emision"]),
+            fecha_vcto=date.fromisoformat(data["fecha_vcto"]),
             ruc=data["ruc"],
             razon_social=data["razon_social"],
-            total_factura=Decimal(str(data["monto_total"])),
-            total_cobrado=Decimal(str(data["monto_cobrado"])),
-            saldo=Decimal(str(data["monto_saldo"])),
-            status_factura= data['status_factura'],
+            total_factura=Decimal(str(data["total_factura"])),
+            total_cobrado=Decimal(str(data["total_cobrado"])),
+            saldo=Decimal(str(data["saldo"])),
+            status_factura= Decimal(data['status_factura']),
             dias_vcto= data['dias_vcto'],
         )
 
@@ -60,7 +62,50 @@ class FinanzasDTO:
         return format(self.saldo, '0,.2f')
 
 
+@dataclass
+class FacturasPendientesDTO:
+    id_finanzas: int | None
+    id_factura:int
+    numero_factura: str
+    total_factura: Decimal
+    total_cobrado: Decimal
+    saldo: Decimal
+    detraccion:int
+    descuentos: Decimal = Decimal('0.0')  
 
+    @classmethod
+    def desde_sql(cls, data: dict):
+        id_finanzas = data["id_finanzas"]
+
+        return cls(
+            id_factura=int(data["id_factura"]),
+            id_finanzas=int(id_finanzas) if id_finanzas is not None else None,
+            numero_factura=data["numero_factura"],
+            total_factura=Decimal(str(data["total_factura"])),
+            total_cobrado=Decimal(str(data["total_cobrado"])),
+            saldo=Decimal(str(data["saldo"])),
+            detraccion= int(data['detraccion'])
+        )
+
+    @property
+    def fecha_formateada_emision(self):
+        return format(self.fecha_emision, '%d-%m-%Y')
+
+    @property
+    def fecha_formateada_vcto(self):
+        return format(self.fecha_vcto, '%d-%m-%Y')
+
+    @property
+    def total_factura_visual(self):
+        return format(self.total_factura, '0,.2f')
+
+    @property
+    def total_cobrado_visual(self):
+        return format(self.total_cobrado, '0,.2f')
+
+    @property
+    def total_saldo_visual(self):
+        return format(self.saldo, '0,.2f')
 
 # @dataclass
 # class NuevoAbonoDTO:

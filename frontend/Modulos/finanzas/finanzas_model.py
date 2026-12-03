@@ -1,7 +1,7 @@
 from typing import List, Optional
 
 from Modulos.facturacion.facturas.facturas_dto import FacturaDTO, ViajesPendientesFacturaDTO
-from Modulos.finanzas.finanzas_dto import FinanzasDTO
+from Modulos.finanzas.finanzas_dto import FacturasPendientesDTO, FinanzasDTO
 from PyQt5.QtGui import QColor
 from generales.toolsutils.utilitarios import Utilitarios
 
@@ -10,13 +10,16 @@ class FinanzasModel:
     def __init__(self):
         self.objeto_actual: Optional[FinanzasDTO] = None
         self.lista_completa: list[FinanzasDTO] = []
+        self.lista_completa_pendientes: list[FacturasPendientesDTO] = []
+        
+        self.objeto_actual_pendientes: Optional[FacturasPendientesDTO] = None
+        self.lista_seleccionados: List[FacturasPendientesDTO] = []
 
         self._ruc:str = ''
    
     def set_objeto_seleccionado(self, objeto: Optional[FinanzasDTO]):
         self.objeto_actual = objeto
-        self.detalle_actual = None
-
+    
     def get_objeto_seleccionado(self) -> Optional[FinanzasDTO]:
         return self.objeto_actual
 
@@ -26,6 +29,16 @@ class FinanzasModel:
 
     def get_lista_completa(self) -> list[FinanzasDTO]:
         return self.lista_completa
+
+    def set_lista_completa_pendientes(self, objeto: List[FacturasPendientesDTO]):
+        self.lista_completa_pendientes = objeto
+
+    def get_lista_completa_pendientes(self) -> List[FacturasPendientesDTO]:
+        return self.lista_completa_pendientes
+
+
+    def set_lista_seleccionados(self, data:List[FacturasPendientesDTO]):
+        self.lista_seleccionados = data
 
     def get_ruc(self):
         return self._ruc
@@ -44,3 +57,12 @@ class FinanzasModel:
             return lista_parseada
         except:
             return []
+
+    def toggle_seleccionado(self, objeto:FacturasPendientesDTO):
+        id_buscar = objeto.id_factura
+
+        for i, item in enumerate(self.lista_seleccionados):
+            if item.id_factura == id_buscar:
+                self.lista_seleccionados.pop(i)
+                return
+        self.lista_seleccionados.append(objeto)
