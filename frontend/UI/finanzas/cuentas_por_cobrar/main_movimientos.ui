@@ -504,7 +504,7 @@ border-left:0px solid #ABB2B9;</string>
                     </property>
                     <property name="icon">
                      <iconset>
-                      <normaloff>../../../../../../qrc/Imagenes/factura.png</normaloff>../../../../../../qrc/Imagenes/factura.png</iconset>
+                      <normaloff>../../../qrc/Imagenes/listaguias.png</normaloff>../../../qrc/Imagenes/listaguias.png</iconset>
                     </property>
                     <property name="toolButtonStyle">
                      <enum>Qt::ToolButtonTextBesideIcon</enum>

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>682</width>
-    <height>424</height>
+    <width>661</width>
+    <height>392</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -152,10 +152,10 @@ border:none;</string>
             <number>15</number>
            </attribute>
            <attribute name="verticalHeaderDefaultSectionSize">
-            <number>22</number>
+            <number>25</number>
            </attribute>
            <attribute name="verticalHeaderMinimumSectionSize">
-            <number>22</number>
+            <number>25</number>
            </attribute>
            <column>
             <property name="text">

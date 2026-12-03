@@ -181,6 +181,7 @@ class FinanzasService:
 
     def listar_facturas_finanzas_pendientes(self, ruc:str):
         return self.repo.listar_facturas_finanzas_pendientes(ruc)
+    
 
     def registrar_abono(self, id_factura: int, datos: NuevoAbono) -> AbonoCreado:
         with self.repo.transaccion():

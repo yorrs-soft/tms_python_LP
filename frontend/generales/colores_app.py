@@ -46,6 +46,7 @@ class ColoresApp:
         self.color_gris_300 = "#d1d5dc"
 
         self.color_rojo_100 = "#ffe2e2"
+        self.color_rojo_200 = "#F54927"
 
         self.color_marfil_50 = "#f7fee7"
         self.color_marfil_100 = "#ecfcca"

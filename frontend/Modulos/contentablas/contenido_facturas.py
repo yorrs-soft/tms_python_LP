@@ -1,6 +1,6 @@
 
 from Modulos.facturacion.facturas.facturas_dto import FacturaDTO, ViajesPendientesFacturaDTO
-from Modulos.finanzas.finanzas_dto import FinanzasDTO
+from Modulos.finanzas.finanzas_dto import FacturasPendientesDTO, FinanzasDTO
 from PyQt5.QtCore import (Qt)
 
 from generales.colores_app import ColoresApp
@@ -47,6 +47,21 @@ class ContenidoFacturacion():
 		tabla.resizeRowsToContents()
 
 	
+	def tabla_registro_movimientos(self, tabla, rst, referencia):
+		fila = referencia
+		for x in rst:
+			color_descuentos = self.colores.color_rojo_200 if float(x['otros_descuentos']) < 0 else self.colores.color_letra
+
+			tabla.insertRow(fila)
+			tabla.setItem(fila, 0, setitemTabla(self, 'colum', str(x['numero_factura']), 'C'))
+			tabla.setItem(fila, 1, setitemTabla(self, 'colum', format(float(x['total_factura']), '0,.2f') , 'D'))
+			tabla.setItem(fila, 2, setitemTabla(self, 'colum', format(float(x['total_detraccion']), '0,.2f') , 'D', colorF=self.colores.color_rojo_200))
+			tabla.setItem(fila, 3, setitemTabla(self, 'colum', format(float(x['otros_descuentos']), '0,.2f') , 'D', colorF=color_descuentos))
+			tabla.setItem(fila, 4, setitemTabla(self, 'colum', str(x['detalle']), 'C'))
+			tabla.setItem(fila, 5, setitemTabla(self, 'colum', str(x['total_neto']), 'C'))
+			fila +=1
+		tabla.resizeRowsToContents()
+
 	
 	def tabla_finanzas_cuentas_por_cobrar(self, tabla, rst, referencia):
 		fila = referencia
@@ -69,4 +84,29 @@ class ContenidoFacturacion():
 			fila +=1
 		tabla.resizeRowsToContents()
 
-	
+		
+
+	def tabla_lista_facturas_cobrar(self, tabla, rst, referencia):
+		fila = referencia
+		tabla.blockSignals(True) 
+		try:
+			for x in rst:
+				x:FacturasPendientesDTO = x
+				tabla.insertRow(fila)
+				tabla.setItem(fila, 0, setitemTabla(self, 'colum', x.numero_factura, 'C', data_obj=x))
+				tabla.setItem(fila, 1, setitemTabla(self, 'colum', '', 'C'))
+				tabla.setItem(fila, 2, setitemTabla(self, 'colum', x.total_saldo_visual , 'C'))
+				tabla.setItem(fila, 3, setitemTabla(self, 'colum', str(x.detraccion) , 'C'))
+				tabla.setItem(fila, 4, setitemTabla(self, 'colum', '0.00', 'D'))
+				tabla.setItem(fila, 5, setitemTabla(self, 'colum', '0.00', 'D'))
+				tabla.setItem(fila, 6, setitemTabla(self, 'colum', '0.00', 'D'))
+				
+				tabla.item(fila, 0).setCheckState(Qt.Unchecked)
+				tabla.item(fila, 1).setFlags(Qt.ItemIsEnabled | Qt.ItemIsEditable)
+				tabla.item(fila, 2).setFlags(Qt.ItemIsEnabled | Qt.ItemIsEditable)
+				tabla.item(fila, 5).setFlags(Qt.ItemIsEnabled | Qt.ItemIsEditable)
+				
+				fila +=1
+		finally:
+			tabla.blockSignals(False) 
+		tabla.resizeRowsToContents()
