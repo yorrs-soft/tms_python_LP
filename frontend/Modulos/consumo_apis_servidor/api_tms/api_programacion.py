@@ -43,6 +43,12 @@ class ApiProgramacion:
     def crear_nueva_programacion(datos_json):
         return ApiProgramacion._ejecutar_peticion("POST", endpoint='/programacion', json_data=datos_json)
 
+    @staticmethod
+    def importar_programaciones(datos_json):
+        return ApiProgramacion._ejecutar_peticion(
+            "POST", endpoint="/programacion/importar", json_data=datos_json
+        )
+
 
     @staticmethod
     def get_informacion_por_viaje(id_viaje):

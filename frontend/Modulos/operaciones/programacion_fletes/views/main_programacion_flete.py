@@ -17,7 +17,6 @@ from Modulos.Herramientas.menu_contextual.menu_contextual_update import MenuCont
 from Modulos.operaciones.programacion_fletes.views.registro_viaje_view import RegistroViajeView
 from generales.funcionesFormato import formatoTabla
 from generales.funcionesGenerales import manejar_tecla_escape, ordenar_columna_tabla
-from generales.toolsutils.placas_autocompletado import PlacasAutoCompletado
 from generales.toolsutils.spinner_api.dialogo_base import DialogoBase
 
 if TYPE_CHECKING:   
@@ -87,6 +86,7 @@ class MainProgramacionFlete(DialogoBase, ui_form, ControladorBase):
 
     def iconos(self):
         self.bt_nuevo.setIcon(QIcon(':/icons/addguias'))
+        self.bt_importar_excel.setIcon(QIcon(':/icons/excel'))
         self.bt_previus.setIcon(QIcon(':/icons/izquierda'))
         self.bt_next.setIcon(QIcon(':/icons/derecha'))
 

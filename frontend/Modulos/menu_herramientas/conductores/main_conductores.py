@@ -40,7 +40,7 @@ class MainConductores(DialogoBase, ui_form, ControladorBase):
         formatoTabla(self.get_tabla(), (92, 54, 235, 112, 84, 103, 82, 120), self)
         self.bt_nuevo.setIcon(QIcon(":/icons/agrega"))
         self.bt_nuevo.clicked.connect(lambda: self.abrir_ventana_registro('NUEVO'))
-        self.bt_actualizar.clicked.connect(self.controller.cargar_datos_tabla)
+        # self.bt_actualizar.clicked.connect(self.controller.cargar_datos_tabla)
         conectar_mayusculas(self.search)
         self.search.returnPressed.connect(self.controller.filtrar_conductores)
         self.search.textChanged.connect(self.reinicia_tabla)

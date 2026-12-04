@@ -6,7 +6,12 @@ from app.api.clientes.repository import ClientesRepository
 from app.api.operaciones.excepciones import (ConductorNoExiste, GuiasNoCargadas, IdNoExiste, PlacaNoExiste, RevisionTecnicaVencida, 
     SoatVencido, ViajeConEstado, ViajeFacturado)
 from app.api.operaciones.repository import OperacionesRepository
-from app.api.operaciones.schemas import CambioEstado, NuevaIncidencia, NuevaProgramacion
+from app.api.operaciones.schemas import (
+    CambioEstado,
+    ImportarProgramaciones,
+    NuevaIncidencia,
+    NuevaProgramacion,
+)
 from fastapi import Depends
 
 
@@ -27,8 +32,36 @@ class ProgramacionService:
     def lista_estados_programacion(self):
         return self.programacion_repo.get_lista_estados_programacion()
 
-
     def registrar_nueva_programacion(self, datos_progr:NuevaProgramacion):
+        self._validar_nueva_programacion(datos_progr)
+        nuevo_id = self.programacion_repo.guardar_flete(datos_progr)
+        return {"mensaje": "Viaje programado con éxito", "id": nuevo_id}
+
+    def importar_programaciones(self, lote: ImportarProgramaciones) -> dict:
+        repo = self.programacion_repo
+        try:
+            for fila in lote.programaciones:
+                try:
+                    self._validar_nueva_programacion(fila)
+                except (
+                    RucNoExiste, PlacaNoExiste, ConductorNoExiste,
+                    SoatVencido, RevisionTecnicaVencida,
+                ) as exc:
+                    raise type(exc)(f"Fila {fila.fila_excel}: {exc}") from exc
+
+            cantidad = repo.guardar_fletes(lote.programaciones)
+            repo.confirmar_transaccion()
+        except Exception:
+            if repo.db.in_transaction:
+                repo.db.rollback()
+            raise
+
+        return {
+            "message": f"Programaciones importadas: {cantidad}.",
+            "cantidad": cantidad,
+        }
+
+    def _validar_nueva_programacion(self, datos_progr: NuevaProgramacion) -> None:
         if not self.cliente_repo.existe_ruc(datos_progr.ruc):
             raise RucNoExiste("El Ruc del cliente no existe")
 
@@ -42,11 +75,6 @@ class ProgramacionService:
             raise ConductorNoExiste("El dni ingresado no existe")
 
         self.valida_vigencia_soat_revision_tecnica(datos_progr.tracto)
-
-        nuevo_id = self.programacion_repo.guardar_flete(datos_progr)
-        return {"mensaje": "Viaje programado con éxito", "id": nuevo_id}
-
-
 
     def eliminar_viaje(self, id_viaje):
         estado = self.programacion_repo.viaje_esta_programado(id_viaje) 

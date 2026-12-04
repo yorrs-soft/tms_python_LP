@@ -1156,32 +1156,47 @@ class Principal(QMainWindow, ui_form):
 
 # clase para generar los reportes en segundo plano ............
 class GenerateReportThread(QThread):
-    progress_update = pyqtSignal(int)
-    resultReport = pyqtSignal(tuple)
+    pass
+    # progress_update = pyqtSignal(int)
+    # resultReport = pyqtSignal(tuple)
 
-    def __init__(self, parent=None):
-        super().__init__()
-        self.parent = parent
+    # def __init__(self, parent=None):
+    #     super().__init__()
+    #     self.parent = parent
 
-    # def run(self):s
-    @pyqtSlot()
-    def run(self):
-        QThread.currentThread().setPriority(QThread.LowPriority)
-        result = self.ejecuta_consulta()
-        self.resultReport.emit(result)
+    # # def run(self):s
+    # @pyqtSlot()
+    # def run(self):
+    #     QThread.currentThread().setPriority(QThread.LowPriority)
+    #     result = self.ejecuta_consulta()
+    #     self.resultReport.emit(result)
 
-    def ejecuta_consulta(self):
-        return exportarTablaDetallado(self.parent).exporta_report_excel(self.progress_update)
+    # def ejecuta_consulta(self):
+    #     return exportarTablaDetallado(self.parent).exporta_report_excel(self.progress_update)
 
 
 # ===============================================================  '
 
 if __name__ == "__main__":
     import sys
+    from Modulos.login_tms import LoginTMS
+    from Modulos.consumo_apis_servidor.api_tms.sesion_tms import limpiar_sesion
+
     aplicacion = QApplication(sys.argv)
-    ventana = Principal()
+    login = LoginTMS()
+    if login.exec_() != QDialog.Accepted:
+        sys.exit(0)
+
+    ventana = Principal(login.perfil["username"], login.tipo_conexion)  #type:ignore
+    aplicacion.aboutToQuit.connect(limpiar_sesion)
     ventana.showMaximized()
     sys.exit(aplicacion.exec_())
+
+
+    # aplicacion = QApplication(sys.argv)
+    # ventana = Principal()
+    # ventana.showMaximized()
+    # sys.exit(aplicacion.exec_())
 
 
 
