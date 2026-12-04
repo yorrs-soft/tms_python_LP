@@ -28,6 +28,7 @@ from PyQt5.QtWidgets import (QAction, QApplication, QDialog, QMainWindow, QMessa
 
 # from Modulos.operaciones.monitoreo.main_monitoreo import MainmonitoreoView
 from Modulos.menu_herramientas.clientes_proveedores.main_clientes import MainClientes
+from Modulos.menu_herramientas.conductores.main_conductores import MainConductores
 
 # Carga variables del archivo .env al entorno
 
@@ -662,6 +663,9 @@ class Principal(QMainWindow, ui_form):
             if index.text(0) == 'Clientes':
                 self.abrir_ventana_clientes()
 
+            if index.text(0) == 'Conductores':
+                self.ventanaconductores()
+
             if index.text(0) == 'Catalogo Unidades':
                 self.ventana_unidades()
 
@@ -813,8 +817,13 @@ class Principal(QMainWindow, ui_form):
     # ............................................
 
     def ventanaconductores(self):
-        ventana = ui_conductores(self)
-        ventana.show()
+        ventana = getattr(self, "ventana_conductores", None)
+        if ventana is not None and ventana.isVisible():
+            ventana.raise_()
+            ventana.activateWindow()
+            return
+        self.ventana_conductores = MainConductores(self)
+        self.ventana_conductores.show()
 
     def ventana_password(self):
         ventanapsw = ui_cambiopassword(self)
