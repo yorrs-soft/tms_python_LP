@@ -1,9 +1,19 @@
 
+from collections.abc import Sequence
+
 from fastapi import Depends
-from app.api.operaciones.schemas import CambioEstado, NuevaIncidencia
+from app.api.operaciones.schemas import CambioEstado, NuevaIncidencia, NuevaProgramacion
 from app.core.db import BaseRepository, obtener_conexion_bd
 
 class OperacionesRepository(BaseRepository):
+    
+    _INSERT_PROGRAMACION = """
+        INSERT INTO programacion_unidades
+        (ruc, fecha_programacion, tracto, acoplado, id_conductor, origen, destino,
+         detalle, monto_flete, id_usuario)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+    """
+
     def __init__(self, db_connection=Depends(obtener_conexion_bd)):
         super().__init__(db_connection)
 
@@ -47,6 +57,7 @@ class OperacionesRepository(BaseRepository):
             LEFT JOIN facturas_programacion fp on fp.codigo_viaje = p.codigo_viaje
             LEFT JOIN facturas ft on ft.id_factura = fp.id_factura
             INNER JOIN catalogo_estados_programacion ce on ce.id_estados = p.estado_programacion
+            ORDER BY p.codigo_viaje DESC
             limit 25 
             """
         return self.execute_query(query)
@@ -106,8 +117,9 @@ class OperacionesRepository(BaseRepository):
         return self.execute_query(query, (licencia, ), fetch_one=True)
 
         
-    def guardar_flete(self, datos):
-        params = (
+    @staticmethod
+    def _parametros_programacion(datos: NuevaProgramacion) -> tuple:
+        return (
             datos.ruc,
             datos.fechaProgramacion,
             datos.tracto,
@@ -120,12 +132,14 @@ class OperacionesRepository(BaseRepository):
             datos.usuario
         )
 
-        query = """
-            INSERT INTO programacion_unidades
-            (ruc, fecha_programacion, tracto, acoplado, id_conductor, origen, destino, detalle, monto_flete, id_usuario)
-            VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-        """
-        return self.execute_transaction(query, params, row_count=False)
+    def guardar_flete(self, datos: NuevaProgramacion):
+        return self.execute_transaction(
+            self._INSERT_PROGRAMACION, self._parametros_programacion(datos), row_count=False
+        )
+
+    def guardar_fletes(self, programaciones: Sequence[NuevaProgramacion]) -> int:
+        params = [self._parametros_programacion(datos) for datos in programaciones]
+        return self.execute_many_transaction(self._INSERT_PROGRAMACION, params, hacer_commit=False)
 
 
     def eliminar_viaje(self, id_viaje):

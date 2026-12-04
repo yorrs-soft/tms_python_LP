@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>281</width>
-    <height>346</height>
+    <height>296</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -28,6 +28,12 @@
    </property>
    <item>
     <widget class="QFrame" name="frame">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
      <property name="styleSheet">
       <string notr="true"/>
      </property>
@@ -45,6 +51,9 @@
        <number>0</number>
       </property>
       <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
        <number>0</number>
       </property>
       <item alignment="Qt::AlignTop">
@@ -185,15 +194,21 @@ Mantenimiento</string>
         </layout>
        </widget>
       </item>
-      <item>
+      <item alignment="Qt::AlignTop">
        <widget class="QFrame" name="frame_3">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
         <property name="frameShape">
          <enum>QFrame::StyledPanel</enum>
         </property>
         <property name="frameShadow">
          <enum>QFrame::Raised</enum>
         </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_2">
+        <layout class="QVBoxLayout" name="verticalLayout_5">
          <property name="leftMargin">
           <number>30</number>
          </property>
@@ -204,7 +219,7 @@ Mantenimiento</string>
           <number>30</number>
          </property>
          <property name="bottomMargin">
-          <number>15</number>
+          <number>10</number>
          </property>
          <item>
           <widget class="QFrame" name="contenido">
@@ -270,39 +285,6 @@ Mantenimiento</string>
                <property name="bottomMargin">
                 <number>2</number>
                </property>
-               <item>
-                <widget class="QLabel" name="label_3">
-                 <property name="font">
-                  <font>
-                   <family>Calibri</family>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>Tipo de Acceso</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QComboBox" name="combotipo">
-                 <property name="minimumSize">
-                  <size>
-                   <width>150</width>
-                   <height>21</height>
-                  </size>
-                 </property>
-                 <property name="maximumSize">
-                  <size>
-                   <width>0</width>
-                   <height>21</height>
-                  </size>
-                 </property>
-                 <property name="font">
-                  <font>
-                   <family>Calibri</family>
-                  </font>
-                 </property>
-                </widget>
-               </item>
                <item>
                 <widget class="QLabel" name="label_4">
                  <property name="font">
@@ -412,6 +394,16 @@ Mantenimiento</string>
                    <family>Calibri</family>
                   </font>
                  </property>
+                 <item>
+                  <property name="text">
+                   <string>Local</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Internet</string>
+                  </property>
+                 </item>
                 </widget>
                </item>
                <item>
@@ -469,8 +461,6 @@ QToolButton:hover, QToolButton:focus {
                </item>
               </layout>
               <zorder>label</zorder>
-              <zorder>label_3</zorder>
-              <zorder>combotipo</zorder>
               <zorder>label_4</zorder>
               <zorder>usuario</zorder>
               <zorder>label_5</zorder>
@@ -493,6 +483,36 @@ QToolButton:hover, QToolButton:focus {
               </property>
              </spacer>
             </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="frame_spinner">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+           </property>
+           <property name="frameShadow">
+            <enum>QFrame::Raised</enum>
+           </property>
+           <layout class="QHBoxLayout" name="horizontalLayout_7">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
            </layout>
           </widget>
          </item>

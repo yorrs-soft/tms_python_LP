@@ -1,10 +1,12 @@
 
-
 from typing import TYPE_CHECKING
+
+from PyQt5.QtWidgets import QFileDialog
 
 from Modulos.consumo_apis_servidor.api_tms.api_programacion import ApiProgramacion
 from Modulos.operaciones.programacion_fletes.dto.programacion_fletes_dto import ProgramacionFletesDTO
 from Modulos.operaciones.programacion_fletes.models.programacion_flete_models import ProgramacionFleteModel
+from Modulos.operaciones.programacion_fletes.programacion_excel import LeerProgramacionExcel
 from generales.funcionesGenerales import seleccion_proceso
 from generales.toolsutils.placas_autocompletado import PlacasAutoCompletado
 
@@ -28,8 +30,27 @@ class ProgramacionFleteController:
         )
 
     def cargar_eventos(self):
-        pass
+        self.vista.bt_importar_excel.clicked.connect(self.procesar_carga_excel)
 
+
+    def procesar_carga_excel(self):
+        ruta, _ = QFileDialog.getOpenFileName(
+            self.vista, "Importar programación", "", "Excel (*.xlsx)"
+        )
+        if not ruta: return
+
+        self.vista.ejecutar_api_con_modal(
+            funcion_api=self.carga_excel_manual,
+            callback_exito=self.procesar_importacion_completa,
+            ruta=ruta,
+        )
+
+    def carga_excel_manual(self, ruta):
+        datos_json = LeerProgramacionExcel(ruta).get_leer_excel(usuario="43665349")
+        return self.api.importar_programaciones(datos_json)
+
+    def procesar_importacion_completa(self, _datos):
+        self.cargar_datos_tabla()
 
     def guardar_placas(self, placas: list[str]):
         tractos, acoplados = placas
@@ -57,8 +78,6 @@ class ProgramacionFleteController:
         if not item: return
 
         if seleccion_proceso(self.vista, 'Eliminar viaje', '¿ Desea eliminar el registro seleccionado ?'):
-            print(item.id_viaje)
-
             self.vista.ejecutar_api_con_modal(
                 funcion_api= self.api.eliminar_viaje_programado,
                 callback_exito=self.procesar_eliminacion,
@@ -67,5 +86,3 @@ class ProgramacionFleteController:
 
     def procesar_eliminacion(self, data):
         print(data)
-
-

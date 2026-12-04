@@ -14,13 +14,9 @@ MYSQL_DATA_BASE = os.getenv("DATABD_MYSQL")
 
 path_base_servidor = os.getenv("PATH_RUTA_BASE", "\\SERVER-DELL\\File Pdf\\" )
 
-PATH_TOKENS=f"{path_base_servidor}TOKENS"
-ruta_guias_transporte = r"\\SERVER-DELL\File Pdf\OPERACIONES\GUIAS_ELECTRONICAS_SUNAT"
+# PATH_TOKENS=f"{path_base_servidor}TOKENS"
 
-
-# ruta_guias_transporte = os.getenv("PATH_GUIAS_TRANSP", f"{path_base_servidor}OPERACIONES\\GUIAS_ELECTRONICAS_SUNAT")
-# ruta_guias_transporte = "//SERVER-DELL/File Pdf/OPERACIONES/GUIAS_ELECTRONICAS_SUNAT"
-
+TMS_JWT_SECRET=os.getenv("TMS_JWT_SECRET", "")
 
 
 

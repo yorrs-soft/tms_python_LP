@@ -7,7 +7,12 @@ from app.api.operaciones.excepciones import (
         PlacaNoExiste, 
         RevisionTecnicaVencida, 
         SoatVencido, ViajeConEstado, ViajeFacturado)
-from app.api.operaciones.schemas import CambioEstado, NuevaIncidencia, NuevaProgramacion
+from app.api.operaciones.schemas import (
+    CambioEstado,
+    ImportarProgramaciones,
+    NuevaIncidencia,
+    NuevaProgramacion,
+)
 from fastapi import APIRouter, Depends, HTTPException
 from app.api.operaciones.guias.router import router as router_guias
 
@@ -40,6 +45,19 @@ def post_nueva_programacion(
     
     except (SoatVencido, RevisionTecnicaVencida) as e:
         raise HTTPException(status_code=409, detail=str(e))
+
+
+@router.post("/programacion/importar", status_code=201)
+def importar_programaciones(
+    datos: ImportarProgramaciones,
+    servicio: ProgramacionService = Depends(),
+):
+    try:
+        return servicio.importar_programaciones(datos)
+    except (PlacaNoExiste, ConductorNoExiste, RucNoExiste) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except (SoatVencido, RevisionTecnicaVencida) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
 @router.delete("/programacion/{id_viaje}")
@@ -85,4 +103,3 @@ def agregar_incidencia_viaje(
     
     except (IdNoExiste) as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-

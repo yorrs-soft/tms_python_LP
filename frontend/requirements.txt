@@ -3,3 +3,8 @@ requests
 PyQt5
 unidecode
 PyMuPDF
+
+
+pandas
+openpyxl
+PyQt5-stubs
