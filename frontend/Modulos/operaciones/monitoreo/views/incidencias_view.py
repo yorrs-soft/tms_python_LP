@@ -6,12 +6,12 @@ from Modulos.operaciones.monitoreo.monitoreo_model import MonitoreoModel
 from PyQt5 import uic
 from PyQt5.QtGui import (QIcon, QKeyEvent)
 from PyQt5.QtCore import (Qt, pyqtSignal)
-from PyQt5.QtWidgets import (QApplication, QComboBox, QDialog, QMessageBox, QTextEdit)
+from PyQt5.QtWidgets import (QApplication, QDialog, QMessageBox)
 
 
 from Modulos.Herramientas.ruta_relativa import resolver_ruta as rtv
 from Modulos.consumo_apis_servidor.api_tms.api_programacion import ApiProgramacion
-from generales.funcionesGenerales import conectar_mayusculas
+from generales.funcionesGenerales import seleccion_proceso
 
 if TYPE_CHECKING:   
     from Modulos.operaciones.monitoreo.main_monitoreo_viaje import MainMonitoreoViaje
@@ -55,23 +55,21 @@ class IncidenciasView(QDialog, ui_form):
     
     def eventos(self):
         self.bt_guardar.clicked.connect(self.procesar_guardado) 
-    
-        
-    def llenar_combo(self):
-        self.parent_main.ejecutar_api_con_modal(
-            funcion_api= self.api.cargar_estados,
-            callback_exito=self.procesar_lista_estados,
-            mostrar_alerta_exito=False
-        )
+        self.iconos()
 
+    def iconos(self):
+        self.bt_guardar.setIcon(QIcon(':/icons/guardar')) 
+      
 
     def procesar_guardado(self):
-        texto = self.incidencia.toPlainText()
-        if texto.strip() == "":
-            QMessageBox.warning(self, 'Incidencia', 'No se ha agregado ninguna incidencia')
-            return
+        if seleccion_proceso(self, 'Agregar', '¿ Desea agregar esta incidencia al viaje seleccionado ?'):
+            texto = self.incidencia.toPlainText()
+            if texto.strip() == "":
+                QMessageBox.warning(self, 'Incidencia', 'No se ha agregado ninguna incidencia')
+                return
 
-        data = {
-            "mensaje": texto
-        }
-        self.signal_guardar_incidencias.emit(data)
+            data = {
+                "mensaje": texto
+            }
+            
+            self.signal_guardar_incidencias.emit(data)

@@ -11,7 +11,7 @@ class UnidadIn(BaseModel):
     certificado_vehicular: str = Field(min_length=1, max_length=25)
     fecha_soat: date | None = None
     fecha_revision_tecnica: date | None = None
-
+    usuario:int
 
 class UnidadDatos(BaseModel):
     tipo: str = Field(min_length=1, max_length=25)

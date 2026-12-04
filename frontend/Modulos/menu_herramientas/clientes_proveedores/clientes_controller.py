@@ -51,6 +51,7 @@ class ClienteController:
         self.modelo.set_lista_completa(data_parseada)
         self.vista.llenar_tabla()
 
+
     # -- FUNCIONES MENU CONTEXTUAL ---------
     # --------------------------------------
     def eliminar_registro(self):

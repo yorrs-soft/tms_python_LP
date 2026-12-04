@@ -19,17 +19,44 @@ class UnidadesRepository(BaseRepository):
 
     def listar(self):
         query = f"""
-            SELECT {self._COLUMNAS}
-            FROM unidades
-            ORDER BY placa
+            SELECT
+            {self._COLUMNAS},
+            CASE
+                WHEN fecha_soat IS NULL THEN NULL
+                WHEN fecha_soat < CURDATE() THEN 'VENCIDA'
+                WHEN DATEDIFF(fecha_soat, CURDATE()) <= 30 THEN 'POR VENCER'
+                ELSE 'VIGENTE'
+            END AS estado_soat,
+            CASE
+                WHEN fecha_revision_tecnica IS NULL THEN NULL
+                WHEN fecha_revision_tecnica < CURDATE() THEN 'VENCIDA'
+                WHEN DATEDIFF(fecha_revision_tecnica, CURDATE()) <= 30 THEN 'POR VENCER'
+                ELSE 'VIGENTE'
+            END AS estado_revision_tecnica
+        FROM unidades
+        ORDER BY placa
+        LIMIT 25
         """
         return self.execute_query(query)
 
     def buscar_por_placa(self, placa: str):
         query = f"""
-            SELECT {self._COLUMNAS}
+            SELECT {self._COLUMNAS},
+            CASE
+                WHEN fecha_soat IS NULL THEN NULL
+                WHEN fecha_soat < CURDATE() THEN 'VENCIDA'
+                WHEN DATEDIFF(fecha_soat, CURDATE()) <= 30 THEN 'POR VENCER'
+                ELSE 'VIGENTE'
+            END AS estado_soat,
+            CASE
+                WHEN fecha_revision_tecnica IS NULL THEN NULL
+                WHEN fecha_revision_tecnica < CURDATE() THEN 'VENCIDA'
+                WHEN DATEDIFF(fecha_revision_tecnica, CURDATE()) <= 30 THEN 'POR VENCER'
+                ELSE 'VIGENTE'
+            END AS estado_revision_tecnica
             FROM unidades
             WHERE placa = %s
+            ORDER BY placa
         """
         return self.execute_query(query, (placa,), fetch_one=True)
 
@@ -46,9 +73,9 @@ class UnidadesRepository(BaseRepository):
         query = """
             INSERT INTO unidades (
                 placa, tipo, capacidad_carga, configuracion_vehicular,
-                certificado_vehicular, fecha_soat, fecha_revision_tecnica
+                certificado_vehicular, fecha_soat, fecha_revision_tecnica, usuario
             )
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         """
         params = (
             datos.placa,
@@ -58,6 +85,7 @@ class UnidadesRepository(BaseRepository):
             datos.certificado_vehicular,
             datos.fecha_soat,
             datos.fecha_revision_tecnica,
+            datos.usuario
         )
         return self.execute_transaction(query, params)
 

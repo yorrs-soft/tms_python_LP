@@ -31,8 +31,8 @@ class MainRegistroView(QDialog, ui_form):
         self.parent_main = parent
         self.setupUi(self)
 
-        self.setWindowFlag(Qt.WindowMinimizeButtonHint, True)
         self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
+        self.setWindowFlag(Qt.MSWindowsFixedSizeDialogHint, True)
         self.setWindowModality(Qt.WindowModal)
 
         titulo = "Nuevo Registro" if tipo == 'NUEVO' else "Editar Registro"
@@ -107,7 +107,7 @@ class MainRegistroView(QDialog, ui_form):
 
     def procesar_info_ruc(self, data):
         self.ruc.setText(str(data['ruc']))
-        self.razonsocial.setText(str(data['razonSocial']))
+        self.razonsocial.setText(str(data['razon_social']))
         self.direccion.setText(str(data['direccion']))
         self.dias.setText(str(data['diasCredito']))
 
@@ -161,29 +161,30 @@ class MainRegistroView(QDialog, ui_form):
         self.repintar_fila_seleccionada(data)
         self.close()
 
+    
     def repintar_fila_seleccionada(self, data):
-        tabla = self.parent_main.get_tabla()
-        fila = self.parent_main.getFila()
+            tabla = self.parent_main.get_tabla()
+            fila = self.parent_main.getFila()
 
-        if fila == -1: return
+            if fila == -1: return
 
-        # -- actualizamos dto ---
-        item_principal = tabla.item(fila, 0)
-        if item_principal is None: return
-        self.actualizar_dto(data, item_principal)
+            # -- actualizamos dto ---
+            item_principal = tabla.item(fila, 0)
+            if item_principal is None: return
+            self.actualizar_dto(data, item_principal)
 
-        try:
-            tabla.item(fila, 1).setText(str(data.get('razonSocial', '')))
-            tabla.item(fila, 2).setText(str(data.get('direccion', '')))
-            tabla.item(fila, 3).setText(str(data.get('diasCredito', '')))
-        except AttributeError:
-            print("Error: No se pudo actualizar la fila. Quizás los índices son diferentes.")
+            try:
+                tabla.item(fila, 1).setText(str(data.get('razon_social', '')))
+                tabla.item(fila, 2).setText(str(data.get('direccion', '')))
+                tabla.item(fila, 3).setText(str(data.get('diasCredito', '')))
+            except AttributeError:
+                print("Error: No se pudo actualizar la fila. Quizás los índices son diferentes.")
 
 
     def actualizar_dto(self, data, item):
         nuevo_dto = ClientesDTO(
             ruc=data.get('ruc'),
-            razonSocial=data.get('razonSocial'),
+            razon_social=data.get('razon_social'),
             direccion=data.get('direccion'),
             diasCredito=data.get('diasCredito')
         )

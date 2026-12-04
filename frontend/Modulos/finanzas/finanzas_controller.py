@@ -1,9 +1,11 @@
+from datetime import date, datetime
 from typing import TYPE_CHECKING
 
 from Modulos.consumo_apis_servidor.api_tms.api_finanzas import ApiFinanzas
 from Modulos.finanzas.controller.movimiento_controller import MovimientosController
 from Modulos.finanzas.finanzas_dto import FinanzasDTO
 from Modulos.finanzas.finanzas_model import FinanzasModel
+from Modulos.finanzas.reports.reports_numpy_finanzas import ReporteFinanzasNumpy
 
 if TYPE_CHECKING:
     from Modulos.finanzas.views.finanzas_view import FinanzasView
@@ -23,6 +25,7 @@ class FinanzasController():
 
     def eventos(self):
         self.vista.bt_registrar.clicked.connect(self.abrir_registro_movimientos)
+        self.vista.bt_reporte.clicked.connect(self.ver_facturas_vencidas)
         self.cargar_datos_tabla()
 
     def cargar_datos_tabla(self):
@@ -40,31 +43,14 @@ class FinanzasController():
         self.vista.llenar_tabla()
 
 
-    #   # -- REGISTRO FACTURA ----
-    # def abrir_nuevo_registro(self):
-    #     self.ventana_nueva = RegistroFacturaView(self.modelo, self.vista)
-    #     self.ventana_nueva.signal_procesa_factura.connect(self.procesar_registro_factura)
-    #     self.ventana_nueva.show()
-
-
-    # # -- PROCESAMOS REGISTRO DE FACTURA --------
-    # def procesar_registro_factura(self, data_formulario):
-    #     self.data_formulario = data_formulario
-
-    #     self.vista.ejecutar_api_con_modal(
-    #         funcion_api=self.api_factura.registrar_factura,
-    #         callback_exito=self.procesar_guardado_factura,
-    #         data_json= data_formulario
-    #     )
-
-    # def procesar_guardado_factura(self, data):
-    #     print(data)
-    #     self.ventana_nueva.close()
-
-
     # -- VENTANAS VARIAS ----
     def abrir_registro_movimientos(self):
         self.controler_movimientos.iniciar_ventana_movimiento()
-        # self.ventana_movimientos = RegistroMovimientosView(self.modelo, self.vista)
-        # self.ventana_movimientos.show()
+  
 
+    # Reportes varios -----------------
+    def ver_facturas_vencidas(self):
+        hoy = date.today()
+        reports = ReporteFinanzasNumpy(self.modelo.get_lista_completa(),  fecha_corte=hoy, parent=self.vista)
+        reports.show()
+        

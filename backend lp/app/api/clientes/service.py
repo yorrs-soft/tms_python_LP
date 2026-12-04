@@ -31,7 +31,7 @@ class ClientesService:
 
     def eliminar_cliente(self, ruc: str):
         self._obtener(ruc)
-
+        
         if self.cliente_repo.ruc_tiene_programacion(ruc):
             raise RucConProgramacion("El RUC ya se encuentra asociado a una programación")
 
