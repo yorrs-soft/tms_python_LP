@@ -17,10 +17,10 @@ class MovimientosController():
         self.api_finanzas = ApiFinanzas
         self.api_clientes = ApiClientes()
         self.modelo = modelo
-        self.vista = RegistroMovimientosView(self.modelo, parent)
 
         
     def iniciar_ventana_movimiento(self):
+        self.vista = RegistroMovimientosView(self.modelo, self.parent_main)
         self.vista.show()
         self.vista.cargar_bancos()
         self.eventos()
@@ -130,5 +130,5 @@ class MovimientosController():
 
 
     def procesar_registro_facturas(self, data):
-        print(data)
+        self.modelo.limpiar_listas()
         self.vista.close()

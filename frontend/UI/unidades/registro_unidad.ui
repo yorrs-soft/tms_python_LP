@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>338</width>
+    <width>339</width>
     <height>263</height>
    </rect>
   </property>
@@ -482,7 +482,7 @@
                </font>
               </property>
               <property name="currentIndex">
-               <number>-1</number>
+               <number>0</number>
               </property>
               <item>
                <property name="text">
@@ -511,7 +511,7 @@
               </item>
               <item>
                <property name="text">
-                <string>Porter / Furgon</string>
+                <string>Furgon/Porter</string>
                </property>
               </item>
              </widget>

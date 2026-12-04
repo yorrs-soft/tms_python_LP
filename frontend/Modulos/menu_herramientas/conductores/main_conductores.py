@@ -1,7 +1,7 @@
 from PyQt5 import uic
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QIcon, QKeySequence
-from PyQt5.QtWidgets import QShortcut
+from PyQt5.QtGui import QIcon, QKeyEvent
+from PyQt5.QtWidgets import QApplication, QTableWidget
 
 from Modulos.consumo_apis_servidor.controlador_base import ControladorBase
 from Modulos.menu_herramientas.conductores.conductor_model import ConductorModel
@@ -28,36 +28,53 @@ class MainConductores(DialogoBase, ui_form, ControladorBase):
         self.tabla = contenidoConductores()
         self.modelo = ConductorModel()
         self.controller = ConductorController(self.modelo, self)
-        self.ocupado = False
+        
         self.ventana_registro = None
 
         self.setupUi(self)
         self.setWindowTitle("Lista Conductores")
         self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
+        
+        self.listaw = [self.search]
+
         self.eventos()
 
+    def keyPressEvent(self, a0=QKeyEvent):
+        event = a0
+        wfocus = QApplication.focusWidget()
+
+        if event.key() in (Qt.Key_Return, Qt.Key_Enter):
+            if wfocus == self.search:
+                self.controller.filtrar_conductores()
+        
+        elif event.key() == Qt.Key_F5:
+            self.proceso_limpiar_filtro()
+
+        else:
+            super().keyPressEvent(event)
+
+
     def eventos(self):
-        formatoTabla(self.get_tabla(), (92, 54, 235, 112, 84, 103, 82, 120), self)
-        self.bt_nuevo.setIcon(QIcon(":/icons/agrega"))
-        self.bt_nuevo.clicked.connect(lambda: self.abrir_ventana_registro('NUEVO'))
-        # self.bt_actualizar.clicked.connect(self.controller.cargar_datos_tabla)
-        conectar_mayusculas(self.search)
-        self.search.returnPressed.connect(self.controller.filtrar_conductores)
-        self.search.textChanged.connect(self.reinicia_tabla)
-        QShortcut(QKeySequence("F5"), self).activated.connect(self.controller.cargar_datos_tabla)
-        runMenuContextual(self.get_tabla(), self.show_menu)
+        formatoTabla(self.get_tabla(), (90, 55, 220, 100, 80, 100, 82, 110), self)
+      
         self.get_tabla().cellDoubleClicked.connect(self.editar_fila)
-
+        self.bt_nuevo.clicked.connect(lambda: self.abrir_ventana_registro('NUEVO'))
+        self.search.textChanged.connect(self.reinicia_tabla)
+      
+        conectar_mayusculas(self.search)
+    
         AccesoMainPadre().asignar_modal_to_principal(self)
-        self.configurar_spinner(self.parent_main.label_spinner, self.parent_main.frame_spinner)
+        
+        self.iconos()
         self.controller.iniciar_logica()
+        self.configurar_spinner(self.parent_main.label_spinner, self.parent_main.frame_spinner)
+        runMenuContextual(self.get_tabla(), self.show_menu)
 
-    def set_ocupado(self, ocupado):
-        self.ocupado = ocupado
-        for widget in (self.search, self.bt_nuevo, self.bt_actualizar, self.get_tabla()):
-            widget.setEnabled(not ocupado)
+    def iconos(self):
+        self.bt_nuevo.setIcon(QIcon(":/icons/agrega"))
 
-    def get_tabla(self):
+
+    def get_tabla(self)->QTableWidget:
         return self.tbconductores
 
     def get_objeto_fila_actual(self, fila):
@@ -66,29 +83,31 @@ class MainConductores(DialogoBase, ui_form, ControladorBase):
 
     def show_menu(self, posicion):
         fila = self.get_tabla().indexAt(posicion).row()
+        
         item = self.get_objeto_fila_actual(fila) if fila >= 0 else None
-        if not item or self.ocupado:
-            return
-        self.get_tabla().setCurrentCell(fila, 0)
+        if not item: return
         self.modelo.set_objeto_seleccionado(item)
 
         menu = MenuContextualTablas(self)
         menu.createItemMenu(['', 'Opciones :'], '').menu_enabled(False)
-        menu.createItemMenu(['edita', 'Editar'], lambda: self.abrir_ventana_registro('EDICION'))
+        # menu.createItemMenu(['edita', 'Editar'], lambda: self.abrir_ventana_registro('EDICION'))
+        menu.createItemMenu(['edita', 'Editar'], '')
         menu.createItemMenu(['elimina', 'Eliminar conductor'], self.controller.eliminar_registro)
         menu.view_menu(self.get_tabla(), posicion)
 
     def editar_fila(self, fila, columna):
-        if self.ocupado:
-            return
         self.modelo.set_objeto_seleccionado(self.get_objeto_fila_actual(fila))
         self.abrir_ventana_registro('EDICION')
 
+
     def llenar_tabla(self):
         self.get_tabla().setRowCount(0)
+        
         rst = self.modelo.get_lista_completa()
+
         self.tabla.tabla_conductores(self.get_tabla(), rst, 0)
         self.lb_total.setText(f"Cantidad de registros: {len(rst)}")
+        
         if rst:
             self.get_tabla().setCurrentCell(0, 0)
 
@@ -100,13 +119,13 @@ class MainConductores(DialogoBase, ui_form, ControladorBase):
             self.proceso_limpiar_filtro()
 
     def abrir_ventana_registro(self, tipo='NUEVO'):
-        if self.ocupado:
-            return
         if tipo == 'EDICION' and not self.modelo.get_objeto_seleccionado():
             return
+      
         if self.ventana_registro and self.ventana_registro.isVisible():
             self.ventana_registro.raise_()
             self.ventana_registro.activateWindow()
             return
+    
         self.ventana_registro = MainRegistroView(self.modelo, tipo, self)
         self.ventana_registro.show()

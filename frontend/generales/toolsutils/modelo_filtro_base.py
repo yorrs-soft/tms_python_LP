@@ -9,7 +9,14 @@ class ModeloFiltroBase():
 		self._variable_rango_fechas = []
 
 		self._nuevo_asiento = ''
+		self._usuario_connect:str = ''
 
+
+	def get_usuario_connect(self):
+		return self._usuario_connect
+
+	def set_usuario_connect(self, valor:str):
+		self._usuario_connect = valor
 
 	def get_nuevo_asiento(self):
 		return self._nuevo_asiento

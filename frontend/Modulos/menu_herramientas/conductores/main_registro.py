@@ -1,11 +1,11 @@
 from PyQt5 import uic
 from PyQt5.QtCore import QDate, Qt
-from PyQt5.QtGui import QIcon
-from PyQt5.QtWidgets import QDialog, QMessageBox
+from PyQt5.QtGui import QCloseEvent, QIcon, QKeyEvent
+from PyQt5.QtWidgets import QApplication, QDialog
 
 from Modulos.Herramientas.ruta_relativa import resolver_ruta as rtv
 from Modulos.consumo_apis_servidor.api_tms.api_conductores import ApiConductores
-from generales.funcionesGenerales import conectar_mayusculas
+from generales.funcionesGenerales import (conectar_mayusculas, fecha_actual, manejar_tecla_enter, search_index_combo, valida_campos_vacios)
 
 
 qtCreatorFile = rtv("UI/conductores/registro.ui")
@@ -26,45 +26,50 @@ class MainRegistroView(QDialog, ui_form):
         self.setWindowModality(Qt.WindowModal)
         self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
         self.setWindowTitle("Nuevo Conductor" if tipo == 'NUEVO' else "Editar Conductor")
+
+        self.listaw = [self.dni_conductor, self.nombres, self.apellidos, self.licencia, 
+            self.categoria_licencia, self.vcto_licencia]
+
         self.eventos()
+
+    def keyPressEvent(self, a0=QKeyEvent):
+        event = a0
+        wfocus = QApplication.focusWidget()
+
+        if event.key() in (Qt.Key_Return, Qt.Key_Enter):
+            manejar_tecla_enter(self, self.listaw, wfocus)
+        else:
+            super().keyPressEvent(event)
+    
 
     def eventos(self):
         self.bt_guardar.clicked.connect(self.guardar_operacion)
         self.bt_cancelar.clicked.connect(self.reject)
-        for campo in (self.dni_conductor, self.tipo_documento, self.nombres,
-                      self.apellidos, self.licencia, self.categoria_licencia):
+
+        campos_mayusculas = [self.nombres,self.apellidos, self.licencia, self.categoria_licencia]
+        for campo in campos_mayusculas:
             conectar_mayusculas(campo)
-        self.vcto_licencia.setDate(QDate.currentDate())
-        self.bt_guardar.setIcon(QIcon(":/icons/guardar"))
+
+        fecha_actual(self.vcto_licencia)
+        self.set_iconos('GUARDAR')
 
         if self.tipo == 'EDICION':
             item = self.modelo.get_objeto_seleccionado()
             self.dni_original = item.dni_conductor
             self.dni_conductor.setReadOnly(True)
+
             self.bt_guardar.setText(" Actualizar Conductor")
-            self.bt_guardar.setIcon(QIcon(":/icons/guardaredit"))
+            self.set_iconos('guardaredit')
             self.cargar_informacion(item)
 
-    def cargar_informacion(self, item):
-        self.dni_conductor.setText(item.dni_conductor)
-        self.tipo_documento.setText(item.tipo_documento)
-        self.nombres.setText(item.nombres)
-        self.apellidos.setText(item.apellidos)
-        self.licencia.setText(item.licencia)
-        self.categoria_licencia.setText(item.categoria_licencia)
-        self.vcto_licencia.setDate(QDate.fromString(item.vcto_licencia, "yyyy-MM-dd"))
-        if self.estado_disponibilidad.findText(item.estado_disponibilidad) == -1:
-            self.estado_disponibilidad.addItem(item.estado_disponibilidad)
-        self.estado_disponibilidad.setCurrentText(item.estado_disponibilidad)
+
+    def set_iconos(self, icono):
+        self.bt_guardar.setIcon(QIcon(f":/icons/{icono}"))
+
 
     def guardar_operacion(self):
-        if self.guardando:
-            return
-        campos = (self.dni_conductor, self.tipo_documento, self.nombres,
-                  self.apellidos, self.licencia, self.categoria_licencia)
-        if any(not campo.text().strip() for campo in campos):
-            QMessageBox.warning(self, "Advertencia", "Complete todos los campos obligatorios")
-            return
+        if self.guardando:  return
+        if valida_campos_vacios(self, self.frame_3): return
 
         payload = {
             "tipo_documento": self.tipo_documento.text().strip(),
@@ -77,6 +82,7 @@ class MainRegistroView(QDialog, ui_form):
         }
 
         self.set_guardando(True)
+
         if self.tipo == 'NUEVO':
             payload['dni_conductor'] = self.dni_conductor.text().strip()
             self.parent_main.ejecutar_api_con_modal(
@@ -99,8 +105,7 @@ class MainRegistroView(QDialog, ui_form):
         self.frame_datos.setEnabled(not guardando)
         self.bt_guardar.setEnabled(not guardando)
         self.bt_cancelar.setEnabled(not guardando)
-        self.parent_main.set_ocupado(guardando)
-
+     
     def procesar_respuesta(self, datos):
         self.set_guardando(False)
         self.accept()
@@ -113,8 +118,23 @@ class MainRegistroView(QDialog, ui_form):
         if not self.guardando:
             super().reject()
 
-    def closeEvent(self, event):
+
+    # EDICION REGISTRO ----------------------
+    # ---------------------------------------
+    def cargar_informacion(self, item):
+        self.dni_conductor.setText(item.dni_conductor)
+        self.tipo_documento.setText(item.tipo_documento)
+        self.nombres.setText(item.nombres)
+        self.apellidos.setText(item.apellidos)
+        self.licencia.setText(item.licencia)
+        self.categoria_licencia.setText(item.categoria_licencia)
+        self.vcto_licencia.setDate(QDate.fromString(item.vcto_licencia, "yyyy-MM-dd")) 
+
+        search_index_combo(self, self.estado_disponibilidad, item.estado_disponibilidad)
+        
+
+    def closeEvent(self, a0:QCloseEvent):
         if self.guardando:
-            event.ignore()
+            a0.ignore()
         else:
-            super().closeEvent(event)
+            super().closeEvent(a0)

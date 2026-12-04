@@ -8,7 +8,7 @@ from Modulos.finanzas.delegate_finanzas import DelegateFinanzasEstilos
 from Modulos.finanzas.finanzas_model import FinanzasModel
 
 from PyQt5 import uic
-from PyQt5.QtGui import (QIcon, QKeyEvent)
+from PyQt5.QtGui import (QCloseEvent, QIcon, QKeyEvent)
 from PyQt5.QtCore import (Qt, pyqtSignal)
 from PyQt5.QtWidgets import (QApplication, QCheckBox, QDialog, QMessageBox, QTableWidget)
 
@@ -142,3 +142,10 @@ class RegistroMovimientosView(DialogoBase, ui_form, ControladorBase):
             self.combo_banco.addItem(banco["nombre"], banco["id_banco"])
 
         self.combo_banco.setCurrentIndex(-1)
+
+
+    def closeEvent(self, a0:QCloseEvent):
+        self.modelo.limpiar_listas()
+        super().closeEvent(a0)
+
+

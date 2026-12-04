@@ -75,6 +75,8 @@ class RegistroViajeView(QDialog, ui_form):
         conectar_mayusculas(self.destino)
         conectar_mayusculas(self.tracto)
         conectar_mayusculas(self.acoplado)
+        conectar_mayusculas(self.detalle)
+        
         validatorNumero(self.importe, "[1234567890]+")
         validatorNumero(self.ruc, "[1234567890]+")
         validatorNumero(self.dni, "[1234567890]+")
@@ -180,7 +182,6 @@ class RegistroViajeView(QDialog, ui_form):
         self.dni.setText(str(data['idConductor']))
         self.origen.setText(str(data['origen']))
         self.destino.setText(str(data['destino']))
-        # self.detalle.setText(str(data['detalle']))
         self.importe.setText(str(data['montoFlete']))
 
         formato_moneda(self.importe)
@@ -206,7 +207,7 @@ class RegistroViajeView(QDialog, ui_form):
             "destino": self.destino.text(),
             "detalle": self.detalle.text(),
             "montoFlete": monto_float,
-            "usuario": "43665349"
+            "usuario": self.modelo.get_usuario_connect()
         }
 
         return payload

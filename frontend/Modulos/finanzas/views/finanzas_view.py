@@ -2,13 +2,9 @@
 from typing import TYPE_CHECKING
 
 from Modulos.contentablas.contenido_facturas import ContenidoFacturacion
-from Modulos.facturacion.delegate_facturacion import DelegateFacturacion
-from Modulos.facturacion.facturas.facturas_controller import ConsultaFacturasController
-from Modulos.facturacion.facturas.facturas_model import FacturasModel
 from Modulos.finanzas.delegate_finanzas import DelegateFinanzasEstilos
 from Modulos.finanzas.finanzas_controller import FinanzasController
 from Modulos.finanzas.finanzas_model import FinanzasModel
-from Modulos.operaciones.monitoreo.asignar_ruta import AsignarRutaView
 
 from PyQt5 import uic
 from PyQt5.QtGui import (QIcon, QKeyEvent)
@@ -48,6 +44,7 @@ class FinanzasView(DialogoBase, ui_form, ControladorBase):
         self.controller = FinanzasController( self.modelo, self)
         self.tabla = ContenidoFacturacion()
     
+        self.modelo.set_usuario_connect(self.parent_main.id_usuario)
 
     # funciones generales .....................................
     # .........................................................

@@ -23,7 +23,7 @@ class ContenidoFacturacion():
 			tabla.setItem(fila, 3, setitemTabla(self, 'colum', ' ' + str(x.razon_social) , 'I'))
 			tabla.setItem(fila, 4, setitemTabla(self, 'colum', x.monto_visual, 'D', colorF=self.colores.color_azul_monto))
 			tabla.setItem(fila, 5, setitemTabla(self, 'colum', x.detraccion, 'C'))
-			tabla.setItem(fila, 6, setitemTabla(self, 'colum', x.status_cobrado, 'C'))
+			tabla.setItem(fila, 6, setitemTabla(self, 'colum', x.estado_cobro, 'C'))
 			tabla.item(fila,0).setFlags(Qt.ItemIsEnabled)
 			tabla.item(fila,4).setFlags(Qt.ItemIsEnabled)
 			tabla.item(fila,5).setFlags(Qt.ItemIsEnabled)

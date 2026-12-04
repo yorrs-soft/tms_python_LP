@@ -98,6 +98,8 @@ class FinanzasService:
             Decimal("0.00"),
         )
 
+        print(total_viajes)
+
         if total_viajes != datos.monto_total:
             raise MontoFacturaNoCoincide(
                 "La suma de los importes por viaje debe coincidir con el total."
@@ -142,12 +144,6 @@ class FinanzasService:
             facturas.append(FacturaListado.model_validate(x))
 
         return facturas
-
-        # facturas = []
-        # for fila in self.repo.listar_facturas(ruc, limite, offset):
-        #     resumen = resumir_cobro(fila["monto_total"], fila["total_cobrado"])
-        #     facturas.append(FacturaListado.model_validate(fila | resumen.model_dump()))
-        # return facturas
 
     def obtener_factura(self, id_factura: int) -> FacturaDetalle:
         fila = self.repo.obtener_factura(id_factura)

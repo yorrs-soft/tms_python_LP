@@ -43,7 +43,9 @@ class MainProgramacionFlete(DialogoBase, ui_form, ControladorBase):
         self.modelo = ProgramacionFleteModel()
         self.controller = ProgramacionFleteController( self.modelo, self)
         self.tabla = ContenidoProgramacionFlete()
-    
+
+        self.modelo.set_usuario_connect(self.parent_main.id_usuario)
+
 
     # funciones generales .....................................
     # .........................................................
@@ -73,7 +75,7 @@ class MainProgramacionFlete(DialogoBase, ui_form, ControladorBase):
         self.controller.iniciar_logica()
 
     def eventos(self):
-        formatoTabla(self.get_tabla(), (60, 80, 210, 110, 180, 150, 85, 100, 50), self)
+        formatoTabla(self.get_tabla(), (60, 80, 190, 110, 180, 150, 150, 85, 100, 50), self)
 
         self.get_tabla().setItemDelegate(DelegateProgramacionFletes())
         self.get_tabla().horizontalHeader().sectionClicked.connect(lambda x: ordenar_columna_tabla(self.get_tabla(), x))

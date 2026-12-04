@@ -20,7 +20,8 @@ class ProgramacionFletesDTO:
     ruc: str
     facturado: str
     numero_factura:str
-        
+    detalle: str
+
     @classmethod
     def desde_sql(cls, data:dict):
         return cls(
@@ -38,8 +39,12 @@ class ProgramacionFletesDTO:
             facturado= data['id_factura'],
             numero_factura= data['numero_factura'],
             ruc= data['ruc'],
+            detalle=data['detalle']
      )
 
+    @property
+    def fecha_programacion_formateada(self):
+        return format(self.fecha_programacion, '%d-%m-%Y')
 
     @property
     def importe_visual(self):

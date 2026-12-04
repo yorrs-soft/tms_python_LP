@@ -1,6 +1,7 @@
 
 from typing import TYPE_CHECKING
 
+from Modulos.operaciones.detalle_viajes_programados import DetalleViajesProgramadosView
 from PyQt5.QtWidgets import QFileDialog
 
 from Modulos.consumo_apis_servidor.api_tms.api_programacion import ApiProgramacion
@@ -85,4 +86,15 @@ class ProgramacionFleteController:
             )
 
     def procesar_eliminacion(self, data):
-        print(data)
+        pass
+
+    # -------------------------------------
+    def ver_detalle_viaje(self):
+        try:
+            self.ventana_detalle.close()
+        except:
+            pass
+
+        self.ventana_detalle = DetalleViajesProgramadosView(self.modelo, self.vista)
+        self.ventana_detalle.show()
+

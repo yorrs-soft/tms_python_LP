@@ -1,3 +1,5 @@
+from typing import TYPE_CHECKING
+
 from Modulos.consumo_apis_servidor.api_tms.api_factura import ApiFactura
 from Modulos.facturacion.facturas.facturas_dto import (
     FacturaDTO,
@@ -5,9 +7,11 @@ from Modulos.facturacion.facturas.facturas_dto import (
 from Modulos.facturacion.facturas.facturas_model import FacturasModel
 from Modulos.facturacion.facturas.views.registro_factura import RegistroFacturaView
 
+if TYPE_CHECKING:
+    from Modulos.facturacion.facturas.views.facturas_view import FacturasVIew
 
 class ConsultaFacturasController:
-    def __init__(self, modelo: FacturasModel, parent):
+    def __init__(self, modelo: FacturasModel, parent:"FacturasVIew"):
         self.modelo = modelo
         self.vista = parent
         self.api_factura = ApiFactura
@@ -38,12 +42,12 @@ class ConsultaFacturasController:
       # -- REGISTRO FACTURA ----
     def abrir_nuevo_registro(self):
         self.ventana_nueva = RegistroFacturaView(self.modelo, self.vista)
-        self.ventana_nueva.signal_procesa_factura.connect(self.procesar_registro_factura)
+        self.ventana_nueva.signal_procesa_factura.connect(self.registro_factura_recibida)
         self.ventana_nueva.show()
 
 
     # -- PROCESAMOS REGISTRO DE FACTURA --------
-    def procesar_registro_factura(self, data_formulario):
+    def registro_factura_recibida(self, data_formulario):
         self.data_formulario = data_formulario
 
         self.vista.ejecutar_api_con_modal(
@@ -52,7 +56,9 @@ class ConsultaFacturasController:
             data_json= data_formulario
         )
 
+
+
     def procesar_guardado_factura(self, data):
-        print(data)
         self.ventana_nueva.close()
+        self.vista.proceso_limpiar_filtro()
 

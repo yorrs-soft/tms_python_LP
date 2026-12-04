@@ -24,7 +24,7 @@ class PlacasAutoCompletado():
     def procesar_lista_placas(self, data):
         lista_tracto = []
         lista_acoplado = []
-        arry_tracto = ['TRACTO', 'FURGON/PORTER', 'CAMION', 'CAMIONETA']
+        arry_tracto = ['Tracto', 'Furgon/Porter', 'Camion', 'Camioneta']
 
         for x in data:
             if x['tipo'] in arry_tracto:
@@ -40,30 +40,3 @@ class PlacasAutoCompletado():
         completer.setCaseSensitivity(Qt.CaseInsensitive)
         elemento.setCompleter(completer)
 
-
-# class MainPlacasAutocompletado():
-#     def __init__(self) -> None:
-#         self.lista_placas = []
-        
-#     def set_placas_to_qline(self, array_qline):
-#         completar = autoCompletado()
-#         tracto, acoplados = completar.generar_array_placas()
-
-#         if not isinstance(array_qline, list):
-#             array_qline = [array_qline]
-
-#         join_placas = tracto + acoplados
-            
-#         for x in array_qline:
-#             completar.completar_qlines(join_placas, x)
-
-#         self.lista_placas = join_placas
-
-#     def get_placas_to_qline(self):
-#         completar = autoCompletado()
-#         tracto, acoplados = completar.generar_array_placas()
-        
-#         return tracto, acoplados        
-
-
-    

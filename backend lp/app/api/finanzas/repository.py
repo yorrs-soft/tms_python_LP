@@ -64,22 +64,51 @@ class FinanzasRepository(BaseRepository):
         self.execute_many_transaction(query, params, hacer_commit=False)
 
     def listar_facturas(self):
+        # SELECT f.id_factura, f.numero_factura, f.ruc,  c.razon_social, 
+        #     f.fecha_emision,
+        #     f.monto_total, f.detraccion, f.id_usuario,
+        #     f.fecha_registro,
+        #     COALESCE((
+        #         SELECT SUM(a.monto_cobrado)
+        #         FROM finanzas a
+        #         WHERE a.id_factura = f.id_factura
+        #         AND a.estado_cobro IN ('PARCIAL', 'COBRADO', 'PENDIENTE')
+        #     ), 0.00) AS total_cobrado
+        # FROM facturas f
+        # INNER JOIN clientes c on c.ruc = f.ruc
+        # ORDER BY f.id_factura DESC
+        # LIMIT 25 
         query = """
-            SELECT f.id_factura, f.numero_factura, f.ruc,  c.razon_social, 
-                f.fecha_emision,
-                f.monto_total, f.detraccion, f.id_usuario,
-                f.fecha_registro,
-                COALESCE((
-                    SELECT SUM(a.monto_cobrado)
-                    FROM finanzas a
-                    WHERE a.id_factura = f.id_factura
-                    AND a.estado_cobro IN ('PARCIAL', 'COBRADO', 'PENDIENTE')
-                ), 0.00) AS total_cobrado
-            FROM facturas f
-            INNER JOIN clientes c on c.ruc = f.ruc
-            ORDER BY f.id_factura DESC
-            LIMIT 25 
-
+            SELECT
+                factura.*,
+                CASE
+                    WHEN factura.total_cobrado = 0 THEN 'PENDIENTE'
+                    WHEN factura.total_cobrado >= factura.monto_total THEN 'COBRADO'
+                    ELSE 'PARCIAL'
+                END AS estado_cobro
+            FROM (
+                SELECT
+                    f.id_factura,
+                    f.numero_factura,
+                    f.ruc,
+                    c.razon_social,
+                    f.fecha_emision,
+                    f.monto_total,
+                    f.detraccion,
+                    f.id_usuario,
+                    f.fecha_registro,
+                    COALESCE((
+                        SELECT SUM(a.monto_cobrado)
+                        FROM finanzas AS a
+                        WHERE a.id_factura = f.id_factura
+                          AND a.estado_cobro IN ('PARCIAL', 'COBRADO')
+                    ), 0.00) AS total_cobrado
+                FROM facturas AS f
+                INNER JOIN clientes AS c ON c.ruc = f.ruc
+                ORDER BY f.id_factura DESC
+                LIMIT 25
+            ) AS factura
+            ORDER BY factura.id_factura DESC;
         """
         return self.execute_query(query)
 
@@ -115,15 +144,15 @@ class FinanzasRepository(BaseRepository):
     def listar_abonos(self, id_factura: int):
         query = """
             SELECT fn.id_finanzas, fn.fecha_abono,
-                   CAST(fn.monto_cobrado AS CHAR) AS monto_cobrado,
-                   fn.estado_cobro, fn.id_usuario, fn.fecha_registro,
-                   fn.id_cobro,
-                   CAST(fn.monto_detraccion AS CHAR) AS monto_detraccion,
-                   CAST(fn.ajuste AS CHAR) AS ajuste,
-                   fn.concepto_ajuste,
-                   cb.medio_pago, cb.moneda, cb.id_banco,
-                   b.nombre AS banco,
-                   cb.numero_operacion, cb.referencia_voucher
+               CAST(fn.monto_cobrado AS CHAR) AS monto_cobrado,
+               fn.estado_cobro, fn.id_usuario, fn.fecha_registro,
+               fn.id_cobro,
+               CAST(fn.monto_detraccion AS CHAR) AS monto_detraccion,
+               CAST(fn.ajuste AS CHAR) AS ajuste,
+               fn.concepto_ajuste,
+               cb.medio_pago, cb.moneda, cb.id_banco,
+               b.nombre AS banco,
+               cb.numero_operacion, cb.referencia_voucher
             FROM finanzas AS fn
             LEFT JOIN cobros AS cb ON cb.id_cobro = fn.id_cobro
             LEFT JOIN bancos AS b ON b.id_banco = cb.id_banco
@@ -237,8 +266,6 @@ class FinanzasRepository(BaseRepository):
         """
         params = (id_factura, datos.fecha_abono, datos.monto_cobrado, estado, datos.id_usuario)
         return self.execute_transaction(query, params, hacer_commit=False, row_count=False)
-
-
 
 
     def listar_bancos_activos(self):
