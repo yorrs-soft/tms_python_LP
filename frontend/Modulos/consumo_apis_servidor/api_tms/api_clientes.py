@@ -44,7 +44,7 @@ class ApiClientes:
 
     @staticmethod
     def listar_clientes():
-        return ApiClientes._ejecutar_peticion("GET", endpoint="/buscar")
+        return ApiClientes._ejecutar_peticion("GET", endpoint="")
 
     @staticmethod
     def listar_clientes_filtro(filtro):

@@ -135,14 +135,25 @@ class ProgramacionService:
     # -- INCICENCIAS-------------------------------
     # ---------------------------------------------
     def agregar_incidencia(self, datos:NuevaIncidencia):
-        if not self.programacion_repo.existe_viaje_por_codigo(datos.codigo_viaje):
-            raise IdNoExiste("El ID del viaje no existe en la BD")
+        codigo_viaje = datos.codigo_viaje
 
         try:
+            if not self.programacion_repo.existe_viaje_por_codigo(codigo_viaje):
+                raise IdNoExiste("El ID del viaje no existe en la BD")
+    
             self.programacion_repo.agregar_incidencias(datos)
+            cantidad = self.programacion_repo.contar_incidencias(codigo_viaje)
 
-            return {"message": "Incidencia agregada correctamente"}
-        
+            self.programacion_repo.modificar_cantidad_incidencias(codigo_viaje, cantidad)
+
+            self.programacion_repo.confirmar_transaccion()
+
+            return {
+                "message": "Incidencia agregada correctamente",
+                "codigo_viaje": codigo_viaje,
+                "cantidad_incidencias": cantidad,
+            }
+
         except Exception:
             if self.programacion_repo.db.in_transaction:
                 self.programacion_repo.db.rollback()

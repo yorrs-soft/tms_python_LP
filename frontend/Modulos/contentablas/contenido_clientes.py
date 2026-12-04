@@ -15,7 +15,7 @@ class contenidoClientes():
 
 			ntabla.insertRow(fila)
 			ntabla.setItem(fila, 0, setitemTabla(self, 'colum', str(x.ruc), 'C' , colorB=self.colores.color_floral, data_obj=x))
-			ntabla.setItem(fila, 1, setitemTabla(self, 'colum', " " + str(x.razonSocial),  'I'))
+			ntabla.setItem(fila, 1, setitemTabla(self, 'colum', " " + str(x.razon_social),  'I'))
 			ntabla.setItem(fila, 2, setitemTabla(self, 'colum', " "  + str(x.direccion),  'I'))
 			ntabla.setItem(fila, 3, setitemTabla(self, 'colum', str(x.diasCredito),  'C'))
 			ntabla.item(fila, 0).setFlags(Qt.ItemIsEnabled)

@@ -14,10 +14,10 @@ class OperacionesRepository(BaseRepository):
             FROM programacion_unidades
             WHERE codigo_viaje = %s
             LIMIT 1
+            FOR UPDATE
         """
-        fila = self.execute_query(query, (codigo_viaje,), fetch_one=True)
-        return fila is not None
-
+        return self.execute_query(query, (codigo_viaje,), fetch_one=True) is not None
+        
     def buscar_estado_viaje(self, codigo_viaje:int):
         query = """
             SELECT estado_programacion FROM programacion_unidades
@@ -185,4 +185,24 @@ class OperacionesRepository(BaseRepository):
             datos.mensaje,
             datos.usuario,
         )
-        return self.execute_transaction(query, params)
+        return self.execute_transaction(query, params, hacer_commit=False)
+
+    def contar_incidencias(self, codigo_viaje: int) -> int:
+        query = """
+            SELECT COUNT(*) AS cantidad_incidencias
+            FROM historial_programacion
+            WHERE codigo_viaje = %s
+              AND incidencias IS NOT NULL
+              AND TRIM(incidencias) <> ''
+        """
+        fila = self.execute_query(query, (codigo_viaje,), fetch_one=True)
+        return int(fila["cantidad_incidencias"]) #type:ignore
+
+
+    def modificar_cantidad_incidencias(self, codigo_viaje: int, cantidad:int):
+        query = """
+            UPDATE programacion_unidades 
+                set cantidad_incidencias=%s
+                where codigo_viaje=%s
+        """
+        return self.execute_transaction(query, (cantidad, codigo_viaje), hacer_commit=False)

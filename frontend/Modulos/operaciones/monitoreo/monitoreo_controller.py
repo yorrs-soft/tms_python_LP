@@ -86,10 +86,11 @@ class MonitoreoController:
     # ---------------------------------------
     def ver_registrar_incidenciasa(self):
         self.ventana_incidencias = IncidenciasView(self.modelo, "NUEVO", self.vista)
-        self.ventana_incidencias.signal_guardar_incidencias.connect(self.guardar_incidencia)
+        self.ventana_incidencias.signal_guardar_incidencias.connect(self.guardar_incidencia_recibida)
         self.ventana_incidencias.show()
 
-    def guardar_incidencia(self, data):
+
+    def guardar_incidencia_recibida(self, data):
         item = self.modelo.get_objeto_seleccionado()
         if not item: return
 
@@ -106,5 +107,8 @@ class MonitoreoController:
         )
 
     def procesar_respuesta_incidencia(self, data):
-        self.close()
-        
+        cantidad = data['cantidad_incidencias']
+
+        self.vista.agregar_texto_Celda(11, str(cantidad))
+        self.ventana_incidencias.close()
+

@@ -81,5 +81,5 @@ class ApiProgramacion:
 
     
     @staticmethod
-    def agregar_incidencia(data_json):
-        return ApiProgramacion._ejecutar_peticion("POST", endpoint='/incidencias', json_data=data_json)
+    def agregar_incidencia(datos_json):
+        return ApiProgramacion._ejecutar_peticion("POST", endpoint='/incidencias', json_data=datos_json)

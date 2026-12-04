@@ -90,6 +90,7 @@ class FinanzasView(DialogoBase, ui_form, ControladorBase):
         self.bt_previus.setIcon(QIcon(':/icons/izquierda'))
         self.bt_next.setIcon(QIcon(':/icons/derecha'))
         self.bt_registrar.setIcon(QIcon(':/icons/efectivo'))
+        self.bt_reporte.setIcon(QIcon(':/icons/report3'))
         
 
     # .....................................

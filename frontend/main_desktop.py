@@ -16,6 +16,7 @@ import json
 import os
 load_dotenv()
 
+from Modulos.menu_herramientas.unidades.main_unidades_view import MainUnidadesView
 from Modulos.finanzas.views.finanzas_view import FinanzasView
 from Modulos.facturacion.facturas.views.facturas_view import FacturasVIew
 
@@ -662,23 +663,11 @@ class Principal(QMainWindow, ui_form):
             if index.text(0) == 'Clientes':
                 self.abrir_ventana_clientes()
 
-            if index.text(0) == 'Catalogo Unidades':
+            if index.text(0) == 'Unidades':
                 self.ventana_unidades()
 
             if index.text(0) == 'Registro Movimientos':
                 self.ventana_movimientos()
-
-            if index.text(0) == 'Usuarios Web':
-                self.ventana_usuarios_web()
-
-            if index.text(0) == 'Parametros Vista':
-                self.ventana_param_vista()
-
-            if index.text(0) == 'Asignar Sueldos':
-                self.ventana_asignar_sueldos()
-          
-            if index.text(0) == 'Mant. Productos':
-                self.ventana_productos_almacen()
 
         # ................................
         try:
@@ -702,7 +691,7 @@ class Principal(QMainWindow, ui_form):
             self.ventana_u.close()
         except:
             pass
-        self.ventana_u = uiCatalogoUnidades(self)
+        self.ventana_u = MainUnidadesView(self)
         self.ventana_u.show()
 
     def ventana_movimientos(self):

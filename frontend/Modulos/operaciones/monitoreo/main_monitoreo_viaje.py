@@ -99,11 +99,16 @@ class MainMonitoreoViaje(DialogoBase, ui_form, ControladorBase):
         item = self.get_objeto_fila_actual(self.get_fila())
         self.modelo.set_objeto_seleccionado(item)
 
+        fila_select = self.modelo.get_objeto_seleccionado()
+        if not fila_select: return
+
+        has_incidencia = fila_select.id_estados not in [1, 4]
+      
         menu = MenuContextualTablas(self)
         menu.createItemMenu(['', 'Opciones :'], '').menu_enabled(False)
         menu.createItemMenu(['send', 'Cambiar estado del viaje registrado'], self.ver_asignar_ruta)
         menu.createItemMenu(['ingredion', 'Asociar guias remisión'], self.controller.ver_asociar_guias ).menu_enabled(True)
-        menu.createItemMenu(['addguias', 'Agregar incidencias'], self.controller.ver_registrar_incidenciasa ).menu_enabled(True)
+        menu.createItemMenu(['ingreso', 'Agregar incidencias'], self.controller.ver_registrar_incidenciasa ).menu_enabled(has_incidencia)
         menu.add_separator()
         menu.createItemMenu(['exportapdf', 'Cargar guia conformidad'], )
       

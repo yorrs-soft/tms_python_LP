@@ -24,7 +24,7 @@ class UnidadesService:
         self.unidades_repo.crear(datos)
         return {
             "message": "Unidad registrada correctamente",
-            **self._buscar(placa),
+            "data": self._buscar(placa),
         }
 
     def actualizar(self, placa: str, datos: UnidadDatos):

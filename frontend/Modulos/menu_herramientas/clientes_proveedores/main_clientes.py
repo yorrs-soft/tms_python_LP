@@ -18,8 +18,7 @@ from generales.toolsutils.acceso_main_padre import AccesoMainPadre
 from generales.toolsutils.spinner_api.dialogo_base import DialogoBase
 
 if TYPE_CHECKING:
-    from principal import Principal
-
+    from main_desktop import Principal
 
 
 qtCreatorFile = rtv("UI/clientes_proveedores/clientes.ui") 
@@ -63,6 +62,7 @@ class MainClientes(DialogoBase, ui_form, ControladorBase):
 
     def iconos(self):
         self.bt_nuevo.setIcon(QIcon(":/icons/agrega"))
+    
     
     def keyPressEvent(self, a0:QKeyEvent ):
         wfocus = QApplication.focusWidget()
