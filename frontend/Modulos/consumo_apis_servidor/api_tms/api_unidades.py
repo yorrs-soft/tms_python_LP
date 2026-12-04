@@ -21,7 +21,6 @@ class ApiUnidades:
             return response.json()
 
         except requests.exceptions.HTTPError:
-            # Si el backend envía un mensaje de error en el body (como nuestras validaciones de Guava)
             mensaje_backend = response.json()['detail'] if response.text else f"Error HTTP: {response.status_code}" #type:ignore
             raise Exception(mensaje_backend) 
 
@@ -34,24 +33,17 @@ class ApiUnidades:
          return ApiUnidades._ejecutar_peticion("GET")
 
     @staticmethod
+    def listar_unidad_filtro(placa):
+         return ApiUnidades._ejecutar_peticion(metodo="GET", endpoint=f"/{placa}")
+
+
+    @staticmethod
     def crear_unidad(datos_json):
-        return ApiUnidades._ejecutar_peticion("POST", endpoint=f"/", json_data=datos_json)
+        return ApiUnidades._ejecutar_peticion(metodo="POST", endpoint=f"/", json_data=datos_json)
 
 
-    # @staticmethod
-    # def get_informacion_por_ruc(ruc):
-    #     return ApiUnidades._ejecutar_peticion("GET", endpoint=f"/{ruc}")
+    @staticmethod
+    def eliminar_unidad(placa):
+        return ApiUnidades._ejecutar_peticion(metodo="DELETE", endpoint=f"/{placa}")
 
-    # @staticmethod
-    # def listar_clientes():
-    #     return ApiUnidades._ejecutar_peticion("GET", endpoint="")
-
-    # @staticmethod
-    # def listar_clientes_filtro(filtro):
-    #     return ApiUnidades._ejecutar_peticion("GET", endpoint="/buscar", params={"filtro": filtro})
-
-    # @staticmethod
-    # def eliminar_cliente(ruc):
-    #     return ApiUnidades._ejecutar_peticion("DELETE", endpoint=f"/{ruc}")
-
-
+    

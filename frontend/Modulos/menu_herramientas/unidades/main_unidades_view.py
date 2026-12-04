@@ -2,6 +2,7 @@ from typing import TYPE_CHECKING
 
 from Modulos.contentablas.contenido_unidades import contenidoUnidades
 from Modulos.menu_herramientas.unidades.delegate_unidades import DelegateUnidades
+from Modulos.menu_herramientas.unidades.registro_view import RegistroUnidadesView
 from Modulos.menu_herramientas.unidades.unidades_controller import UnidadesController
 from Modulos.menu_herramientas.unidades.unidades_model import UnidadesModel
 from PyQt5 import uic
@@ -12,7 +13,7 @@ from PyQt5.QtWidgets import (QApplication, QMessageBox,  QTableWidget )
 from Modulos.consumo_apis_servidor.controlador_base import ControladorBase
 from Modulos.menu_herramientas.clientes_proveedores.main_registro import MainRegistroView
 from generales.funcionesFormato import formatoTabla
-from generales.funcionesGenerales import conectar_mayusculas, manejar_tecla_enter
+from generales.funcionesGenerales import conectar_mayusculas, manejar_tecla_enter, ordenar_columna_tabla
 from Modulos.Herramientas.menu_contextual.menu_contextual_update import MenuContextualTablas, runMenuContextual
 from Modulos.contentablas.contenido_clientes import contenidoClientes
 from Modulos.Herramientas.ruta_relativa import resolver_ruta as rtv
@@ -41,8 +42,7 @@ class MainUnidadesView(DialogoBase, ui_form, ControladorBase):
         self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
         self.setWindowFlag(Qt.MSWindowsFixedSizeDialogHint, True)
         
-        # self.listaw = [self.search]
-        # ............................
+        self.listaw = [self.search]
         self.eventos()
 
    
@@ -50,14 +50,12 @@ class MainUnidadesView(DialogoBase, ui_form, ControladorBase):
     def eventos(self):
         formatoTabla(self.get_tabla() , (90, 90, 90, 70, 120, 80, 55, 100, 55), self)
 
+        self.get_tabla().horizontalHeader().sectionClicked.connect(lambda x: ordenar_columna_tabla(self.get_tabla(), x))
         self.get_tabla().setItemDelegate(DelegateUnidades())
+        self.search.textChanged.connect(self.reinicia_tabla)
 
-        # self.bt_nuevo.clicked.connect(lambda: self.abrir_ventana_registro('NUEVO'))
-        # self.search.textChanged.connect(self.reinicia_tabla)
-
-        # conectar_mayusculas(self.search)
         self.iconos()
-        # self.inicia_menu()
+        self.inicia_menu()
 
         AccesoMainPadre().asignar_modal_to_principal(self)
         self.configurar_spinner(self.parent_main.label_spinner, self.parent_main.frame_spinner)
@@ -75,7 +73,7 @@ class MainUnidadesView(DialogoBase, ui_form, ControladorBase):
             manejar_tecla_enter(self, self.listaw, wfocus)
 
             if wfocus.objectName() == 'search':
-                self.controller.filtrar_clientes()
+                self.controller.filtrar_unidad()
 
         elif event.key() == Qt.Key_F5:
             self.controller.cargar_datos_tabla()
@@ -118,7 +116,7 @@ class MainUnidadesView(DialogoBase, ui_form, ControladorBase):
         menu = MenuContextualTablas(self)
         menu.createItemMenu(['', 'Opciones :'], '').menu_enabled(False)
         menu.createItemMenu(['edita', 'Editar'], lambda : self.abrir_ventana_registro('EDICION'))
-        menu.createItemMenu(['elimina', 'Eliminar cliente'], self.controller.eliminar_registro)
+        menu.createItemMenu(['elimina', 'Eliminar unidad'], self.controller.eliminar_registro)
         menu.view_menu(self.get_tabla(), posicion)
 
   
@@ -150,5 +148,5 @@ class MainUnidadesView(DialogoBase, ui_form, ControladorBase):
         except:
             pass
 
-        self.ventana_registro = MainRegistroView(self.modelo, tipo, self)
+        self.ventana_registro = RegistroUnidadesView("EDICION", self)
         self.ventana_registro.show()
