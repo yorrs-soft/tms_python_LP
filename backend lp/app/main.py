@@ -8,6 +8,7 @@ from app.api.operaciones.router import router as router_operaciones
 from app.api.clientes.router import router as router_clientes
 from app.api.unidades.router import router as router_unidades
 from app.api.finanzas.router import router as router_finanzas
+from app.api.conductores.router import router as router_conductores
 
 app = FastAPI(title="Gestión TMS")
 
@@ -16,6 +17,7 @@ app.include_router(router_operaciones)
 app.include_router(router_clientes)
 app.include_router(router_unidades)
 app.include_router(router_finanzas)
+app.include_router(router_conductores)
 # app.include_router(router_guias)
 
 
