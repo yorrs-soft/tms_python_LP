@@ -33,18 +33,6 @@ class ApiMonitoreo:
             raise Exception("Error de conexión: ¿Está encendido el servidor Spring Boot?")
 
 
-    # @staticmethod
-    # def crear_cliente(datos_json):
-    #      return ApiClientes._ejecutar_peticion("POST", json_data=datos_json)
-
-    # @staticmethod
-    # def editar_cliente(datos_json):
-    #     return ApiClientes._ejecutar_peticion("PUT", endpoint=f"/{datos_json['ruc']}", json_data=datos_json)
-
-    # @staticmethod
-    # def get_informacion_por_ruc(ruc):
-    #     return ApiClientes._ejecutar_peticion("GET", endpoint=f"/{ruc}")
-
     @staticmethod
     def listar_total_viajes(datos_json):
         return ApiMonitoreo._ejecutar_peticion("POST", endpoint="/listar", json_data=datos_json)

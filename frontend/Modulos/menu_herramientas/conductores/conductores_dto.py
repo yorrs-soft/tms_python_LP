@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
+
 
 
 @dataclass
@@ -26,5 +27,11 @@ class ConductoresDTO:
             estado_disponibilidad=data['estado_disponibilidad'],
         )
 
+    @property
     def licencia_vencida(self):
         return date.fromisoformat(self.vcto_licencia) < date.today()
+
+    @property
+    def vcto_licencia_formateada(self): 
+        fecha_date = datetime.strptime(self.vcto_licencia, '%Y-%m-%d')
+        return format(fecha_date, '%d-%m-%Y')

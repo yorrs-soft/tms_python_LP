@@ -3,7 +3,6 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal, Optional
 
-from Modulos.finanzas.finanzas_dto import  EstadoCobro
 
 
 @dataclass
@@ -18,6 +17,7 @@ class FacturaDTO:
     id_usuario: int
     fecha_registro: Optional[datetime]
     total_cobrado: float
+    estado_cobro: str
     
     @classmethod
     def desde_sql(cls, data: dict):
@@ -33,6 +33,7 @@ class FacturaDTO:
             id_usuario=int(data["id_usuario"]),
             fecha_registro=datetime.fromisoformat(registro) if registro else None,
             total_cobrado= float(data['total_cobrado']),
+            estado_cobro= data['estado_cobro'],
         )
 
     @property
@@ -46,23 +47,6 @@ class FacturaDTO:
     @property
     def status_cobrado(self):
         return 'OK' if self.total_cobrado > 0 else 'NO'
-
-
-# @dataclass
-# class FacturaDetalleDTO:
-#     factura: FacturaDTO
-#     viajes: list[ViajeFacturaDTO]
-#     abonos: list[AbonoRegistradoDTO]
-
-#     @classmethod
-#     def desde_sql(cls, data: dict):
-#         return cls(
-#             factura=FacturaDTO.desde_sql(data),
-#             viajes=[ViajeFacturaDTO.desde_sql(viaje) for viaje in data["viajes"]],
-#             abonos=[AbonoRegistradoDTO.desde_sql(abono) for abono in data["abonos"]],
-#         )
-
-
 
 
 @dataclass

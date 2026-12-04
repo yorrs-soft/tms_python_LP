@@ -47,24 +47,3 @@ class ApiFinanzas:
 
 
 
-
-
-
-    # @staticmethod
-    # def obtener_viajes_pendientes(params):
-    #     return ApiFinanzas._ejecutar_peticion(metodo="GET", endpoint="/viajes-pendientes", params=params)
-    
-
-    # @staticmethod
-    # def obtener_factura(params):
-    #     return ApiFinanzas._ejecutar_peticion(metodo="GET", endpoint="/facturas", params=params)
-
-    # @staticmethod
-    # def registrar_factura(data_json):
-    #     return ApiFinanzas._ejecutar_peticion(metodo="POST", endpoint="/facturas", json_data=data_json)
-
-    # @staticmethod
-    # def registrar_abono(id_factura, datos_json):
-    #     return Apiejecutar_peticion_finanzas(
-    #         "POST", f"/facturas/{id_factura}/abonos", json_data=datos_json
-    #     )

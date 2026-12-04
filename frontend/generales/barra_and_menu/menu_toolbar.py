@@ -80,7 +80,7 @@ class MenuToolbar():
 		# self.tb.addAction(self.ocultar_mostrar)
 
 		self.filter_master = QAction(QIcon(":/icons/filtro_master"), ' Filtros Modulo Activo', self.parent)
-		self.filter_master.triggered.connect(self.parent.filtro_modulos)
+		# self.filter_master.triggered.connect(self.parent.filtro_modulos)
 		self.filter_master.setEnabled(False)
 		self.tb.addAction(self.filter_master)
 		
@@ -101,7 +101,7 @@ class MenuToolbar():
 		# self.bt_mov_detallado.setText('Exporta detalle de Consulta')
 		self.bt_mov_detallado.setToolButtonStyle(Qt.ToolButtonIconOnly)
 		self.bt_mov_detallado.setEnabled(False)
-		self.bt_mov_detallado.clicked.connect(self.parent.exportar_tabla_por_filtro)
+		# self.bt_mov_detallado.clicked.connect(self.parent.exportar_tabla_por_filtro)
 		self.tb.addWidget(self.bt_mov_detallado)
 
 		# navegator 04 ............................................
@@ -113,13 +113,13 @@ class MenuToolbar():
 		self.tb.addAction(navegador4)	
 
 		self.vista_detalle = QAction(QIcon(":/icons/open_view"), 'Visualizar Detalle Lateral', self.parent)
-		self.vista_detalle.triggered.connect(self.parent.mostrar_vista_detalle)
+		# self.vista_detalle.triggered.connect(self.parent.mostrar_vista_detalle)
 		self.vista_detalle.setCheckable(True)
 		self.vista_detalle.setEnabled(False)
 		self.tb.addAction(self.vista_detalle)
 
 		self.vista_pdf = QAction(QIcon(":/icons/vista_flotante"), 'Visualizar Preliminar PDF', self.parent)
-		self.vista_pdf.triggered.connect(self.parent.mostrar_vista_documentos_pdf)
+		# self.vista_pdf.triggered.connect(self.parent.mostrar_vista_documentos_pdf)
 		self.vista_pdf.setCheckable(True)
 		self.vista_pdf.setEnabled(False)
 		self.tb.addAction(self.vista_pdf)
@@ -139,7 +139,7 @@ class MenuToolbar():
 		self.tb.addAction(navegador5)	
 
 		self.descarga = QAction(QIcon(":/icons/descargas"), 'Descargas Realizadas por sesión', self.parent)
-		self.descarga.triggered.connect(self.parent.ventana_descargas)
+		# self.descarga.triggered.connect(self.parent.ventana_descargas)
 		self.tb.addAction(self.descarga)
 
 		navegador5 = QAction(" ", self.parent)

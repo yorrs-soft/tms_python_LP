@@ -27,7 +27,7 @@ class DelegateFinanzasEstilos(BaseIconDelegate):
             icono = ":/icons/check_not"
 
         elif objeto_modelo.estado_cobro == 'COBRADO':
-            icono = ":/icons/check_asociada"
+            icono = ":/icons/asociada_svg"
 
         elif objeto_modelo.estado_cobro == 'PARCIAL':
             icono = ":/icons/check_parcial"

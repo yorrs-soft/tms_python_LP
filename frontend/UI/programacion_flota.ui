@@ -437,6 +437,11 @@ border-radius:12px;
                  </column>
                  <column>
                   <property name="text">
+                   <string>Detalle</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
                    <string>Flete Total</string>
                   </property>
                  </column>

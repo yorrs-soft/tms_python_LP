@@ -18,6 +18,7 @@ class FinanzasController():
         self.modelo = modelo
         self.controler_movimientos = MovimientosController(self.modelo, self.vista)
 
+
     def iniciar_logica(self):
         self.cargar_datos_tabla()
         self.eventos()

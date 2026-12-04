@@ -16,7 +16,7 @@ from PyQt5.QtWidgets import ( QLabel, QGridLayout, QTableWidget,
      QShortcut, QCompleter, QComboBox)
 
 # import Entidades.referencias_globales  as eg
-from Modulos.Herramientas.visor_registros.procesa_vista_detalle import ProcesaVistaDetalle
+# from Modulos.Herramientas.visor_registros.procesa_vista_detalle import ProcesaVistaDetalle
 from generales.colores_app import ColoresApp
 import generales.funcionesFormato as fmt
 from Modulos.Herramientas.ruta_relativa import resolver_ruta as rtv
@@ -53,7 +53,6 @@ def manejar_tecla_escape(self, parent_main, vista_lateral=None):
 
 def fecha_actual(nameQdate):
     vfalor_fecha = datetime.now()
-    # nameQdate.setDate(QDate.fromString(fecha_texto, "dd/MM/yyyy"))
     nameQdate.setDate(vfalor_fecha) 
 
 
@@ -261,12 +260,9 @@ def valida_input_autocompletado(qline, buttons=[]):
 
 # combos ............................................ |
 
-def ubica_index_combo(self, param, namecombo):
-    cantidad_combo = len(namecombo)     
-    lista_combo = [namecombo.itemText(x) for x in range(0, cantidad_combo)]
-    index_listacombo = lista_combo.index(param)
-    namecombo.setCurrentIndex(index_listacombo)
-
+def search_index_combo(self, ncombo, valor):
+    item = ncombo.findText(valor, Qt.MatchExactly)
+    ncombo.setCurrentIndex(item)
 
 def seleccion_proceso(self, titulo, mensaje):
     elegir = QMessageBox(self)

@@ -20,6 +20,14 @@ class ConductorModel(ModeloFiltroBase):
 
     def get_lista_completa(self):
         return self.lista_completa
-
-    def parsea_sql_to_modelo(self, data_sql):
-        return Utilitarios().parsear_rst_to_modelo(data_sql, ConductoresDTO)
+    
+    def parsea_sql_to_modelo(self, data_sql, columna_orden=None, modelo=None):
+        if columna_orden == None:
+            lista_ordenada = data_sql
+        else:
+            lista_ordenada = sorted(data_sql, key = lambda x: x[columna_orden], reverse=True)
+        try:
+            lista_parseada = Utilitarios().parsear_rst_to_modelo(lista_ordenada, modelo)
+            return lista_parseada
+        except:
+            return []

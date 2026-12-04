@@ -141,8 +141,8 @@ class ProgramacionService:
         if datos.estado not in transiciones.get(datos.estado_anterior, ()):
             raise ViajeConEstado("El cambio de estado solicitado no está permitido.")
 
-        if not self.programacion_repo.existe_guias_por_codigo_viaje(datos.codigo_viaje):
-            raise GuiasNoCargadas("Viaje no tiene guias asignadas")
+        # if not self.programacion_repo.existe_guias_por_codigo_viaje(datos.codigo_viaje):
+        #     raise GuiasNoCargadas("Viaje no tiene guias asignadas")
     
         filas = self.programacion_repo.guardar_cambio_estado(datos)
 

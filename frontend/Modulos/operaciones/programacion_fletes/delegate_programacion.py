@@ -6,7 +6,7 @@ class DelegateProgramacionFletes(BaseIconDelegate):
         super().__init__(parent)
 
         self.column_handlers = {
-            8: self.handler_porgramacion_viaje,
+            9: self.handler_porgramacion_viaje,
         }
 
 

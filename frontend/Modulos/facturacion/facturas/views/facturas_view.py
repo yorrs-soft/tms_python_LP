@@ -44,6 +44,8 @@ class FacturasVIew(DialogoBase, ui_form, ControladorBase):
         self.modelo = FacturasModel()
         self.controller = ConsultaFacturasController( self.modelo, self)
         self.tabla = ContenidoFacturacion()
+
+        self.modelo.set_usuario_connect(self.parent_main.id_usuario)
     
 
     # funciones generales .....................................
@@ -147,4 +149,5 @@ class FacturasVIew(DialogoBase, ui_form, ControladorBase):
 
     def proceso_limpiar_filtro(self):
         # -- recargamos tabla ---
+        self.get_tabla().setRowCount(0)
         self.controller.cargar_datos_tabla()

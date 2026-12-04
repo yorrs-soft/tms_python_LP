@@ -2,10 +2,11 @@ from typing import List, Optional
 
 from Modulos.facturacion.facturas.facturas_dto import FacturaDTO, ViajesPendientesFacturaDTO
 from PyQt5.QtGui import QColor
+from generales.toolsutils.modelo_filtro_base import ModeloFiltroBase
 from generales.toolsutils.utilitarios import Utilitarios
 
 
-class FacturasModel:
+class FacturasModel(ModeloFiltroBase):
     def __init__(self):
         self.objeto_actual: Optional[FacturaDTO] = None
         self.lista_completa: list[FacturaDTO] = []
@@ -27,6 +28,10 @@ class FacturasModel:
 
     def get_lista_seleccionados(self):
         return self.lista_seleccionados
+
+    def get_limpiar_listas(self):
+        self.objeto_actual = None
+        self.lista_seleccionados.clear()
 
 
     def parsea_sql_to_modelo(self, data_sql, columna_orden=None, modelo=None):

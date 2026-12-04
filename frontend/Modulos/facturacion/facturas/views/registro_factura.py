@@ -196,7 +196,7 @@ class RegistroFacturaView(QDialog, ui_form):
                 "codigo_viaje": viaje.codigo_viaje,
                 "importe": str(viaje.flete),
             }
-            for viaje in self.modelo.get_lista_seleccionados()
+            for viaje in self.modelo.lista_seleccionados
         ]
 
         if not viajes_seleccionados:
@@ -213,11 +213,11 @@ class RegistroFacturaView(QDialog, ui_form):
             "numero_factura": f"{self.serie.text()}-{self.correlativa.text()}",
             "ruc": self.ruc.text().strip(),
             "monto_total": self.importe.text().strip().replace(',', ''),
-            "detraccion":  "NO",
-            "id_usuario": "43665349",
+            "detraccion": 4,
+            "id_usuario": self.modelo.get_usuario_connect(),
             "viajes": viajes_seleccionados
         }
 
         self.signal_procesa_factura.emit(data_json)
-        
+        self.modelo.get_limpiar_listas()
 

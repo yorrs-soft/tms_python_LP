@@ -931,7 +931,7 @@ background: #AED6F1</string>
                          <item>
                           <widget class="QComboBox" name="combo_detra">
                            <property name="enabled">
-                            <bool>true</bool>
+                            <bool>false</bool>
                            </property>
                            <property name="minimumSize">
                             <size>
@@ -950,7 +950,7 @@ background: #AED6F1</string>
                            </property>
                            <item>
                             <property name="text">
-                             <string>asa</string>
+                             <string>027</string>
                             </property>
                            </item>
                           </widget>
@@ -992,7 +992,7 @@ background: #e8eaed</string>
                             </font>
                            </property>
                            <property name="text">
-                            <string/>
+                            <string>4% Servicio de transporte</string>
                            </property>
                            <property name="wordWrap">
                             <bool>false</bool>

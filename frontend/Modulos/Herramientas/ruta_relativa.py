@@ -17,18 +17,3 @@ def set_medidas_frame_principal(self, parent):
 	self.move(posx+tama_x, posy+83)
 
 
-
-	# if hasattr(sys, '_MEIPASS'):
-	# 	   # Cuando se ejecuta desde el ejecutable empaquetado
-	# 	   ruta_base = sys._MEIPASS
-	# 	   # print(ruta_base)
-	# else:
-	#    # Cuando se ejecuta desde el código fuente
-	#    ruta_base = os.path.abspath('.')
-	#    # print(ruta_base)
-
-	# # Ajusta la ruta en función de la estructura del paquete
-	# if hasattr(sys, '_MEIPASS'):
-	#    ruta_base = os.path.join(ruta_base,  '_internal')
-	#    # print(ruta_base)
-	# return os.path.join(ruta_base, ruta_relativa)

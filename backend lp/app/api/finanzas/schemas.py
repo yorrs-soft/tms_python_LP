@@ -25,7 +25,8 @@ class NuevaFactura(BaseModel):
     numero_factura: NumeroFactura
     ruc: Ruc
     monto_total: Importe
-    detraccion: Literal["SI", "NO"] = "NO"
+    # detraccion: Literal["SI", "NO"] = "NO"
+    detraccion: int=4
     id_usuario: IdPositivo
     viajes: list[ViajeFactura] = Field(min_length=1)
 
@@ -95,6 +96,7 @@ class FacturaListado(BaseModel):
     id_usuario: int
     fecha_registro: datetime | None
     total_cobrado: Decimal
+    estado_cobro:str
 
 
 class FacturaDetalle(FacturaListado):
