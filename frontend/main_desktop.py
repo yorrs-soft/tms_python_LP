@@ -16,7 +16,6 @@ import json
 import os
 load_dotenv()
 
-from Modulos.menu_herramientas.unidades.main_unidades_view import MainUnidadesView
 from Modulos.finanzas.views.finanzas_view import FinanzasView
 from Modulos.facturacion.facturas.views.facturas_view import FacturasVIew
 
@@ -29,6 +28,7 @@ from PyQt5.QtWidgets import (QAction, QApplication, QDialog, QMainWindow, QMessa
 
 # from Modulos.operaciones.monitoreo.main_monitoreo import MainmonitoreoView
 from Modulos.menu_herramientas.clientes_proveedores.main_clientes import MainClientes
+from Modulos.menu_herramientas.conductores.main_conductores import MainConductores
 
 # Carga variables del archivo .env al entorno
 
@@ -663,11 +663,26 @@ class Principal(QMainWindow, ui_form):
             if index.text(0) == 'Clientes':
                 self.abrir_ventana_clientes()
 
-            if index.text(0) == 'Unidades':
+            if index.text(0) == 'Conductores':
+                self.ventanaconductores()
+
+            if index.text(0) == 'Catalogo Unidades':
                 self.ventana_unidades()
 
             if index.text(0) == 'Registro Movimientos':
                 self.ventana_movimientos()
+
+            if index.text(0) == 'Usuarios Web':
+                self.ventana_usuarios_web()
+
+            if index.text(0) == 'Parametros Vista':
+                self.ventana_param_vista()
+
+            if index.text(0) == 'Asignar Sueldos':
+                self.ventana_asignar_sueldos()
+          
+            if index.text(0) == 'Mant. Productos':
+                self.ventana_productos_almacen()
 
         # ................................
         try:
@@ -691,7 +706,7 @@ class Principal(QMainWindow, ui_form):
             self.ventana_u.close()
         except:
             pass
-        self.ventana_u = MainUnidadesView(self)
+        self.ventana_u = uiCatalogoUnidades(self)
         self.ventana_u.show()
 
     def ventana_movimientos(self):
@@ -802,8 +817,13 @@ class Principal(QMainWindow, ui_form):
     # ............................................
 
     def ventanaconductores(self):
-        ventana = ui_conductores(self)
-        ventana.show()
+        ventana = getattr(self, "ventana_conductores", None)
+        if ventana is not None and ventana.isVisible():
+            ventana.raise_()
+            ventana.activateWindow()
+            return
+        self.ventana_conductores = MainConductores(self)
+        self.ventana_conductores.show()
 
     def ventana_password(self):
         ventanapsw = ui_cambiopassword(self)
