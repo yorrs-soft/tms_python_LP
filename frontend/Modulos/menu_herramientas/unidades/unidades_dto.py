@@ -8,7 +8,7 @@ class UnidadesDTO:
     placa: str
     tipo:str
     capacidad_carga:int
-    configuracion_vehicular:int
+    configuracion_vehicular:str
     certificado_vehicular:str
     fecha_soat: date
     fecha_revision_tecnica:date

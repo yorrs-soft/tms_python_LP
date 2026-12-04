@@ -20,17 +20,20 @@ ui_form, QtBaseClass = uic.loadUiType(qtCreatorFile)
 class RegistroUnidadesView(QDialog, ui_form):
     signal_guardado = pyqtSignal(dict)
 
-    def __init__(self,  parent:"MainUnidadesView"):  
+    def __init__(self, tipo, parent:"MainUnidadesView"):  
         super().__init__(parent)
         
         self.parent_main = parent
       
         self.setupUi(self) 
-        self.setWindowTitle("Registro | edicion : Unidades")
+        titulo = "Nuevo Registro" if tipo == 'NUEVO' else "Editar Registro"
+        self.setWindowTitle(titulo)
+        
         self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
         self.setWindowFlag(Qt.MSWindowsFixedSizeDialogHint, True)
         self.setWindowModality(Qt.WindowModal)
         
+        self.tipo = tipo
 
         self.listaw = [self.placa, self.combo_tipo, self.capacidad, self.config_vehicular, self.certificado,
             self.fecha_soat, self.fecha_revision]

@@ -16,6 +16,7 @@ class ApiConductores:
             )
             response.raise_for_status()
             return response.json()
+        
         except requests.exceptions.HTTPError as exc:
             try:
                 mensaje = response.json().get("detail", str(exc))

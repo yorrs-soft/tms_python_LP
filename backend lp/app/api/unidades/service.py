@@ -13,7 +13,7 @@ class UnidadesService:
         return self.unidades_repo.listar()
 
     def obtener(self, placa: str):
-        return self._buscar(placa)
+        return [self._buscar(placa)]
 
     def crear(self, datos: UnidadIn):
         placa = self._placa(datos.placa)
